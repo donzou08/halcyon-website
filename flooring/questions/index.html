@@ -28,9 +28,9 @@
 <link rel="icon" href="/flooring/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/flooring/apple-touch-icon.png">
 <link rel="manifest" href="/flooring/site.webmanifest">
-<link rel="preload" href="/flooring/assets/fonts/onest-subset.6f5308fcbb.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/flooring/assets/fonts/onest-subset.b95a27d90e.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/flooring/assets/fonts/instrument-serif-italic-subset.be8c9b1484.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/flooring/assets/fonts/geist-mono-subset.0d54e6a9f2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/flooring/assets/fonts/geist-mono-subset.112b088b73.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 :root {
   
@@ -166,14 +166,14 @@
 }
 @font-face {
   font-family: 'Onest';
-  src: url('/flooring/assets/fonts/onest-subset.6f5308fcbb.woff2') format('woff2-variations');
+  src: url('/flooring/assets/fonts/onest-subset.b95a27d90e.woff2') format('woff2-variations');
   font-weight: 300 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Geist Mono';
-  src: url('/flooring/assets/fonts/geist-mono-subset.0d54e6a9f2.woff2') format('woff2-variations');
+  src: url('/flooring/assets/fonts/geist-mono-subset.112b088b73.woff2') format('woff2-variations');
   font-weight: 500 600;
   font-style: normal;
   font-display: swap;
@@ -1807,6 +1807,205 @@ figcaption.scene-cap { max-width: 44ch; margin-inline: auto; }
   .js.no-sda .reveal { opacity: 1; transform: none; }
   .js .rise { opacity: 1; transform: none; transition-delay: 0ms; }
 }
+.top-bare .mark { box-sizing: content-box; padding-block: 18px; }
+.hero-stack { display: grid; justify-items: center; gap: var(--rh-md); }
+.hero-centre .hero-copy { max-width: 760px; justify-items: center; text-align: center; }
+.hero-centre .hero-copy .eyebrow,
+.hero-centre .hero-copy .lead { margin-inline: auto; }
+.hero-centre .lead { max-width: 38ch; }
+.hero-centre .lead b { font-weight: 600; color: var(--hq-ink); }
+
+.hero-centre.hero-plain { padding-bottom: var(--rh-lg); }
+.promise {
+  width: 100%;
+  max-width: 600px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--hq-s-4);
+}
+@media (min-width: 640px) { .promise { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--hq-s-3); } }
+.promise-item { margin: 0; }
+.promise-frame {
+  aspect-ratio: 408 / 230;
+  overflow: hidden;
+  border: 1px solid var(--hq-line);
+  border-radius: var(--hq-r-sm);
+  background: var(--hq-paper);
+}
+.promise-frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.promise .dev-cap { margin-top: var(--hq-s-3); }
+.promise-note {
+  grid-column: 1 / -1;
+  margin-top: var(--hq-s-1);
+  text-align: center;
+  font-size: var(--hq-t-site-small);
+  color: var(--hq-ink-3);
+}
+.ask {
+  width: 100%;
+  max-width: 600px;
+  background: var(--hq-surface);
+  border-radius: var(--hq-r-xl);
+  padding: var(--hq-s-6);
+  box-shadow: var(--hq-shadow-2);
+  text-align: left;
+}
+@media (min-width: 560px) { .ask { padding: var(--hq-s-8); } }
+
+.ask-step { font-size: 0.8125rem; font-weight: 600; color: var(--hq-ink-3); }
+.ask-bar { height: 4px; margin-top: var(--hq-s-3); border-radius: var(--hq-r-full); background: var(--hq-sunk); overflow: hidden; }
+.ask-bar i {
+  display: block;
+  height: 100%;
+  width: calc(100% * var(--p, 0));
+  border-radius: var(--hq-r-full);
+  background: var(--hq-accent-600);
+  transition: width var(--hq-dur-standard) var(--hq-ease-out);
+}
+.q { border: 0; padding: var(--hq-s-6) 0 0; margin: 0; min-width: 0; }
+.q-out { padding-top: var(--hq-s-6); }
+.q[data-off], .q-out[data-off], .q-back[data-off] { display: none; }
+.js .q, .js .q-out { animation: stepin 240ms var(--hq-ease-out) both; }
+@keyframes stepin {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.q-title {
+  display: block;
+  padding: 0;
+  margin: 0;
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.014em;
+  line-height: 1.25;
+  color: var(--hq-ink);
+  text-wrap: balance;
+}
+.q-opt { font-size: 0.8125rem; font-weight: 500; letter-spacing: 0; color: var(--hq-ink-3); white-space: nowrap; }
+.choices { display: grid; gap: 10px; margin-top: var(--hq-s-5); }
+@media (min-width: 560px) { .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.choice {
+  display: flex;
+  align-items: center;
+  gap: var(--hq-s-3);
+  min-height: 56px;
+  padding: 10px var(--hq-s-4);
+  border: 1px solid var(--hq-line);
+  border-radius: var(--hq-r-md);
+  background: var(--hq-surface);
+  color: var(--hq-ink);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color var(--hq-dur-micro) var(--hq-ease-out),
+              background-color var(--hq-dur-micro) var(--hq-ease-out),
+              box-shadow var(--hq-dur-micro) var(--hq-ease-out),
+              transform 120ms var(--hq-ease-out);
+}
+.choice-dot {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--hq-r-full);
+  border: 2px solid var(--hq-line-strong);
+  background: var(--hq-surface);
+  transition: border-color var(--hq-dur-micro) var(--hq-ease-out),
+              background-color var(--hq-dur-micro) var(--hq-ease-out),
+              box-shadow var(--hq-dur-micro) var(--hq-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .choice:hover { border-color: var(--hq-line-strong); background: var(--hq-paper); }
+}
+.choice:active { transform: scale(var(--hq-press-scale)); }
+.choice[aria-pressed='true'] {
+  border-color: var(--hq-accent-600);
+  box-shadow: inset 0 0 0 1px var(--hq-accent-600);
+  background: var(--hq-accent-50);
+  font-weight: 600;
+}
+.choice[aria-pressed='true'] .choice-dot {
+  border-color: var(--hq-accent-600);
+  background: var(--hq-accent-600);
+  box-shadow: inset 0 0 0 4px var(--hq-surface);
+}
+.field {
+  display: block;
+  width: 100%;
+  height: 56px;
+  margin-top: var(--hq-s-3);
+  padding: 0 var(--hq-s-4);
+  border: 1px solid var(--hq-line);
+  border-radius: var(--hq-r-md);
+  background: var(--hq-surface);
+  color: var(--hq-ink);
+  font: inherit;
+  font-size: 1rem;
+}
+.q-title + .field { margin-top: var(--hq-s-5); }
+.field::placeholder { color: var(--hq-ink-3); }
+.field:focus-visible { outline: 2px solid var(--hq-accent-600); outline-offset: 0; box-shadow: none; border-color: transparent; border-radius: var(--hq-r-md); }
+.q-nav { display: none; justify-content: space-between; align-items: center; gap: var(--hq-s-4); margin-top: var(--hq-s-5); }
+.js .q-nav { display: flex; }
+.q-back {
+  border: 0;
+  background: none;
+  padding: 8px 0;
+  min-height: 40px;
+  color: var(--hq-ink-3);
+  font-size: var(--hq-t-site-small);
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+@media (hover: hover) and (pointer: fine) { .q-back:hover { color: var(--hq-ink); } }
+.btn-next { margin-left: auto; }
+@media (max-width: 559.98px) { .q-nav .btn-next { flex: 1 1 auto; } }
+.bubble {
+  display: block;
+  width: 100%;
+  min-height: 96px;
+  margin-top: var(--hq-s-4);
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 18px 18px 18px 6px;
+  background: var(--hq-paper-2);
+  color: var(--hq-ink);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.55;
+  resize: none;
+}
+.ask .btn-wa { width: 100%; margin-top: var(--hq-s-4); }
+.q-why { margin-top: var(--hq-s-3); font-size: var(--hq-t-site-small); color: var(--hq-ink-2); text-align: center; }
+.col { max-width: 600px; }
+.lines { display: grid; }
+.lines li {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: var(--hq-s-4);
+  padding-block: var(--hq-s-5);
+  border-bottom: 1px solid var(--hq-hairline);
+  align-items: baseline;
+}
+.lines li:last-child { border-bottom: 0; }
+.lines span {
+  font-family: var(--hq-font-mono);
+  font-size: var(--hq-t-site-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--hq-ink-3);
+}
+.lines p { font-size: 1.125rem; font-weight: 500; letter-spacing: -0.008em; line-height: 1.4; }
+.proof-centre .proof-cell { text-align: center; }
+.proof-centre .proof-cell:first-child::before { left: 50%; transform: translate(-50%, -50%); }
+.proof-centre .count-note { margin-inline: auto; text-align: center; }
+.tb-centre .wrap { display: grid; justify-items: center; gap: var(--rh-sm); }
+.tb-centre .nav-links { margin-top: 0; justify-content: center; align-items: center; }
+.tb-centre .nav-links span { color: var(--hq-ink-3); }
 @media print {
   .top, .stickybar, .seq-track, .scene, .hz { display: none !important; }
   body { background: #fff; }
@@ -1816,7 +2015,7 @@ figcaption.scene-cap { max-width: 44ch; margin-inline: auto; }
 <script>(function(){var d=document.documentElement,q=window.matchMedia;d.className+=' js';
 if(!(window.CSS&&CSS.supports&&CSS.supports('animation-timeline','view()')))d.className+=' no-sda';
 if(q&&q('(min-width: 1024px) and (pointer: fine)').matches&&!q('(prefers-reduced-motion: reduce)').matches)d.className+=' cine'})()</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this replace Tally or our ERP?","acceptedAnswer":{"@type":"Answer","text":"Your accounts stay where they are. We do not replace Tally or your ERP and we do not ask you to. When a quotation is won, the app exports it in a format your accounts software can import, so nobody retypes line items. If you use a system we have not exported to yet, send us one sample import file and we will add it."}},{"@type":"Question","name":"Whose data is it?","acceptedAnswer":{"@type":"Answer","text":"Yours. Export everything any day. If you stop paying, the app goes read-only. Nothing is deleted."}},{"@type":"Question","name":"What happens where there is no signal?","acceptedAnswer":{"@type":"Answer","text":"Halcyon Crew installs to the home screen and opens without a signal once it is installed, and shows you what it last loaded. Sending a check in still needs a signal, and a check in typed without one is not held for later: it fails, and it has to be typed again once the phone is back in range."}},{"@type":"Question","name":"Is a PIN safe enough for the site team?","acceptedAnswer":{"@type":"Answer","text":"Yes, for what it does, and we hardened it rather than replacing it. Your supervisor is standing in a warehouse with one hand on a phone, and an email and a password there is how you end up with one login shared by six people, which is the thing that actually destroys a record.\n\nSo: the table the PINs sit in cannot be read with the key the app ships with, and every sign-in check runs inside the database rather than in the browser. Two people can never hold the same PIN; the app refuses it. The owner can change somebody's PIN or switch them off from inside the app the day they leave, without ringing us. Repeated wrong PINs lock that PIN out for a while, so nobody can sit and work through the possibilities. And a PIN only ever opens the field app: your rate card, your quotations and your customer list are a separate system with a separate sign-in, and a field PIN cannot reach them."}},{"@type":"Question","name":"What phones and computers does it need?","acceptedAnswer":{"@type":"Answer","text":"Halcyon Quote needs Chrome 108 or later, or Safari 15.4 or later, which on an iPhone means iOS 15.4 or later. On a laptop or desktop, a current Chrome, Edge, Safari or Firefox. It reaches the server every time it is used, so it wants a 4G or Wi-Fi connection whenever it is open.\n\nHalcyon Crew needs Chrome 111 or later on Android 8 or later, on a phone with 2 GB of memory or more, or iOS 16.4 or later, which is an iPhone 8 or newer. On a laptop or desktop, a current Chrome, Edge, Safari or Firefox. Chrome updates itself from the Play Store, so it is the Chrome version that decides this and rarely the Android one.\n\nHalcyon Crew installs to the home screen and opens without a signal once it is installed, and shows you what it last loaded. Sending a check in still needs a signal, and a check in typed without one is not held for later: it fails, and it has to be typed again once the phone is back in range."}},{"@type":"Question","name":"How is the progress percentage calculated? Is it a guess?","acceptedAnswer":{"@type":"Answer","text":"No, and it is two separate steps. First, a language model (we use Claude) reads your supervisor's check-out note, including Tamil-English shorthand, and pulls out only the measured quantities: 400 sqm primer, 250 sqm top coat. It does not decide the percentage. Second, the app does the arithmetic in code, against the site's recorded floor area, stage by stage, weighted by area. That is why the bar and the written explanation can never disagree with each other. Progress never moves backwards unless someone marks the work as rework. And if a site's floor area has not been entered, the app says the percentage cannot be worked out and asks you to add the area, instead of inventing a number. Every assessment shows its working on the ‘How is this worked out?’ page. Open one and check it against your own measurement."}},{"@type":"Question","name":"Who do we call when something breaks?","acceptedAnswer":{"@type":"Answer","text":"Sanjith, personally, on WhatsApp, within 24 hours on working days. Improvements every month, included."}},{"@type":"Question","name":"Who signs in, and who sees what?","acceptedAnswer":{"@type":"Answer","text":"Each person has their own PIN; the owner can change or switch it off. Salespeople see their own quotes, the owner sees everything, and only the owner changes rates or bank details."}},{"@type":"Question","name":"Who else uses it?","acceptedAnswer":{"@type":"Answer","text":"One contracting company, in industrial flooring. Both apps were built for that business and both have run inside it every working day since the middle of 2026: 171 quotations under their own serial numbers, and 487 site visits across 124 sites with 18 supervisors active in the last thirty days, counted on their systems on 1 September 2026. We do not name them on this page, and we would not name you on it either.\n\nIf you want to see it working rather than read about it, try both apps on sample data from this site. In the scoping call we walk you through them for your own kind of work."}},{"@type":"Question","name":"Can we see it before we decide?","acceptedAnswer":{"@type":"Answer","text":"Yes. Try both apps on sample data from this site any time. In the scoping call we walk through them for your kind of work. Once you sign, setup builds them on your rate card and letterhead, and the first real quotation you send is the finish line."}},{"@type":"Question","name":"When can the price change?","acceptedAnswer":{"@type":"Answer","text":"Only on a renewal date. On Yearly, your price is fixed for the whole year you have paid for. On Monthly, we will never change your price without at least 60 days’ written notice, and never by more than 10 percent at one time, and your first twelve months are fixed from the day you start. If you do not want the new price, you stop on that date and take all of your data with you."}},{"@type":"Question","name":"How do I pay?","acceptedAnswer":{"@type":"Answer","text":"In advance, at the start of each period. We send a request for payment 14 days before the due date, showing the amount, the GST and the period it covers, and you pay it by bank transfer or UPI to the account on it, or from a payment link we send on WhatsApp if that is easier. We do not take cards and we hold no mandate on your account, so no money ever leaves your bank without you sending it.\n\nThe GST tax invoice follows the payment: we raise it when the money reaches us, within two working days, and send it to the email address on your order. If your accountant needs a document before you pay, ask and we will send the receipt voucher or advance document. If you deduct TDS, deduct it on the value before GST and not on the GST itself, and send us the certificate when you file; a payment short by nothing but a correct TDS deduction is a full payment here."}},{"@type":"Question","name":"What happens if I pay late?","acceptedAnswer":{"@type":"Answer","text":"You get three days of grace. If the money has not reached us on the due date, the 23rd, the 24th and the 25th are yours if the due date was the 22nd: nothing changes in the account, nobody is switched off, nothing slows down and no late fee is added.\n\nIf it still has not arrived by 11:59 pm on the third day, the account goes read only that night. Everybody can still sign in. Every quotation, every site record, every photograph and every export can still be opened, read and taken away, and the Excel export still runs in full. What stops is new writing: in Halcyon Quote, no new quotation and no amendment; in Halcyon Crew, nothing can be changed from the office, so no site, no crew, no stock list and no issue can be added or changed. Your supervisors are not affected. They keep starting the day, checking in and checking out, and they are never shown an amount, a due date or anything at all about it. Nothing is deleted, at any point.\n\nWhen the payment reaches us we switch it back on within one working day, and the same day if it arrives inside working hours. There is no reactivation fee and no back-charge. Paying late costs you the days you could not use, and it never moves your renewal date. If you know a payment is going to be late, tell us in writing before the due date and we will hold the read only until the day you name."}},{"@type":"Question","name":"How long until we go live?","acceptedAnswer":{"@type":"Answer","text":"About ten working days from the day we receive your setup pack. Your first real quotation sent from the app is the finish line."}},{"@type":"Question","name":"Where do the meetings happen?","acceptedAnswer":{"@type":"Answer","text":"Online. In Chennai, in person is possible. No visits to your sites."}},{"@type":"Question","name":"Is it priced per user?","acceptedAnswer":{"@type":"Answer","text":"Halcyon Quote is flat per company, with no charge per user. Crew is priced by field users: the supervisors who check in on site. Owners, managers and office staff are not counted. Up to 25 field users: Rs 7,000 a month or Rs 70,000 a year. 26 to 50 field users: Rs 9,000 a month or Rs 90,000 a year. More than 50: we quote. Crossing a tier mid-period costs nothing until your next renewal."}},{"@type":"Question","name":"We measure in square metres, carry several brands, and quote sites in other states.","acceptedAnswer":{"@type":"Answer","text":"Yes to each. Square feet or square metres, as many brands as your rate card carries, and the GST split follows the site’s state."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this replace Tally or our ERP?","acceptedAnswer":{"@type":"Answer","text":"Your accounts stay where they are. We do not replace Tally or your ERP and we do not ask you to. When a quotation is won, the app exports it in a format your accounts software can import, so nobody retypes line items. If you use a system we have not exported to yet, send us one sample import file and we will add it."}},{"@type":"Question","name":"Whose data is it?","acceptedAnswer":{"@type":"Answer","text":"Yours. Export everything any day. If you stop paying, the app goes read-only. Nothing is deleted."}},{"@type":"Question","name":"What happens where there is no signal?","acceptedAnswer":{"@type":"Answer","text":"Halcyon Crew installs to the home screen and opens without a signal once it is installed, and shows you what it last loaded. Sending a check in still needs a signal, and a check in typed without one is not held for later: it fails, and it has to be typed again once the phone is back in range."}},{"@type":"Question","name":"Is a PIN safe enough for the site team?","acceptedAnswer":{"@type":"Answer","text":"Yes, for what it does, and we hardened it rather than replacing it. Your supervisor is standing in a warehouse with one hand on a phone, and an email and a password there is how you end up with one login shared by six people, which is the thing that actually destroys a record.\n\nSo: the table the PINs sit in cannot be read with the key the app ships with, and every sign-in check runs inside the database rather than in the browser. Two people can never hold the same PIN; the app refuses it. The owner can change somebody's PIN or switch them off from inside the app the day they leave, without ringing us. Repeated wrong PINs lock that PIN out for a while, so nobody can sit and work through the possibilities. And a PIN only ever opens the field app: your rate card, your quotations and your customer list are a separate system with a separate sign-in, and a field PIN cannot reach them."}},{"@type":"Question","name":"What phones and computers does it need?","acceptedAnswer":{"@type":"Answer","text":"Halcyon Quote needs Chrome 108 or later, or Safari 15.4 or later, which on an iPhone means iOS 15.4 or later. On a laptop or desktop, a current Chrome, Edge, Safari or Firefox. It reaches the server every time it is used, so it wants a 4G or Wi-Fi connection whenever it is open.\n\nHalcyon Crew needs Chrome 111 or later on Android 8 or later, on a phone with 2 GB of memory or more, or iOS 16.4 or later, which is an iPhone 8 or newer. On a laptop or desktop, a current Chrome, Edge, Safari or Firefox. Chrome updates itself from the Play Store, so it is the Chrome version that decides this and rarely the Android one.\n\nHalcyon Crew installs to the home screen and opens without a signal once it is installed, and shows you what it last loaded. Sending a check in still needs a signal, and a check in typed without one is not held for later: it fails, and it has to be typed again once the phone is back in range."}},{"@type":"Question","name":"How is the progress percentage calculated? Is it a guess?","acceptedAnswer":{"@type":"Answer","text":"No, and it is two separate steps. First, a language model (we use Claude) reads your supervisor's check-out note, including Tamil-English shorthand, and pulls out only the measured quantities: 400 sqm primer, 250 sqm top coat. It does not decide the percentage. Second, the app does the arithmetic in code, against the site's recorded floor area, stage by stage, weighted by area. That is why the bar and the written explanation can never disagree with each other. Progress never moves backwards unless someone marks the work as rework. And if a site's floor area has not been entered, the app says the percentage cannot be worked out and asks you to add the area, instead of inventing a number. Every assessment shows its working on the ‘How is this worked out?’ page. Open one and check it against your own measurement."}},{"@type":"Question","name":"Who do we call when something breaks?","acceptedAnswer":{"@type":"Answer","text":"Sanjith, personally, on WhatsApp, within 24 hours on working days. Improvements every month, included."}},{"@type":"Question","name":"Who signs in, and who sees what?","acceptedAnswer":{"@type":"Answer","text":"Each person has their own PIN; the owner can change or switch it off. Salespeople see their own quotes, the owner sees everything, and only the owner changes rates or bank details."}},{"@type":"Question","name":"Who else uses it?","acceptedAnswer":{"@type":"Answer","text":"One contracting company, in industrial flooring. Both apps were built for that business and both have run inside it every working day since the middle of 2026: 171 quotations under their own serial numbers, and 487 site visits across 124 sites with 18 supervisors active in the last thirty days, counted on their systems on 1 September 2026. They came before this agreement and are not named on this page. Every customer from here on appears on this site by name and logo, under clause 14 of the agreement, and nothing from inside their account ever does.\n\nIf you want to see it working rather than read about it, try both apps on sample data from this site. In the scoping call we walk you through them for your own kind of work."}},{"@type":"Question","name":"Can we see it before we decide?","acceptedAnswer":{"@type":"Answer","text":"Yes. Try both apps on sample data from this site any time. In the scoping call we walk through them for your kind of work. Once you sign, setup builds them on your rate card and letterhead, and the first real quotation you send is the finish line."}},{"@type":"Question","name":"When can the price change?","acceptedAnswer":{"@type":"Answer","text":"Only on a renewal date. On Yearly, your price is fixed for the whole year you have paid for. On Monthly, we will never change your price without at least 60 days’ written notice, and never by more than 10 percent at one time, and your first twelve months are fixed from the day you start. If you do not want the new price, you stop on that date and take all of your data with you."}},{"@type":"Question","name":"How do I pay?","acceptedAnswer":{"@type":"Answer","text":"In advance, at the start of each period. We send a request for payment 14 days before the due date, showing the amount, the GST and the period it covers, and you pay it by bank transfer or UPI to the account on it, or from a payment link we send on WhatsApp if that is easier. We do not take cards and we hold no mandate on your account, so no money ever leaves your bank without you sending it.\n\nThe GST tax invoice follows the payment: we raise it when the money reaches us, within two working days, and send it to the email address on your order. If your accountant needs a document before you pay, ask and we will send the receipt voucher or advance document. If you deduct TDS, deduct it on the value before GST and not on the GST itself, and send us the certificate when you file; a payment short by nothing but a correct TDS deduction is a full payment here."}},{"@type":"Question","name":"What happens if I pay late?","acceptedAnswer":{"@type":"Answer","text":"You get three days of grace. If the money has not reached us on the due date, the 23rd, the 24th and the 25th are yours if the due date was the 22nd: nothing changes in the account, nobody is switched off, nothing slows down and no late fee is added.\n\nIf it still has not arrived by 11:59 pm on the third day, the account goes read only that night. Everybody can still sign in. Every quotation, every site record, every photograph and every export can still be opened, read and taken away, and the Excel export still runs in full. What stops is new writing: in Halcyon Quote, no new quotation and no amendment; in Halcyon Crew, nothing can be changed from the office, so no site, no crew, no stock list and no issue can be added or changed. Your supervisors are not affected. They keep starting the day, checking in and checking out, and they are never shown an amount, a due date or anything at all about it. Nothing is deleted, at any point.\n\nWhen the payment reaches us we switch it back on within one working day, and the same day if it arrives inside working hours. There is no reactivation fee and no back-charge. Paying late costs you the days you could not use, and it never moves your renewal date. If you know a payment is going to be late, tell us in writing before the due date and we will hold the read only until the day you name."}},{"@type":"Question","name":"How long until we go live?","acceptedAnswer":{"@type":"Answer","text":"About ten working days from the day we receive your setup pack. Your first real quotation sent from the app is the finish line."}},{"@type":"Question","name":"Where do the meetings happen?","acceptedAnswer":{"@type":"Answer","text":"Online. In Chennai, in person is possible. No visits to your sites."}},{"@type":"Question","name":"Is it priced per user?","acceptedAnswer":{"@type":"Answer","text":"Halcyon Quote is flat per company, with no charge per user. Crew is priced by field users: the supervisors who check in on site. Owners, managers and office staff are not counted. Up to 25 field users: Rs 7,500 a month or Rs 75,000 a year. 26 to 50 field users: Rs 9,000 a month or Rs 90,000 a year. More than 50: we quote. Crossing a tier mid-period costs nothing until your next renewal."}},{"@type":"Question","name":"We measure in square metres, carry several brands, and quote sites in other states.","acceptedAnswer":{"@type":"Answer","text":"Yes to each. Square feet or square metres, as many brands as your rate card carries, and the GST split follows the site’s state."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -1900,7 +2099,7 @@ if(q&&q('(min-width: 1024px) and (pointer: fine)').matches&&!q('(prefers-reduced
       </details>
       <details id="who-else-uses-it">
         <summary>Who else uses it?</summary>
-        <div class="answer"><p>One contracting company, in industrial flooring. Both apps were built for that business and both have run inside it every working day since the middle of 2026: 171 quotations under their own serial numbers, and 487 site visits across 124 sites with 18 supervisors active in the last thirty days, counted on their systems on 1 September 2026. We do not name them on this page, and we would not name you on it either.</p>
+        <div class="answer"><p>One contracting company, in industrial flooring. Both apps were built for that business and both have run inside it every working day since the middle of 2026: 171 quotations under their own serial numbers, and 487 site visits across 124 sites with 18 supervisors active in the last thirty days, counted on their systems on 1 September 2026. They came before this agreement and are not named on this page. Every customer from here on appears on this site by name and logo, under clause 14 of the agreement, and nothing from inside their account ever does.</p>
         <p>If you want to see it working rather than read about it, try both apps on sample data from this site. In the scoping call we walk you through them for your own kind of work.</p></div>
       </details>
       <details id="see-it-before-we-decide">
@@ -1934,7 +2133,7 @@ if(q&&q('(min-width: 1024px) and (pointer: fine)').matches&&!q('(prefers-reduced
       </details>
       <details id="priced-per-user">
         <summary>Is it priced per user?</summary>
-        <div class="answer"><p>Halcyon Quote is flat per company, with no charge per user. Crew is priced by field users: the supervisors who check in on site. Owners, managers and office staff are not counted. Up to 25 field users: Rs 7,000 a month or Rs 70,000 a year. 26 to 50 field users: Rs 9,000 a month or Rs 90,000 a year. More than 50: we quote. Crossing a tier mid-period costs nothing until your next renewal.</p></div>
+        <div class="answer"><p>Halcyon Quote is flat per company, with no charge per user. Crew is priced by field users: the supervisors who check in on site. Owners, managers and office staff are not counted. Up to 25 field users: Rs 7,500 a month or Rs 75,000 a year. 26 to 50 field users: Rs 9,000 a month or Rs 90,000 a year. More than 50: we quote. Crossing a tier mid-period costs nothing until your next renewal.</p></div>
       </details>
       <details id="metres-brands-and-other-states">
         <summary>We measure in square metres, carry several brands, and quote sites in other states.</summary>

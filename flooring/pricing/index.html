@@ -28,9 +28,9 @@
 <link rel="icon" href="/flooring/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/flooring/apple-touch-icon.png">
 <link rel="manifest" href="/flooring/site.webmanifest">
-<link rel="preload" href="/flooring/assets/fonts/onest-subset.6f5308fcbb.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/flooring/assets/fonts/onest-subset.b95a27d90e.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/flooring/assets/fonts/instrument-serif-italic-subset.be8c9b1484.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/flooring/assets/fonts/geist-mono-subset.0d54e6a9f2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/flooring/assets/fonts/geist-mono-subset.112b088b73.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 :root {
   
@@ -166,14 +166,14 @@
 }
 @font-face {
   font-family: 'Onest';
-  src: url('/flooring/assets/fonts/onest-subset.6f5308fcbb.woff2') format('woff2-variations');
+  src: url('/flooring/assets/fonts/onest-subset.b95a27d90e.woff2') format('woff2-variations');
   font-weight: 300 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Geist Mono';
-  src: url('/flooring/assets/fonts/geist-mono-subset.0d54e6a9f2.woff2') format('woff2-variations');
+  src: url('/flooring/assets/fonts/geist-mono-subset.112b088b73.woff2') format('woff2-variations');
   font-weight: 500 600;
   font-style: normal;
   font-display: swap;
@@ -1807,6 +1807,205 @@ figcaption.scene-cap { max-width: 44ch; margin-inline: auto; }
   .js.no-sda .reveal { opacity: 1; transform: none; }
   .js .rise { opacity: 1; transform: none; transition-delay: 0ms; }
 }
+.top-bare .mark { box-sizing: content-box; padding-block: 18px; }
+.hero-stack { display: grid; justify-items: center; gap: var(--rh-md); }
+.hero-centre .hero-copy { max-width: 760px; justify-items: center; text-align: center; }
+.hero-centre .hero-copy .eyebrow,
+.hero-centre .hero-copy .lead { margin-inline: auto; }
+.hero-centre .lead { max-width: 38ch; }
+.hero-centre .lead b { font-weight: 600; color: var(--hq-ink); }
+
+.hero-centre.hero-plain { padding-bottom: var(--rh-lg); }
+.promise {
+  width: 100%;
+  max-width: 600px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--hq-s-4);
+}
+@media (min-width: 640px) { .promise { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--hq-s-3); } }
+.promise-item { margin: 0; }
+.promise-frame {
+  aspect-ratio: 408 / 230;
+  overflow: hidden;
+  border: 1px solid var(--hq-line);
+  border-radius: var(--hq-r-sm);
+  background: var(--hq-paper);
+}
+.promise-frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.promise .dev-cap { margin-top: var(--hq-s-3); }
+.promise-note {
+  grid-column: 1 / -1;
+  margin-top: var(--hq-s-1);
+  text-align: center;
+  font-size: var(--hq-t-site-small);
+  color: var(--hq-ink-3);
+}
+.ask {
+  width: 100%;
+  max-width: 600px;
+  background: var(--hq-surface);
+  border-radius: var(--hq-r-xl);
+  padding: var(--hq-s-6);
+  box-shadow: var(--hq-shadow-2);
+  text-align: left;
+}
+@media (min-width: 560px) { .ask { padding: var(--hq-s-8); } }
+
+.ask-step { font-size: 0.8125rem; font-weight: 600; color: var(--hq-ink-3); }
+.ask-bar { height: 4px; margin-top: var(--hq-s-3); border-radius: var(--hq-r-full); background: var(--hq-sunk); overflow: hidden; }
+.ask-bar i {
+  display: block;
+  height: 100%;
+  width: calc(100% * var(--p, 0));
+  border-radius: var(--hq-r-full);
+  background: var(--hq-accent-600);
+  transition: width var(--hq-dur-standard) var(--hq-ease-out);
+}
+.q { border: 0; padding: var(--hq-s-6) 0 0; margin: 0; min-width: 0; }
+.q-out { padding-top: var(--hq-s-6); }
+.q[data-off], .q-out[data-off], .q-back[data-off] { display: none; }
+.js .q, .js .q-out { animation: stepin 240ms var(--hq-ease-out) both; }
+@keyframes stepin {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.q-title {
+  display: block;
+  padding: 0;
+  margin: 0;
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.014em;
+  line-height: 1.25;
+  color: var(--hq-ink);
+  text-wrap: balance;
+}
+.q-opt { font-size: 0.8125rem; font-weight: 500; letter-spacing: 0; color: var(--hq-ink-3); white-space: nowrap; }
+.choices { display: grid; gap: 10px; margin-top: var(--hq-s-5); }
+@media (min-width: 560px) { .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.choice {
+  display: flex;
+  align-items: center;
+  gap: var(--hq-s-3);
+  min-height: 56px;
+  padding: 10px var(--hq-s-4);
+  border: 1px solid var(--hq-line);
+  border-radius: var(--hq-r-md);
+  background: var(--hq-surface);
+  color: var(--hq-ink);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color var(--hq-dur-micro) var(--hq-ease-out),
+              background-color var(--hq-dur-micro) var(--hq-ease-out),
+              box-shadow var(--hq-dur-micro) var(--hq-ease-out),
+              transform 120ms var(--hq-ease-out);
+}
+.choice-dot {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--hq-r-full);
+  border: 2px solid var(--hq-line-strong);
+  background: var(--hq-surface);
+  transition: border-color var(--hq-dur-micro) var(--hq-ease-out),
+              background-color var(--hq-dur-micro) var(--hq-ease-out),
+              box-shadow var(--hq-dur-micro) var(--hq-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .choice:hover { border-color: var(--hq-line-strong); background: var(--hq-paper); }
+}
+.choice:active { transform: scale(var(--hq-press-scale)); }
+.choice[aria-pressed='true'] {
+  border-color: var(--hq-accent-600);
+  box-shadow: inset 0 0 0 1px var(--hq-accent-600);
+  background: var(--hq-accent-50);
+  font-weight: 600;
+}
+.choice[aria-pressed='true'] .choice-dot {
+  border-color: var(--hq-accent-600);
+  background: var(--hq-accent-600);
+  box-shadow: inset 0 0 0 4px var(--hq-surface);
+}
+.field {
+  display: block;
+  width: 100%;
+  height: 56px;
+  margin-top: var(--hq-s-3);
+  padding: 0 var(--hq-s-4);
+  border: 1px solid var(--hq-line);
+  border-radius: var(--hq-r-md);
+  background: var(--hq-surface);
+  color: var(--hq-ink);
+  font: inherit;
+  font-size: 1rem;
+}
+.q-title + .field { margin-top: var(--hq-s-5); }
+.field::placeholder { color: var(--hq-ink-3); }
+.field:focus-visible { outline: 2px solid var(--hq-accent-600); outline-offset: 0; box-shadow: none; border-color: transparent; border-radius: var(--hq-r-md); }
+.q-nav { display: none; justify-content: space-between; align-items: center; gap: var(--hq-s-4); margin-top: var(--hq-s-5); }
+.js .q-nav { display: flex; }
+.q-back {
+  border: 0;
+  background: none;
+  padding: 8px 0;
+  min-height: 40px;
+  color: var(--hq-ink-3);
+  font-size: var(--hq-t-site-small);
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+@media (hover: hover) and (pointer: fine) { .q-back:hover { color: var(--hq-ink); } }
+.btn-next { margin-left: auto; }
+@media (max-width: 559.98px) { .q-nav .btn-next { flex: 1 1 auto; } }
+.bubble {
+  display: block;
+  width: 100%;
+  min-height: 96px;
+  margin-top: var(--hq-s-4);
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 18px 18px 18px 6px;
+  background: var(--hq-paper-2);
+  color: var(--hq-ink);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.55;
+  resize: none;
+}
+.ask .btn-wa { width: 100%; margin-top: var(--hq-s-4); }
+.q-why { margin-top: var(--hq-s-3); font-size: var(--hq-t-site-small); color: var(--hq-ink-2); text-align: center; }
+.col { max-width: 600px; }
+.lines { display: grid; }
+.lines li {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: var(--hq-s-4);
+  padding-block: var(--hq-s-5);
+  border-bottom: 1px solid var(--hq-hairline);
+  align-items: baseline;
+}
+.lines li:last-child { border-bottom: 0; }
+.lines span {
+  font-family: var(--hq-font-mono);
+  font-size: var(--hq-t-site-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--hq-ink-3);
+}
+.lines p { font-size: 1.125rem; font-weight: 500; letter-spacing: -0.008em; line-height: 1.4; }
+.proof-centre .proof-cell { text-align: center; }
+.proof-centre .proof-cell:first-child::before { left: 50%; transform: translate(-50%, -50%); }
+.proof-centre .count-note { margin-inline: auto; text-align: center; }
+.tb-centre .wrap { display: grid; justify-items: center; gap: var(--rh-sm); }
+.tb-centre .nav-links { margin-top: 0; justify-content: center; align-items: center; }
+.tb-centre .nav-links span { color: var(--hq-ink-3); }
 @media print {
   .top, .stickybar, .seq-track, .scene, .hz { display: none !important; }
   body { background: #fff; }
@@ -1875,16 +2074,16 @@ if(q&&q('(min-width: 1024px) and (pointer: fine)').matches&&!q('(prefers-reduced
           <p class="plan-line">Know what happened on every site today, without ringing anybody.</p>
           <div class="plan-price" data-plan-price>
             <div class="plan-yearly">
-            <p class="plan-fig num">Rs 70,000 <span>a year</span></p>
-            <p class="plan-under">Rs 5,833 a month, billed yearly. Rs 14,000 less than paying monthly.</p>
+            <p class="plan-fig num">Rs 75,000 <span>a year</span></p>
+            <p class="plan-under">Rs 6,250 a month, billed yearly. Rs 15,000 less than paying monthly.</p>
           </div>
             <div class="plan-monthly" data-off inert aria-hidden="true">
-            <p class="plan-fig num">Rs 7,000 <span>a month</span></p>
-            <p class="plan-under">Rs 84,000 a year at this rate</p>
+            <p class="plan-fig num">Rs 7,500 <span>a month</span></p>
+            <p class="plan-under">Rs 90,000 a year at this rate</p>
           </div>
           </div>
           <p class="plan-setup">One-time setup Rs 40,000</p>
-          <p class="plan-note"><span class="plan-yearly">Up to 25 field users: Rs 70,000 a year. 26 to 50: Rs 90,000 a year. More than 50: we quote.</span><span class="plan-monthly" hidden>Up to 25 field users: Rs 7,000 a month. 26 to 50: Rs 9,000 a month. More than 50: we quote.</span></p>
+          <p class="plan-note"><span class="plan-yearly">Up to 25 field users: Rs 75,000 a year. 26 to 50: Rs 90,000 a year. More than 50: we quote.</span><span class="plan-monthly" hidden>Up to 25 field users: Rs 7,500 a month. 26 to 50: Rs 9,000 a month. More than 50: we quote.</span></p>
           <a class="btn btn-wa" data-wa href="https://wa.me/919176888661?text=Hi%20Sanjith%2C%20I'm%20looking%20at%20the%20Halcyon%20Crew%20pricing%20on%20halcyon.uno." rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0 0 20.465 3.488"/></svg>Message us about Crew</a>
         </div>
       <div class="plan">
@@ -1909,7 +2108,7 @@ if(q&&q('(min-width: 1024px) and (pointer: fine)').matches&&!q('(prefers-reduced
     <!-- Who is counted, under the cards. The card itself carries the ladder on
          one line; this is the paragraph that says which of your people are on
          it, which is the question every buyer asks before he reads a rung. -->
-    <p class="count-note price-setup">Crew is priced by field users: the supervisors who check in on site. Owners, managers and office staff are not counted. Up to 25 field users: Rs 7,000 a month or Rs 70,000 a year. 26 to 50 field users: Rs 9,000 a month or Rs 90,000 a year. More than 50: we quote. Crossing a tier mid-period costs nothing until your next renewal.</p>
+    <p class="count-note price-setup">Crew is priced by field users: the supervisors who check in on site. Owners, managers and office staff are not counted. Up to 25 field users: Rs 7,500 a month or Rs 75,000 a year. 26 to 50 field users: Rs 9,000 a month or Rs 90,000 a year. More than 50: we quote. Crossing a tier mid-period costs nothing until your next renewal.</p>
 
     <p class="count-note price-setup">Setup is charged once and never again, not at a renewal and not if you add the second product later; adding the second product costs only the difference in setup. It covers your rate card and your own systems loaded in, your letterhead and GSTIN on the output, your team set up and your people trained. All prices are exclusive of GST.</p>
 
@@ -1982,7 +2181,7 @@ if(q&&q('(min-width: 1024px) and (pointer: fine)').matches&&!q('(prefers-reduced
       </details>
       <details id="growing-past-25">
         <summary>Who counts as a field user, and what happens if we grow past 25?</summary>
-        <div class="answer"><p>Crew is priced by field users: the supervisors who check in on site. Owners, managers and office staff are not counted. Up to 25 field users: Rs 7,000 a month or Rs 70,000 a year. 26 to 50 field users: Rs 9,000 a month or Rs 90,000 a year. More than 50: we quote. Crossing a tier mid-period costs nothing until your next renewal.</p>
+        <div class="answer"><p>Crew is priced by field users: the supervisors who check in on site. Owners, managers and office staff are not counted. Up to 25 field users: Rs 7,500 a month or Rs 75,000 a year. 26 to 50 field users: Rs 9,000 a month or Rs 90,000 a year. More than 50: we quote. Crossing a tier mid-period costs nothing until your next renewal.</p>
         <p>On the day you cross a line nothing happens. Nobody is locked out, nothing slows down and no invoice arrives. We write to you within 30 days to tell you that you have crossed it and what the new price is, and it starts at your next renewal date, so you keep the price you signed at until then. If you would rather move up straight away, tell us and we will charge the difference from the day we switch it on.</p></div>
       </details>
       <details id="if-we-stop-paying">
@@ -2003,7 +2202,7 @@ if(q&&q('(min-width: 1024px) and (pointer: fine)').matches&&!q('(prefers-reduced
       </details>
       <details id="who-else-uses-it">
         <summary>Who else uses it?</summary>
-        <div class="answer"><p>One contracting company, in industrial flooring. Both apps were built for that business and both have run inside it every working day since the middle of 2026: 171 quotations under their own serial numbers, and 487 site visits across 124 sites with 18 supervisors active in the last thirty days, counted on their systems on 1 September 2026. We do not name them on this page, and we would not name you on it either.</p>
+        <div class="answer"><p>One contracting company, in industrial flooring. Both apps were built for that business and both have run inside it every working day since the middle of 2026: 171 quotations under their own serial numbers, and 487 site visits across 124 sites with 18 supervisors active in the last thirty days, counted on their systems on 1 September 2026. They came before this agreement and are not named on this page. Every customer from here on appears on this site by name and logo, under clause 14 of the agreement, and nothing from inside their account ever does.</p>
         <p>If you want to see it working rather than read about it, try both apps on sample data from this site. In the scoping call we walk you through them for your own kind of work.</p></div>
       </details>
     </div>
