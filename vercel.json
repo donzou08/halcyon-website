@@ -24,7 +24,7 @@
     { "source": "/theworks/:path*", "destination": "/theworks/index.html" },
     { "source": "/flooring/demo/quote/(.*)", "destination": "/flooring/demo/quote" },
     { "source": "/flooring/demo/crew/(.*)", "destination": "/flooring/demo/crew" },
-    { "source": "/massetto/:path*", "destination": "/massetto/404.html" },
+    { "source": "/massetto/:path*", "destination": "/massetto/404" },
     { "source": "/:path*", "destination": "/index.html" }
   ]
 }
