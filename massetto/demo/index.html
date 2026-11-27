@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a demo. Massetto by Halcyon.</title>
+<meta name="description" content="A quick meeting, online, shown on work like yours: a quotation by system and thickness, a site coat by coat, machines and supervisors on the Map.">
+<meta name="theme-color" content="#F4F3F0">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- The card a pasted link shows. The address, ruled 27 Nov 2026, is set by
+     tools/set-address.mjs, which writes all three in every page. -->
+<link rel="canonical" href="https://halcyon.uno/massetto/demo">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Massetto by Halcyon">
+<meta property="og:title" content="Book a demo. Massetto by Halcyon.">
+<meta property="og:description" content="A quick meeting, online, shown on work like yours: a quotation by system and thickness, a site coat by coat, machines and supervisors on the Map.">
+<meta property="og:url" content="https://halcyon.uno/massetto/demo">
+<meta property="og:image" content="https://halcyon.uno/massetto/assets/share/massetto-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Massetto by Halcyon. Your whole company. On one map. Built only for industrial flooring contractors.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/massetto/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/massetto/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/massetto/css/tokens.css">
+<link rel="stylesheet" href="/massetto/css/base.css">
+<link rel="stylesheet" href="/massetto/css/sections/01-nav.css">
+<link rel="stylesheet" href="/massetto/css/demo.css">
+<!-- settings.js and demo.js run first and only mark <html>; demo.js's work
+     waits for DOMContentLoaded. GSAP core is here for the mark alone. -->
+<script src="/massetto/demo/settings.js"></script>
+<script src="/massetto/js/demo.js"></script>
+<script defer src="/massetto/vendor/gsap.min.js"></script>
+<script defer src="/massetto/assets/shared/mark.js"></script>
+</head>
+<body>
+
+<header class="nav demo-nav" id="nav">
+  <div class="nav-bar">
+    <a class="brand" href="/massetto" aria-label="Massetto by Halcyon, the Massetto page">
+      <span data-mark><img src="/massetto/assets/brand/mark.svg" width="28" height="28" alt=""></span>
+      <span class="brand-name" translate="no">Massetto</span>
+      <span class="brand-by">by Halcyon</span>
+    </a>
+    <div class="nav-end">
+      <a class="btn btn-line btn-sm" href="https://massetto-sample.vercel.app" target="_blank" rel="noopener" data-sample><span class="say-long">Open the sample company</span><span class="say-short">Sample company</span></a>
+    </div>
+  </div>
+</header>
+
+<main class="demo" id="main">
+  <p class="visually-hidden" aria-live="polite" data-live></p>
+
+  <!-- 1. See it first (#start, the page's default). The only step without
+       JavaScript. -->
+  <section class="step step-start" data-step="start" aria-labelledby="start-h">
+    <div class="col col-start">
+      <p class="kicker" data-part>Book a demo</p>
+      <h1 class="start-h" id="start-h" tabindex="-1" data-part><span class="w">See</span> <span class="w">Massetto</span> <span class="w">on</span> <span class="w key">work</span> <span class="w key">like</span> <span class="w"><span class="key">yours</span>.</span></h1>
+      <p class="start-sub" data-part data-rise>A call with us, online, on your own kind of sites.</p>
+
+      <!-- The words about the call stand here and in step 9 only, each once:
+           they change when the video's script is rewritten. -->
+      <ol class="start-list">
+        <li data-part data-rise>
+          <svg class="glyph" viewBox="0 0 48 44" aria-hidden="true" focusable="false"><use href="#c1"/></svg>
+          <span>A quick meeting, online.</span>
+        </li>
+        <li data-part data-rise>
+          <svg class="glyph" viewBox="0 0 48 44" aria-hidden="true" focusable="false"><use href="#c1"/><use href="#c2"/></svg>
+          <span>Shown on work like yours: a quotation by system and thickness, a site coat by coat, machines and supervisors on the Map.</span>
+        </li>
+        <li data-part data-rise>
+          <svg class="glyph" viewBox="0 0 48 44" aria-hidden="true" focusable="false"><use href="#c1"/><use href="#c2"/><use href="#c3"/></svg>
+          <span>Your plan and price in writing.</span>
+        </li>
+      </ol>
+      <!-- The price, as information (words of 19 Nov, approved 27 Nov
+           2026: here and nowhere else; "your sites" ruled 27 Nov 2026).
+           The figures come from settings.js; "15" is LARGE_SITES less one,
+           which the sweep checks. -->
+      <div class="start-price js-only" data-part data-rise>
+        <p class="price-main">Rs <span data-money="PRICE_MONTH"></span> a month for your whole company: your sites, your warehouse, your office and every person. No fee per person.</p>
+        <p class="price-more">Rs <span data-money="PRICE_MONTH_LARGE"></span> a month for a company with more than <span data-large-above>15</span> sites. Setup, once: Rs <span data-money="PRICE_SETUP"></span>.</p>
+      </div>
+      <p class="start-first" data-part data-rise>First, tell us about your firm, so the call is about your sites.</p>
+      <div class="actions" data-part data-rise>
+        <a class="btn btn-primary btn-lg js-only" href="#q1" data-go="q1">Book my demo</a>
+        <noscript><p class="nojs">The questions and the calendar need JavaScript, which is off in this browser. Turn it on to book, or open the sample company now.</p></noscript>
+        <span class="with-note">
+          <a class="btn btn-line btn-lg" href="https://massetto-sample.vercel.app" target="_blank" rel="noopener" data-sample>Open the sample company</a>
+          <span class="note">No sign-up</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- The five questions, one a screen (note-10 2.2, as ruled on
+       19 Nov): what the firm lays, sites, people, which problems happen,
+       turnover. One tap each, but question 4, where several rows may be
+       ticked, then Next. -->
+  <section class="step step-q" data-step="q1" aria-labelledby="q1-h" hidden>
+    <div class="col col-q">
+      <div class="qcard">
+        <div class="q-top"><a class="q-back" href="#start" data-back>Back</a><p class="q-count" aria-hidden="true">About your firm, 1 of 5</p></div>
+        <div class="q-segs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <h1 class="q-h" id="q1-h" tabindex="-1" data-part>What does your firm lay?</h1>
+        <fieldset class="q-rows" aria-labelledby="q1-h">
+          <label class="q-row" data-part><input type="radio" name="q1" value="resin"><span>Resin floors: epoxy, PU, PU concrete or ESD</span></label>
+          <label class="q-row" data-part><input type="radio" name="q1" value="resin-vdf"><span>Resin floors, and VDF or densifier too</span></label>
+          <label class="q-row" data-part><input type="radio" name="q1" value="vdf"><span>VDF or densifier only</span></label>
+          <label class="q-row" data-part><input type="radio" name="q1" value="other"><span>Other work: paint, waterproofing, civil</span></label>
+        </fieldset>
+      </div>
+    </div>
+  </section>
+
+  <section class="step step-q" data-step="q2" aria-labelledby="q2-h" hidden>
+    <div class="col col-q">
+      <div class="qcard">
+        <div class="q-top"><a class="q-back" href="#q1" data-back>Back</a><p class="q-count" aria-hidden="true">About your firm, 2 of 5</p></div>
+        <div class="q-segs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <h1 class="q-h" id="q2-h" tabindex="-1" data-part>How many sites are running right now?</h1>
+        <p class="q-help" id="q2-help" data-part>Count every site with work going on this month.</p>
+        <fieldset class="q-rows" aria-labelledby="q2-h" aria-describedby="q2-help">
+          <label class="q-row" data-part><input type="radio" name="q2" value="1"><span>1 or 2</span></label>
+          <label class="q-row" data-part><input type="radio" name="q2" value="3"><span>3 to 5</span></label>
+          <label class="q-row" data-part><input type="radio" name="q2" value="6"><span>6 to 15</span></label>
+          <label class="q-row" data-part><input type="radio" name="q2" value="16"><span>More than 15</span></label>
+        </fieldset>
+      </div>
+    </div>
+  </section>
+
+  <section class="step step-q" data-step="q3" aria-labelledby="q3-h" hidden>
+    <div class="col col-q">
+      <div class="qcard">
+        <div class="q-top"><a class="q-back" href="#q2" data-back>Back</a><p class="q-count" aria-hidden="true">About your firm, 3 of 5</p></div>
+        <div class="q-segs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <h1 class="q-h" id="q3-h" tabindex="-1" data-part>How many people work in your firm?</h1>
+        <p class="q-help" id="q3-help" data-part>Office and site together. Do not count applicator crews.</p>
+        <fieldset class="q-rows" aria-labelledby="q3-h" aria-describedby="q3-help">
+          <label class="q-row" data-part><input type="radio" name="q3" value="1"><span>Fewer than 5</span></label>
+          <label class="q-row" data-part><input type="radio" name="q3" value="5"><span>5 to 10</span></label>
+          <label class="q-row" data-part><input type="radio" name="q3" value="11"><span>11 to 25</span></label>
+          <label class="q-row" data-part><input type="radio" name="q3" value="26"><span>26 to 50</span></label>
+          <label class="q-row" data-part><input type="radio" name="q3" value="51"><span>More than 50</span></label>
+        </fieldset>
+      </div>
+    </div>
+  </section>
+
+  <!-- Question 4 is of another kind: several rows can be ticked, then Next.
+       "None of these" clears the others, and the other way round. It turns
+       nobody away: its ticks go into the answers line, for the call. -->
+  <section class="step step-q" data-step="q4" aria-labelledby="q4-h" hidden>
+    <div class="col col-q">
+      <div class="qcard">
+        <div class="q-top"><a class="q-back" href="#q3" data-back>Back</a><p class="q-count" aria-hidden="true">About your firm, 4 of 5</p></div>
+        <div class="q-segs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <h1 class="q-h" id="q4-h" tabindex="-1" data-part>Which of these happen in your firm?</h1>
+        <p class="q-help" id="q4-help" data-part>Tap every one that does.</p>
+        <fieldset class="q-rows q-many" aria-labelledby="q4-h" aria-describedby="q4-help">
+          <label class="q-row" data-part><input type="checkbox" name="q4" value="machine"><span>We cannot always say where a machine is.</span></label>
+          <label class="q-row" data-part><input type="checkbox" name="q4" value="material"><span>Material goes to a site and we cannot say how much was used.</span></label>
+          <label class="q-row" data-part><input type="checkbox" name="q4" value="reach"><span>I call supervisors to know whether they have reached the site.</span></label>
+          <label class="q-row" data-part><input type="checkbox" name="q4" value="quotes"><span>Quotations take too long to make.</span></label>
+          <label class="q-row" data-part><input type="checkbox" name="q4" value="late"><span>I hear of a problem on site days later.</span></label>
+          <label class="q-row" data-part><input type="checkbox" name="q4" value="none"><span>None of these.</span></label>
+        </fieldset>
+        <div class="q-next" data-part><button class="btn btn-primary btn-lg" type="button" data-next disabled>Next</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Question 5, last: the yearly turnover, in four broad bands (one tap
+       each), or "Type it yourself", which opens a box in place for their own
+       words, then Next (ruled 19 Nov). Something must be typed; a typed
+       answer always passes and is never read as a number: only "Under Rs 1
+       crore" turns a firm away. The typed words go into the answers line,
+       as plain text, at most 40 characters, and nowhere else. -->
+  <section class="step step-q" data-step="q5" aria-labelledby="q5-h" hidden>
+    <div class="col col-q">
+      <div class="qcard">
+        <div class="q-top"><a class="q-back" href="#q4" data-back>Back</a><p class="q-count" aria-hidden="true">About your firm, 5 of 5</p></div>
+        <div class="q-segs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <h1 class="q-h" id="q5-h" tabindex="-1" data-part>Roughly, what is your firm's yearly turnover?</h1>
+        <p class="q-help" id="q5-help" data-part>A broad band is enough.</p>
+        <fieldset class="q-rows" aria-labelledby="q5-h" aria-describedby="q5-help">
+          <label class="q-row" data-part><input type="radio" name="q5" value="u1"><span>Under Rs 1 crore</span></label>
+          <label class="q-row" data-part><input type="radio" name="q5" value="1"><span>Rs 1 crore to Rs 5 crore</span></label>
+          <label class="q-row" data-part><input type="radio" name="q5" value="5"><span>Rs 5 crore to Rs 25 crore</span></label>
+          <label class="q-row" data-part><input type="radio" name="q5" value="25"><span>More than Rs 25 crore</span></label>
+          <label class="q-row" data-part><input type="radio" name="q5" value="own"><span>Type it yourself</span></label>
+          <div class="q-own field" data-own data-part hidden>
+            <label for="f-turnover">Your firm's yearly turnover, in your own words</label>
+            <input id="f-turnover" type="text" maxlength="40" placeholder="Such as: about Rs 3 crore" autocomplete="off" enterkeyhint="next" aria-describedby="e-turnover">
+            <p class="err" id="e-turnover" hidden>Type your turnover, or pick a band above.</p>
+          </div>
+        </fieldset>
+        <div class="q-next" data-own data-part hidden><button class="btn btn-primary btn-lg" type="button" data-own-next>Next</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Not a fit (#close): one close, three variants, chosen in the order
+       other work, VDF only, too small. Each says what Massetto is made for
+       and that we keep our calls to it, which the pass rule proves (ruled
+       27 Nov 2026); then the supervisor's checklist (the offer, shown only
+       while the store and the checklist are both set), the sample company,
+       the come-back line and "Change my answers". -->
+  <section class="step step-close" data-step="close" aria-labelledby="close-h" hidden>
+    <div class="col col-text">
+      <div data-close="other" hidden>
+        <h1 class="t-h" tabindex="-1" data-part>Thank you. Massetto is not the right fit for your firm.</h1>
+        <p class="t-lead" data-part>Massetto is made only for industrial flooring contractors. For other work it would not fit, and we would rather say so now than take your time.</p>
+      </div>
+      <div data-close="vdf" hidden>
+        <h1 class="t-h" tabindex="-1" data-part>Thank you. Massetto is not the right fit for your firm yet.</h1>
+        <p class="t-lead" data-part>Massetto is made for firms that lay resin floors, coat by coat: epoxy, PU, PU concrete and ESD. For a firm that lays only VDF or densifier, we are not taking calls yet.</p>
+      </div>
+      <div data-close="small" hidden>
+        <h1 class="t-h" tabindex="-1" data-part>Thank you. Massetto is not the right fit for your firm yet.</h1>
+        <!-- The one true reason of three: sites, people, turnover. -->
+        <p class="t-lead" data-part data-small="sites">Massetto is made for flooring firms with <span data-set="MIN_SITES">3</span> or more sites running, so for now we keep our calls for firms of that size.</p>
+        <p class="t-lead" data-part data-small="people">Massetto is made for flooring firms with <span data-set="MIN_PEOPLE">5</span> or more people, so for now we keep our calls for firms of that size.</p>
+        <p class="t-lead" data-part data-small="turnover">From your answers, your firm is smaller than the firms Massetto is made for today, so for now we keep our calls for larger firms.</p>
+      </div>
+      <!-- The offer (ruled 27 Nov 2026): hidden, and out of the reading
+           order, unless the store and the checklist are both set; when it
+           shows, "Get the checklist" is the one filled button. -->
+      <div class="offer" data-offer data-part hidden>
+        <h2 class="offer-h">A checklist for your supervisors.</h2>
+        <p class="t-p">One A4 page to print for each supervisor, to tick at the site each day. Yours to keep.</p>
+        <p class="t-p">Built from the daily site routine of one of India's leading industrial flooring companies.</p>
+        <a class="btn btn-primary btn-lg" href="#list" data-go="list">Get the checklist</a>
+      </div>
+      <p class="t-p" data-part data-close-also="other">If you work with flooring contractors, the sample company shows what they can run their firm on.</p>
+      <p class="t-p" data-part data-close-also="vdf small">Meanwhile, the sample company is open: a whole flooring firm, with its sites, material and machines, in your browser.</p>
+      <div class="actions" data-part>
+        <span class="with-note">
+          <a class="btn btn-primary btn-lg" href="https://massetto-sample.vercel.app" target="_blank" rel="noopener" data-sample data-close-sample>Open the sample company</a>
+          <span class="note">No sign-up</span>
+        </span>
+      </div>
+      <p class="t-p t-after" data-close-also="small" data-small="sites" data-part>When your firm grows to <span data-set="MIN_SITES">3</span> sites, come back to this page and pick a time.</p>
+      <p class="t-p t-after" data-close-also="small" data-small="people turnover" data-part>When your firm grows, come back to this page and pick a time.</p>
+      <p class="t-change" data-part><a href="#q1" data-go="q1">Change my answers</a></p>
+    </div>
+  </section>
+
+  <!-- Their details (#you), for those who pass, with "Do you decide this for
+       the firm?" above the fields. Kept in memory only in the page; sent to
+       the store once, on "See the times", when the store is set. The notice
+       about their details stands above the button (ruled 27 Nov 2026). -->
+  <section class="step step-you" data-step="you" aria-labelledby="you-h" hidden>
+    <div class="col col-form">
+      <h1 class="t-h" id="you-h" tabindex="-1" data-part>Where should we send the invite?</h1>
+      <p class="t-lead" data-part>The meeting link goes to your email.</p>
+      <form class="you-form" novalidate data-you>
+        <fieldset class="decide wide" data-part>
+          <legend>Do you decide this for the firm?</legend>
+          <div class="decide-opts">
+            <label><input type="radio" name="decide" value="yes"><span>Yes</span></label>
+            <label><input type="radio" name="decide" value="with"><span>With a partner or family</span></label>
+            <label><input type="radio" name="decide" value="no"><span>No, someone else does</span></label>
+          </div>
+          <p class="staff-line" data-line="decide" hidden>Please bring them to the call, so they see it too.</p>
+        </fieldset>
+        <div class="field" data-part>
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" aria-describedby="e-name">
+          <p class="err" id="e-name" hidden>Please write your name.</p>
+        </div>
+        <div class="field" data-part>
+          <label for="f-firm">Firm's name</label>
+          <input id="f-firm" name="firm" type="text" autocomplete="organization" maxlength="120" aria-describedby="e-firm">
+          <p class="err" id="e-firm" hidden>Please write your firm's name.</p>
+        </div>
+        <div class="field" data-part>
+          <label for="f-city">City <span class="opt">If you like</span></label>
+          <input id="f-city" name="city" type="text" autocomplete="address-level2" maxlength="60">
+        </div>
+        <div class="field" data-part>
+          <label for="f-phone">WhatsApp number</label>
+          <div class="tel">
+            <input class="tel-code" name="code" type="text" inputmode="tel" value="+91" aria-label="Country code" maxlength="5" autocomplete="tel-country-code">
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" aria-describedby="e-phone">
+          </div>
+          <p class="err" id="e-phone" hidden>Please write a 10 digit mobile number.</p>
+        </div>
+        <div class="field wide" data-part>
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="h-email e-email">
+          <p class="help" id="h-email">For the invite and the meeting link.</p>
+          <p class="err" id="e-email" hidden>Please check the email. The meeting link goes there.</p>
+        </div>
+        <label class="tick" data-part><input type="checkbox" name="remind"><span>Send me reminders for this call on WhatsApp.</span></label>
+        <!-- The field no person sees: off the screen, never display none. -->
+        <div class="hp" aria-hidden="true"><label for="f-site">Leave this empty</label><input id="f-site" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="you-go" data-part>
+          <p class="fine">We keep your details and answers in our own Google Sheet and in our booking calendar on Cal.com, to set up this call and to write to you about Massetto on WhatsApp or by email. To stop, reply "stop" to any message from us.</p>
+          <button class="btn btn-primary btn-lg" type="submit">See the times</button>
+        </div>
+      </form>
+      <p class="t-change" data-part data-offer hidden>Not ready for a call yet? <a href="#list" data-go="list">Take the checklist only.</a></p>
+    </div>
+  </section>
+
+  <!-- The supervisor's checklist (#list, ruled 27 Nov 2026), from every
+       close and, for a firm that fits, from #you. Opens only while the
+       store and the checklist are both set. Name and number, the firm if
+       they like; the entry is sent and the checklist downloads at once,
+       inside the visitor's own tap; a failed send changes nothing. -->
+  <section class="step step-list" data-step="list" aria-labelledby="list-h" hidden>
+    <div class="col col-form">
+      <p class="t-back" data-part><a href="#close" data-back>Back</a></p>
+      <h1 class="t-h" id="list-h" tabindex="-1" data-part>Your supervisor's checklist.</h1>
+      <div data-list-open>
+        <p class="t-lead" data-part>One A4 page, to print for each supervisor. Leave your name and number, and it is yours to download.</p>
+        <p class="t-p" data-part>Built from the daily site routine of one of India's leading industrial flooring companies.</p>
+        <form class="you-form list-form" novalidate data-list>
+          <div class="field" data-part>
+            <label for="l-name">Your name</label>
+            <input id="l-name" name="name" type="text" autocomplete="name" maxlength="80" aria-describedby="el-name">
+            <p class="err" id="el-name" hidden>Please write your name.</p>
+          </div>
+          <div class="field" data-part>
+            <label for="l-phone">WhatsApp number</label>
+            <div class="tel">
+              <input class="tel-code" name="code" type="text" inputmode="tel" value="+91" aria-label="Country code" maxlength="5" autocomplete="tel-country-code">
+              <input id="l-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" aria-describedby="el-phone">
+            </div>
+            <p class="err" id="el-phone" hidden>Please write a 10 digit mobile number.</p>
+          </div>
+          <div class="field wide" data-part>
+            <label for="l-firm">Firm's name <span class="opt">If you like</span></label>
+            <input id="l-firm" name="firm" type="text" autocomplete="organization" maxlength="120">
+          </div>
+          <div class="hp" aria-hidden="true"><label for="l-site">Leave this empty</label><input id="l-site" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <div class="you-go" data-part>
+            <p class="fine">We keep your name, number and answers in our own Google Sheet, so that we can write to you about Massetto on WhatsApp. To stop, reply "stop" to any message from us.</p>
+            <button class="btn btn-primary btn-lg" type="submit">Download the checklist</button>
+          </div>
+        </form>
+      </div>
+      <div data-list-done hidden>
+        <p class="t-lead" tabindex="-1" data-part data-list-ready>Your checklist is ready.</p>
+        <div class="actions" data-part><a class="btn btn-primary btn-lg" data-file download="massetto-supervisor-checklist.pdf">Download the checklist</a></div>
+        <p class="t-p" data-part>Print one for each supervisor.</p>
+        <p class="t-change" data-part><a href="/massetto">Back to the Massetto page</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Pick a time (#time). Row D2 (27 Nov 2026): demo.js loads Cal.com's
+       calendar into its area, only once this step opens for a visitor who
+       sent the details. -->
+  <section class="step step-time" data-step="time" aria-labelledby="time-h" hidden>
+    <div class="col col-time">
+      <h1 class="t-h" id="time-h" tabindex="-1" data-part>Pick a time.</h1>
+      <!-- The sales video's place (ruled 27 Nov 2026: after the form, above
+           the calendar). Empty and hidden while VIDEO_SALES is null, so it
+           takes no space; with a video, demo.js draws its skip button and
+           the player here. -->
+      <div class="demo-video" data-video="sales" data-part data-time-open hidden></div>
+      <p class="t-lead" id="time-line" data-part data-time-open data-time-line>Up to two working days ahead. All times are India time.</p>
+      <p class="t-lead" data-part data-time-done hidden>You are already booked. The time is in your email.</p>
+      <div class="cal-area" data-cal data-part data-time-open></div>
+      <!-- When the calendar will not load (note-10's words for it; ruled
+           23 Nov: the address is FALLBACK_EMAIL). Row D2: after 12 seconds
+           the first line and "Try again"; after a second failure, the
+           address too. With no CAL_LINK the lines stand at once, with no
+           button. -->
+      <div class="cal-fail" data-cal-fail data-part hidden>
+        <p class="t-p">The calendar did not load. Check the connection and try again.</p>
+        <p class="t-p" data-cal-mail hidden>If it still does not load, write to <a data-mail href="#time"></a> with your name and number, and we will send you two times.</p>
+        <div class="actions"><button class="btn btn-line btn-lg" type="button" data-cal-retry hidden>Try again</button></div>
+      </div>
+      <!-- The supervisor's checklist, under the calendar and quiet (ruled
+           27 Nov 2026): shown while the offer is on, once the details were
+           sent in this tab. -->
+      <div class="offer offer-file" data-file-card data-part hidden>
+        <h2 class="offer-h">Your supervisor's checklist.</h2>
+        <p class="t-p">One A4 page, to print for each supervisor.</p>
+        <a class="btn btn-line btn-lg" data-file download="massetto-supervisor-checklist.pdf">Download the checklist</a>
+      </div>
+      <p class="t-change" data-part data-time-open>Want to change an answer? <a href="#q1" data-go="q1">Go back.</a></p>
+    </div>
+  </section>
+
+  <!-- 9. Booked (#booked). -->
+  <section class="step step-booked" data-step="booked" aria-labelledby="booked-h" hidden>
+    <div class="col col-text">
+      <h1 class="t-h" id="booked-h" tabindex="-1" data-part>You are booked.</h1>
+      <!-- The words about the call, as in step 1: each once, here. -->
+      <div data-booked-full>
+        <p class="t-lead" data-part><span data-b="when"></span>, India time. A quick meeting, on Google Meet.</p>
+        <p class="t-p" data-part>The invite and the meeting link are on their way to <span data-b="email"></span>.</p>
+        <p class="t-p" data-part data-b-remind hidden>We will also remind you on WhatsApp, at <span data-b="phone"></span>.</p>
+      </div>
+      <p class="t-lead" data-part data-booked-again hidden>The time and the meeting link are in your email.</p>
+
+      <!-- The second video's slot: empty and hidden while VIDEO_TWO is null. -->
+      <div class="demo-video" data-video="two" data-part hidden></div>
+
+      <p class="t-p" data-part data-who="all">Who joins: the owner or a manager. Bring a supervisor too if you like.</p>
+      <p class="t-p" data-part data-who="decide" hidden>Please bring the person who decides, or your partner or family, so they see it too.</p>
+      <p class="t-p" data-part>To move or cancel the call, use the link in the email.</p>
+      <!-- The same card as on #time, shown while the offer is on. -->
+      <div class="offer offer-file" data-file-card data-part hidden>
+        <h2 class="offer-h">Your supervisor's checklist.</h2>
+        <p class="t-p">One A4 page, to print for each supervisor.</p>
+        <a class="btn btn-line btn-lg" data-file download="massetto-supervisor-checklist.pdf">Download the checklist</a>
+      </div>
+      <p class="t-p" data-part>Meanwhile, the sample company is open.</p>
+      <div class="actions" data-part>
+        <span class="with-note">
+          <a class="btn btn-line btn-lg" href="https://massetto-sample.vercel.app" target="_blank" rel="noopener" data-sample>Open the sample company</a>
+          <span class="note">No sign-up</span>
+        </span>
+      </div>
+      <p class="t-change" data-part><a href="/massetto">Back to the Massetto page</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="demo-foot">
+  <p data-foot="calls" data-set="HOURS_CALLS">Demo calls are held Monday to Friday, 11 am to 1 pm and 3 pm to 5 pm India time.</p>
+  <p data-foot="messages" data-set="HOURS_MESSAGES" hidden>We answer messages from 10 am to 6 pm India time, Monday to Friday.</p>
+  <p class="foot-name">Massetto by Halcyon</p>
+</footer>
+
+<!-- The product page's coat glyphs (#c1 to #c3 of index.html), for the
+     three lines of step 1 and the sales video's skip button only. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="c1"><polygon points="24,25 44,33.5 24,42 4,33.5" fill="#D89B3C" fill-opacity="0.75"/><polygon points="4,33.5 24,42 24,44 4,35.5" fill="#B07A2A"/><polygon points="24,42 44,33.5 44,35.5 24,44" fill="#9C6B24"/></g>
+    <g id="c2"><polygon points="24,18 44,26.5 24,35 4,26.5" fill="#8F8B82"/><polygon points="4,26.5 24,35 24,37 4,28.5" fill="#7D7970"/><polygon points="24,35 44,26.5 44,28.5 24,37" fill="#6C6861"/></g>
+    <g id="c3"><polygon points="24,11 44,19.5 24,28 4,19.5" fill="#9DA3A6"/><polygon points="4,19.5 24,28 24,30 4,21.5" fill="#878D90"/><polygon points="24,28 44,19.5 44,21.5 24,30" fill="#767C7F"/></g>
+  </defs>
+</svg>
+</body>
+</html>

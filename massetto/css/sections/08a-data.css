@@ -1,0 +1,112 @@
+/* 8a. Your company's records, and who can see them. Daylight's lit card on
+   the studio ground: the heading, one real crop of the app's Settings,
+   Location (the three modes), and twelve plain facts in two columns, six
+   under the heading and six under the crop (one column on a phone, the
+   crop between the sixth and the seventh), each a bold first clause and
+   one sentence. No icons, no shields, no badges.
+
+   The crop (row P): the app's Location card in its own narrow layout, where
+   its lines wrap inside the card, captured 2328 px wide: 540 app px wide at
+   2328 / 540 for a laptop (settings-location), 460 at 2328 / 460 for a
+   phone (settings-location-phone, by the picture's own source). The part
+   shown is the whole card with a few app px around it: --ox --oy its top
+   left corner in capture pixels, --vw --hh its width and height. It is
+   scaled to fit the window (--k, capture pixels to CSS px: the window's
+   width over --vw, or its height over --hh, whichever is less; about 0.9
+   of the app's own size at 1280, 0.72 on a phone), so the window never
+   cuts a line at any width. A window taller than the card shows the app's
+   next card below it; a window wider shows the app's own ground at the
+   left, where the crop's ground is the same colour. The right edge only
+   softens. Nothing in the picture is painted over.
+
+   Every rest state is the final frame: with no script, under reduced
+   motion and under Less motion the card is simply there. motion.js
+   (records()) lifts the card once where motion is allowed. */
+
+.rec { padding: clamp(64px, 8vw, 112px) 0 0; }
+.rec + .rec { padding-top: clamp(40px, 5vw, 72px); }
+/* a link to #data lands the card about 32 px under the nav, not the
+   section's top padding */
+.rec--data { scroll-margin-top: calc(16px - clamp(64px, 8vw, 112px)); }
+
+/* Daylight's lit card, shared by the three sections of this row: the card's
+   ground, a white pool of light, the contact shadow and the long one. */
+.lit {
+  position: relative; isolation: isolate;
+  background: var(--card); border-radius: var(--r-card);
+  box-shadow: 0 0 0 1px var(--line), var(--shadow-contact), var(--shadow-long);
+}
+.lit::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  right: 4%; top: 4%; width: 62%; height: 70%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0));
+}
+
+.data-card {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(32px, 4.8vw, 64px);
+  padding: clamp(36px, 4.4vw, 60px) clamp(28px, 4.4vw, 56px) clamp(24px, 3vw, 40px);
+}
+.data-col { min-width: 0; display: flex; flex-direction: column; }
+.data-h {
+  font-size: clamp(2rem, 1.3rem + 2vw, 3.1rem);
+  line-height: 1.06; letter-spacing: -0.026em; font-stretch: 104%;
+  max-width: 10em; margin-bottom: clamp(28px, 3.4vw, 44px);
+}
+
+/* --------------------------------------------------------- the crop */
+.data-win {
+  --ox: 17; --oy: 716; --vw: 2293; --hh: 1535; --vh: 338;
+  position: relative; margin: 0 0 clamp(28px, 3.4vw, 44px);
+  background: var(--white); border-radius: var(--r-window); overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(23, 24, 26, 0.10), var(--shadow-contact), 0 34px 70px -34px rgba(23, 24, 26, 0.30);
+}
+.data-win-bar { display: flex; gap: 6px; align-items: center; height: 26px; padding: 0 12px; border-bottom: 1px solid var(--line); background: #FBFBFA; }
+.data-win-bar i { width: 7px; height: 7px; border-radius: 50%; background: rgba(23, 24, 26, 0.14); }
+.data-crop {
+  position: relative; overflow: hidden; height: calc(var(--vh) * 1px);
+  background: #E6EEF1;
+  container-type: inline-size;
+  -webkit-mask-image: linear-gradient(to right, #000 94%, transparent);
+  mask-image: linear-gradient(to right, #000 94%, transparent);
+}
+.data-crop img {
+  --k: min(calc(100cqw / var(--vw)), calc(var(--vh) * 1px / var(--hh)));
+  position: absolute; max-width: none; height: auto;
+  width: calc(2328 * var(--k));
+  left: calc(100cqw - (var(--ox) + var(--vw)) * var(--k));
+  top: calc(var(--oy) * var(--k) * -1);
+}
+
+/* -------------------------------------------------------- the facts */
+/* six in each column, each under a hairline; the columns end where their
+   words end, not on a shared line */
+.data-facts li {
+  padding: 16px 0 18px;
+  border-top: 1px solid var(--line-2);
+}
+.data-facts p {
+  font-size: 16.5px; line-height: 1.52; color: var(--ink-2);
+  letter-spacing: -0.004em; max-width: 34em;
+}
+.data-facts strong { font-weight: 600; color: var(--ink); letter-spacing: -0.012em; }
+
+/* ------------------------------------------------------------ tablets */
+@media (max-width: 899px) {
+  .data-card { grid-template-columns: minmax(0, 1fr); }
+  .data-h { max-width: 12em; }
+  .data-col + .data-col { margin-top: clamp(20px, 3vw, 28px); }
+}
+
+/* ------------------------------------------------------------- phones */
+@media (max-width: 599px) {
+  .data-card { padding: 28px 18px 14px; border-radius: 22px; }
+  .data-h { font-size: clamp(1.75rem, 1.2rem + 2.6vw, 2.1rem); margin-bottom: 20px; }
+  .data-win { --ox: 30; --oy: 941; --vw: 2267; --hh: 1893; --vh: 296; margin-bottom: 24px; }
+  .data-crop {
+    -webkit-mask-image: linear-gradient(to right, #000 93%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 93%, transparent 100%);
+  }
+  .data-facts li { padding: 14px 0 16px; }
+  .data-facts p { font-size: 16px; }
+}

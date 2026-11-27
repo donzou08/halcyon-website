@@ -1,0 +1,122 @@
+/* 1. Nav. Glow's shape (the mark and the name at the left, the links, an
+   outlined and a filled pill at the right), Coats' rolling letters and the
+   hairline once the page moves, Daylight's Menu on a phone. */
+
+.nav {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(244, 243, 240, 0);
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+.nav.is-scrolled {
+  background: rgba(244, 243, 240, 0.9);
+  -webkit-backdrop-filter: saturate(1.2) blur(14px); backdrop-filter: saturate(1.2) blur(14px);
+  box-shadow: 0 1px 0 var(--line);
+}
+/* With script off nothing marks the page as moved, so the nav keeps its
+   ground at all times and no words show through it (row 7). */
+html:not(.js) .nav {
+  background: rgba(244, 243, 240, 0.9);
+  -webkit-backdrop-filter: saturate(1.2) blur(14px); backdrop-filter: saturate(1.2) blur(14px);
+  box-shadow: 0 1px 0 var(--line);
+}
+.nav-bar {
+  width: min(var(--max), 100% - 2 * var(--gutter)); margin-inline: auto;
+  height: var(--nav-h); display: flex; align-items: center; gap: 36px;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+  white-space: nowrap; flex: none; min-height: 44px;
+}
+.brand [data-mark] { --mark: 28px; display: inline-block; width: var(--mark); height: var(--mark); line-height: 0; flex: none; }
+.brand [data-mark] img { width: 100%; height: 100%; }
+.brand-name { font-size: 18px; font-weight: 650; letter-spacing: -0.02em; font-stretch: 108%; }
+.brand-by { font-size: 14px; color: var(--ink-3); letter-spacing: -0.005em; margin-left: -3px; }
+
+.nav-links { display: flex; gap: 28px; }
+/* 13 px above and below: a 44 px target (row P2; it was 43 px) */
+.nav-links a {
+  font-size: 15px; font-weight: 500; color: var(--ink-2); text-decoration: none;
+  line-height: 1.25; padding-block: 13px;
+  transition: color 200ms ease;
+}
+.nav-end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+/* Log in (row D3): a plain text link at the right, before the two pills,
+   in the links' own type, rolling as they do. Its address is the page's one
+   setting (js/settings.js, data-app-login). Where the links give way to
+   the Menu, Log in is the Menu's last item instead. */
+.nav-login {
+  font-size: 15px; font-weight: 500; color: var(--ink-2); text-decoration: none;
+  line-height: 1.25; padding: 13px 6px; margin-right: 10px; white-space: nowrap;
+  transition: color 200ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .nav-login:hover { color: var(--ink); }
+}
+
+/* Rolling letters: each letter doubled in a clipped box and rolled up one
+   line on hover, 520 ms, 50 ms apart (Coats). */
+.rc { display: inline-block; overflow: hidden; height: 1.25em; vertical-align: top; }
+.rc-in { display: block; transition: transform 520ms var(--ease); transition-delay: calc(var(--i) * 50ms); }
+.rc-in > span { display: block; height: 1.25em; white-space: pre; }
+@media (hover: hover) and (pointer: fine) {
+  .roll:hover .rc-in, .roll:focus-visible .rc-in { transform: translateY(-50%); }
+  .nav-links a:hover { color: var(--ink); }
+}
+
+.menu-btn {
+  display: none; min-height: 44px; padding: 0 16px; border-radius: 999px;
+  border: 0; box-shadow: inset 0 0 0 1px var(--line-2); background: var(--white); color: var(--ink);
+  font: 600 14.5px/1 var(--font); cursor: pointer;
+  transition: transform 120ms var(--ease);
+}
+.menu-btn:active { transform: scale(0.97); }
+.menu { display: none; }
+
+@media (max-width: 1080px) {
+  .nav-links { display: none; }
+  .menu-btn { display: inline-flex; align-items: center; }
+  .menu:not([hidden]) {
+    display: grid; padding: 4px var(--gutter) 18px;
+    background: var(--studio); box-shadow: 0 1px 0 var(--line);
+  }
+  .menu a { padding: 13px 0; font-size: 17px; text-decoration: none; border-top: 1px solid var(--line); }
+  /* the sample company in two lines: its name, and under it what it asks
+     of no one */
+  .menu .menu-sample { display: flex; flex-direction: column; gap: 3px; }
+  .menu-cap { font-size: 13px; line-height: 1.35; color: var(--ink-3); }
+  .nav-login { display: none; }
+}
+/* "Book a demo" is short enough to keep its whole label at every width. */
+@media (max-width: 760px) {
+  .nav-sample { display: none; }
+  .nav-bar { gap: 12px; }
+  .nav-end { gap: 6px; }
+  .nav-end .btn-sm { padding: 0 14px; font-size: 14px; }
+  .menu-btn { padding: 0 14px; font-size: 14px; }
+}
+@media (max-width: 420px) {
+  .brand-by { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rc-in { transition: none; }
+}
+html.reduce .rc-in { transition: none; }
+
+/* One "Book a demo" on a phone's screen at a time (row D3). While the
+   phone's bottom bar shows (motion.js bar() sets .is-on on #bar), the nav's
+   pill fades out with it and back, 240 ms on the house curve, as the bar
+   does; it keeps its place, so the Menu stays where it is. With script off
+   the bar is never armed and the pill stays; on the first screen and at
+   the close there is no bar and the pill shows. Under reduced motion and
+   Less motion it only fades, 120 ms, as the bar does. */
+@media (max-width: 767px) {
+  html.bar-armed .nav-demo {
+    transition: opacity 240ms var(--ease), visibility 0s linear 0s, transform 120ms var(--ease), background-color 200ms ease, box-shadow 200ms ease;
+  }
+  html.bar-armed:has(#bar.is-on) .nav-demo {
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity 240ms var(--ease), visibility 0s linear 240ms, transform 120ms var(--ease), background-color 200ms ease, box-shadow 200ms ease;
+  }
+  html.reduce.bar-armed .nav-demo { transition: opacity 120ms linear, visibility 0s linear 0s; }
+  html.reduce.bar-armed:has(#bar.is-on) .nav-demo { transition: opacity 120ms linear, visibility 0s linear 120ms; }
+}

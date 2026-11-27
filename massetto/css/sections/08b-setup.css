@@ -1,0 +1,80 @@
+/* 8b. Setup, done with you. Daylight's lit card (.lit, in 08a-data.css):
+   the words at the left, and the app's own Machines list (ruled 23 Nov, in
+   place of the QR labels page) as a window that runs off the card's right
+   and bottom edges, cut by them, so the page reads as a sheet of the app
+   laid on the card rather than a framed picture. Under 900 px the window
+   sits under the words, cut the same way.
+
+   The window: the capture (2352 by 1752, the app's sidebar already off)
+   shown at a fixed scale --s, never shrunk to fit; --ox --oy the capture
+   pixel at its top left corner, here the list's calm rows from No. 2 down,
+   at a scale where each machine's number reads. Nothing in the picture is
+   painted over. Every rest state is the final frame. */
+
+.setup-card {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: clamp(28px, 4vw, 56px);
+  min-height: 520px; overflow: hidden;
+}
+.setup-words {
+  align-self: center;
+  padding: clamp(36px, 4.4vw, 60px) 0 clamp(36px, 4.4vw, 56px) clamp(28px, 4.4vw, 56px);
+}
+.setup-h {
+  font-size: clamp(2rem, 1.3rem + 2vw, 3.1rem);
+  line-height: 1.06; letter-spacing: -0.026em; font-stretch: 104%;
+  max-width: 9em;
+}
+.setup-lines { margin-top: clamp(22px, 2.6vw, 32px); display: grid; gap: 12px; }
+.setup-lines li {
+  font-size: clamp(17px, 0.95rem + 0.3vw, 19px); line-height: 1.45;
+  color: var(--ink); letter-spacing: -0.01em; max-width: 26em;
+}
+/* the price of setup, set apart under a hairline */
+.setup-price {
+  margin-top: clamp(22px, 2.6vw, 30px); padding-top: 18px;
+  border-top: 1px solid var(--line-2);
+  font-size: 16.5px; line-height: 1.5; color: var(--ink-2); max-width: 26em;
+}
+.setup-price .amt {
+  font-size: 1.36em; line-height: 1; font-weight: 600; color: var(--ink);
+  font-stretch: 108%; letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ----------------------------------------------------- the machines */
+.setup-fig { position: relative; min-width: 0; }
+.setup-win {
+  --s: 0.5; --ox: 40; --oy: 516;
+  position: absolute; left: 0; top: 52px; right: -1px; bottom: -1px; margin: 0;
+  overflow: hidden; background: #EEF4F6;
+  border-radius: 12px 0 0 0;
+  box-shadow: 0 0 0 1px rgba(23, 24, 26, 0.09), 0 1px 2px rgba(23, 24, 26, 0.08), 0 30px 60px -30px rgba(23, 24, 26, 0.30);
+}
+.setup-win img {
+  position: absolute; max-width: none; height: auto;
+  width: calc(2352px * var(--s));
+  left: calc(var(--ox) * var(--s) * -1px);
+  top: calc(var(--oy) * var(--s) * -1px);
+}
+
+/* ------------------------------------------------------------ tablets */
+@media (max-width: 899px) {
+  .setup-card { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .setup-words { padding: clamp(32px, 5vw, 44px) clamp(24px, 5vw, 40px) 8px; }
+  .setup-h { max-width: 12em; }
+  .setup-fig { height: 360px; margin-left: clamp(24px, 5vw, 40px); }
+  .setup-win { top: 24px; }
+}
+
+/* ------------------------------------------------------------- phones */
+@media (max-width: 599px) {
+  .setup-card { border-radius: 22px; }
+  .setup-words { padding: 28px 18px 6px; }
+  .setup-h { font-size: clamp(1.75rem, 1.2rem + 2.6vw, 2.1rem); }
+  .setup-lines { gap: 10px; }
+  .setup-lines li { font-size: 17px; }
+  .setup-price { font-size: 16px; }
+  .setup-fig { height: 296px; margin-left: 18px; }
+  .setup-win { --s: 0.44; --ox: 40; --oy: 516; top: 22px; }
+}

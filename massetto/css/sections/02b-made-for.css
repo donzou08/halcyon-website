@@ -1,0 +1,17 @@
+/* 2b. Made for: one quiet line between the first screen and the questions,
+   where the best pages keep their proof strip (note-10 7.5, ruled 23 Nov).
+   Hairlines above and below, 32 px of space, centred, 17 px in ink-2. No
+   logo, no figure, nothing else. Its rise on entry (14 px, 650 ms, once) is
+   motion.js's madeFor(); with no script, under reduced motion and under
+   Less motion the line simply stands. */
+
+.made-for-in {
+  border-block: 1px solid var(--line-2);
+  padding-block: 32px;
+}
+.made-for-line {
+  max-width: 44em; margin-inline: auto;
+  text-align: center; text-wrap: balance;
+  font-size: 17px; line-height: 1.5; letter-spacing: -0.005em;
+  color: var(--ink-2);
+}

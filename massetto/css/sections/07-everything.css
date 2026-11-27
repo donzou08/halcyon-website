@@ -1,0 +1,156 @@
+/* 7. Everything the company runs on. Glow's cells in the 7 and 5 rhythm:
+   twelve parts of the app, each a number, a title, one or two lines and a
+   real screen. Every line says only what the app does today.
+
+   A laptop screen is shown at a fixed scale, never shrunk to fit: --iw is
+   the capture's width in its own pixels, --s the scale it is shown at
+   (0.42 of a 2x capture is 0.84 of the app's own size, so its words read
+   as the app's own), --ox --oy the capture pixel at the window's top left
+   corner, --pox --poy the same under 600 px. The window is cut by the
+   cell's own edge; nothing in a picture is painted over, and every crop
+   leaves the app's sidebar out (the captures are encoded without it).
+
+   The reveal is Glow's rise and resolve in CSS (animation-timeline: view()),
+   armed only under html.js without .reduce, so with no script, under
+   reduced motion and under Less motion every cell is at rest. motion.js
+   scrubs the same frames where view() is missing. */
+
+.ev { padding: clamp(80px, 10vw, 144px) 0 clamp(80px, 10vw, 144px); }
+.ev-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px clamp(24px, 4vw, 64px); align-items: end; }
+.ev-lede {
+  max-width: 26em; padding-bottom: 6px;
+  font-size: clamp(17px, 0.95rem + 0.3vw, 19px); line-height: 1.5;
+  color: var(--ink-2); letter-spacing: -0.008em;
+}
+
+.ev-cells {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(14px, 1.7vw, 20px);
+  margin-top: clamp(36px, 4.6vw, 60px);
+}
+/* The list item holds the place in the grid and the id a link lands on; it
+   never moves. The card inside it is what rises, so the first question's
+   link to #machines lands the cell under the nav (the page's scroll padding)
+   wherever the card is in its rise. */
+.ev-cell { display: flex; min-width: 0; }
+.ev-card {
+  position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column;
+  padding: 10px;
+  background: var(--card); border-radius: var(--r-cell);
+  box-shadow: 0 0 0 1px var(--line), var(--shadow-contact);
+}
+.ev-cell--7 { grid-column: span 7; }
+.ev-cell--5 { grid-column: span 5; }
+
+/* ---------------------------------------------------------------- media */
+.ev-media {
+  --mh: clamp(300px, 26.5vw, 344px);
+  position: relative; overflow: hidden; height: var(--mh);
+  border-radius: 20px;
+  background:
+    radial-gradient(closest-side at 70% 30%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0)) 0 0 / 100% 120% no-repeat,
+    linear-gradient(180deg, #E4ECEF 0%, #EDF0EF 100%);
+  isolation: isolate;
+}
+
+/* a laptop screen: a window inset from the top and the left, cut by the
+   cell's right and bottom edges */
+.ev-win {
+  --l: 28px; --t: 28px;
+  --sx: var(--ox); --sy: var(--oy);
+  position: absolute; left: var(--l); top: var(--t); right: -1px; bottom: -1px;
+  margin: 0; overflow: hidden;
+  background: #F4F8F9;
+  border-radius: 12px 0 0 0;
+  box-shadow: 0 0 0 1px rgba(23, 24, 26, 0.09), 0 1px 2px rgba(23, 24, 26, 0.08), 0 30px 60px -30px rgba(23, 24, 26, 0.30);
+}
+/* the other cut: inset on both sides, cut by the bottom edge only */
+.ev-win--b { left: var(--l); right: var(--l); border-radius: 12px 12px 0 0; }
+.ev-win img {
+  position: absolute; max-width: none; height: auto;
+  width: calc(var(--iw) * var(--s) * 1px);
+  left: calc(var(--sx) * var(--s) * -1px);
+  top: calc(var(--sy) * var(--s) * -1px);
+  transition: transform 600ms var(--ease);
+}
+/* a few cells sit their window lower or further in, so twelve cells do not
+   read as one template */
+.ev-win--low { --t: 44px; }
+.ev-win--in { --l: 40px; }
+
+/* The Map: the map is the cell's ground, no window */
+.ev-media--map { background: #E3ECEF; }
+.ev-media--map .ev-win { left: 0; top: 0; right: 0; bottom: 0; border-radius: 0; box-shadow: none; background: transparent; }
+
+/* The field: two phones standing in the cell, cut by its bottom edge */
+/* (the same height as its row's other cell, so the two cells' words line up) */
+/* the floor shadow is cast by the pair, not by each phone (row 3's lesson:
+   the screen stays sharp) */
+.ev-phones {
+  position: absolute; inset: 30px 0 0;
+  display: flex; justify-content: center; align-items: flex-start;
+  filter: drop-shadow(0 1px 2px rgba(22, 26, 32, 0.14)) drop-shadow(0 18px 26px rgba(22, 26, 32, 0.16));
+}
+.ev-media--phones .kphone { flex: none; --pw: min(340px, 50%); }
+.ev-media--phones .kphone-screen { background: #E9EEF1; }
+.ev-media--phones .ev-back { margin-right: calc(var(--pw) * -0.22); margin-top: 22px; z-index: 0; }
+.ev-media--phones .ev-front { z-index: 1; }
+
+/* ----------------------------------------------------------------- words */
+.ev-text {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 6px;
+  align-content: start; padding: 22px 16px 14px 14px;
+}
+.ev-n {
+  grid-row: 1 / span 3; padding-top: 5px;
+  font-size: 14px; font-weight: 600; color: var(--ocean);
+  font-variant-numeric: tabular-nums; letter-spacing: 0.01em;
+}
+.ev-t { font-size: clamp(19px, 1rem + 0.45vw, 22px); line-height: 1.22; letter-spacing: -0.02em; font-weight: 600; }
+.ev-l { margin-top: 8px; max-width: 46ch; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+.ev-credit { margin-top: 10px; font-size: 13px; line-height: 1.4; color: var(--ink-3); }
+
+/* --------------------------------------------------- hover: a slow pan */
+@media (hover: hover) and (pointer: fine) {
+  html:not(.reduce) .ev-cell:hover .ev-win img { transform: translate(-1.5%, -2%); }
+  html:not(.reduce) .ev-cell:hover .ev-media--map .ev-win img { transform: translate(-3%, -2%); }
+}
+
+/* ----------------------------------------------- rise and resolve, CSS */
+@keyframes ev-rise {
+  from { opacity: 0; filter: blur(6px); transform: translateY(16px) scale(0.96); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html.js:not(.reduce) .ev-card {
+      animation: linear both ev-rise;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+/* ------------------------------------------------------------- tablets */
+@media (max-width: 899px) {
+  .ev-head { grid-template-columns: minmax(0, 1fr); }
+  .ev-cell--7, .ev-cell--5 { grid-column: span 12; }
+  .ev-media { --mh: clamp(280px, 52vw, 340px); }
+}
+
+/* -------------------------------------------------------------- phones */
+@media (max-width: 599px) {
+  .ev-card { padding: 8px; border-radius: 24px; }
+  .ev-media { --mh: 272px; border-radius: 17px; }
+  .ev-win { --l: 18px; --t: 20px; --sx: var(--pox, var(--ox)); --sy: var(--poy, var(--oy)); }
+  .ev-win--low { --t: 26px; }
+  .ev-win--in { --l: 18px; }
+  .ev-win img { width: calc(var(--iw) * var(--ps, var(--s)) * 1px); left: calc(var(--sx) * var(--ps, var(--s)) * -1px); top: calc(var(--sy) * var(--ps, var(--s)) * -1px); }
+  .ev-media--phones { --mh: 300px; }
+  .ev-phones { inset: 22px 0 0; }
+  .ev-media--phones .kphone { --pw: min(300px, 86%); }
+  .ev-media--phones .ev-back { display: none; }
+  .ev-text { grid-template-columns: 34px minmax(0, 1fr); padding: 18px 8px 10px 8px; }
+  .ev-t { font-size: 19px; }
+  .ev-l { font-size: 15.5px; }
+}

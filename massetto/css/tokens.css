@@ -1,0 +1,58 @@
+/* Massetto by Halcyon: the page's tokens.
+   One light ground (Daylight's studio), the cards and windows lighter still,
+   Coats' warm concrete only under the stage of section 4. The ocean is the
+   one accent; the cyan only as a hairline or the top coat's gloss. Ink from
+   Daylight, its contrast measured there. Archivo only. */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../assets/fonts/archivo-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 100% 125%;
+  font-display: swap;
+}
+
+:root {
+  --studio: #F4F3F0;
+  --card: #FAF9F7;
+  --white: #FFFFFF;
+  --concrete: #ECE9E2;
+
+  --ink: #17181A;
+  --ink-2: #4F5256;
+  --ink-3: #6B6E6A;
+  --line: rgba(23, 24, 26, 0.08);
+  --line-2: rgba(23, 24, 26, 0.14);
+  --hair: rgba(26, 26, 26, 0.10);
+
+  --ocean: #0C6E95;
+  --ocean-hover: #0A5F81;
+  --cyan: #3FB8CF;
+  --ocean-wash: rgba(12, 110, 149, 0.06);
+
+  /* objects on a floor: a contact shadow and a long soft one below */
+  --shadow-contact: 0 1px 2px rgba(23, 24, 26, 0.10);
+  --shadow-long: 0 40px 80px -30px rgba(23, 24, 26, 0.28);
+  --shadow-window: var(--shadow-contact), var(--shadow-long);
+
+  --r-window: 12px;
+  --r-card: 24px;
+  --r-cell: 28px;
+
+  --font: "Archivo", ui-sans-serif, system-ui, sans-serif;
+
+  /* The one curve, for every arrival, UI change and glide. */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --gutter: clamp(16px, 4vw, 48px);
+  --max: 1200px;
+  --nav-h: 68px;
+
+  /* The app's own coral, for "over" (the kilo) and for a field in error;
+     its ink for the error words, which must read at 14 px. */
+  --coral: #EF5A45;
+  --coral-ink: #A82318;
+}
+@media (max-width: 760px) {
+  :root { --nav-h: 60px; }
+}

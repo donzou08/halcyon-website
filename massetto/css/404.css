@@ -1,0 +1,32 @@
+/* The page for a wrong address (row 10). The site's ground, type, nav and
+   button (tokens.css, base.css, 01-nav.css); only what is new is here: the
+   nav lies over the page with no ground, as it does at the top of the two
+   pages, and the three lines stand centred in the screen's height. */
+
+/* (html body.nf outweighs 01-nav.css's ground for a page with no script) */
+html body.nf .nav { position: absolute; inset: 0 0 auto; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* As tall as the screen, the nav's height kept clear above and below, so
+   the words' middle is the screen's middle. */
+.nf-main {
+  min-height: 100vh; min-height: 100svh;
+  padding: var(--nav-h) var(--gutter);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+}
+.nf-h { max-width: 14em; }
+.nf-line {
+  margin-top: clamp(12px, 2svh, 18px); max-width: 30em;
+  font-size: clamp(17px, 0.85rem + 0.5vw, 20px); line-height: 1.45;
+  font-weight: 500; letter-spacing: -0.01em; color: var(--ink-2); text-wrap: balance;
+}
+.nf-back { margin-top: clamp(20px, 3.4svh, 30px); font-size: 17px; }
+.nf-back a {
+  display: inline-block; padding-block: 10px;
+  color: var(--ink); font-weight: 500;
+  text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px;
+  transition: color 200ms ease, text-decoration-color 200ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .nf-back a:hover { color: var(--ocean); text-decoration-color: currentColor; }
+}

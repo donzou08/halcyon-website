@@ -14,7 +14,9 @@
     {
       "source": "/flooring/demo/(.*)/assets/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
-    }
+    },
+    { "source": "/massetto", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] },
+    { "source": "/massetto/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] }
   ],
   "rewrites": [
     { "source": "/theworks/demos/:slug", "destination": "/theworks/demos/:slug/index.html" },
@@ -22,6 +24,7 @@
     { "source": "/theworks/:path*", "destination": "/theworks/index.html" },
     { "source": "/flooring/demo/quote/(.*)", "destination": "/flooring/demo/quote" },
     { "source": "/flooring/demo/crew/(.*)", "destination": "/flooring/demo/crew" },
+    { "source": "/massetto/:path*", "destination": "/massetto/404.html" },
     { "source": "/:path*", "destination": "/index.html" }
   ]
 }

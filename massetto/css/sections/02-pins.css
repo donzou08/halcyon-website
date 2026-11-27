@@ -1,0 +1,12 @@
+/* Rows 6 and 6b: the Map's pins arrive. js/map-pins.js lays one canvas
+   exactly over the first screen's picture, on a laptop only, while the pins
+   drop in (each when the reader can see it land, row 6b), then takes it
+   away; the picture under it is never changed. The canvas is inside the
+   window, so it rides the window's own scroll and scale. With no
+   script, on a phone, under reduced motion and under Less motion there is
+   no canvas and the plain capture stands. */
+.window .pins-layer {
+  position: absolute; left: 0; top: 0;
+  display: block; max-width: none;
+  pointer-events: none;
+}

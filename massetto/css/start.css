@@ -1,0 +1,99 @@
+/* The ad page (row F5, 27 Nov 2026): one column on the product page's
+   ground, type, buttons and nav. No script: nothing moves but a press. */
+
+.ad-nav .nav-bar { gap: 16px; }
+.ad-col { width: min(720px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+.ad-words { display: flex; flex-direction: column; align-items: center; text-align: center; }
+
+/* 1. The first words, the action, the Map */
+.ad-first { padding-top: clamp(22px, 4svh, 40px); }
+.ad-h {
+  font-size: min(clamp(34px, 18px + 3vw, 56px), 7.2svh); line-height: 1.02;
+  letter-spacing: -0.034em; font-stretch: 106%;
+}
+.ad-row { display: block; white-space: nowrap; }
+.ad-h .key { color: var(--ocean); }
+.ad-sub {
+  margin-top: clamp(12px, 2svh, 18px);
+  font-size: clamp(19px, 0.9rem + 0.6vw, 23px); line-height: 1.35;
+  font-weight: 500; letter-spacing: -0.014em; color: var(--ink-2);
+}
+.ad-words .made-for-line { margin-top: 10px; max-width: 30em; }
+.ad-act { margin-top: clamp(18px, 3svh, 26px); display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.btn-lg { min-height: 52px; padding: 0 28px; font-size: 16px; }
+.ad-cap { font-size: 13px; line-height: 1.3; color: var(--ink-3); letter-spacing: -0.003em; }
+.ad-stage { width: min(1040px, 100% - 2 * var(--gutter)); margin: clamp(26px, 4.4svh, 44px) auto 0; }
+.ad-window {
+  background: var(--white); border-radius: var(--r-window); overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(23, 24, 26, 0.10), var(--shadow-contact), 0 50px 90px -36px rgba(23, 24, 26, 0.34);
+}
+.ad-window-bar { display: flex; gap: 6px; align-items: center; height: 26px; padding: 0 12px; border-bottom: 1px solid var(--line); background: #FBFBFA; }
+.ad-window-bar i { width: 7px; height: 7px; border-radius: 50%; background: rgba(23, 24, 26, 0.14); }
+.ad-shot { width: 100%; height: auto; }
+.ad-credit { margin-top: 14px; font-size: 13px; line-height: 1.45; color: var(--ink-3); text-align: center; }
+
+/* 2 and 3. The call and the facts */
+.ad-part { padding-top: clamp(64px, 8vw, 104px); }
+.ad-h2 {
+  font-size: clamp(28px, 18px + 1.6vw, 40px); line-height: 1.08;
+  letter-spacing: -0.026em; font-stretch: 104%;
+}
+.ad-list, .ad-facts { margin-top: clamp(20px, 2.4vw, 28px); border-top: 1px solid var(--line-2); }
+.ad-list li {
+  display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 18px; align-items: center;
+  padding-block: 15px; border-bottom: 1px solid var(--line-2);
+  font-size: 17.5px; line-height: 1.5; text-wrap: pretty;
+}
+.glyph { width: 44px; height: auto; filter: drop-shadow(0 1px 2px rgba(26, 26, 24, 0.12)); }
+.ad-facts li { padding-block: 16px; border-bottom: 1px solid var(--line-2); }
+.ad-facts p { font-size: 17px; line-height: 1.55; color: var(--ink-2); letter-spacing: -0.006em; text-wrap: pretty; }
+.ad-facts strong { font-weight: 600; color: var(--ink); }
+/* Row P2: at most about 70 characters a line (a tablet's 720 px column gave
+   85 to 98) */
+.ad-list li > span, .ad-facts p { max-width: 48ch; }
+/* the 15 day promise: the product page's band, its first words the heading */
+.ad-promise {
+  margin-top: 28px; padding: clamp(26px, 3vw, 34px) clamp(22px, 3.4vw, 36px);
+  background: var(--card); border-radius: var(--r-card); box-shadow: 0 0 0 1px var(--hair);
+  font-size: 17px; line-height: 1.55; color: var(--ink-2); letter-spacing: -0.008em; text-wrap: pretty;
+}
+.ad-promise strong {
+  display: block; margin-bottom: 10px;
+  font-size: clamp(20px, 1rem + 0.5vw, 24px); line-height: 1.2;
+  font-weight: 600; letter-spacing: -0.02em; font-stretch: 106%; color: var(--ink);
+}
+
+/* Row P2 (27 Nov 2026): on a laptop the call and the facts take the Map
+   window's width and edges, as the product page sets "Where it stops": the
+   heading in the left column, the lines, the facts and the promise in the
+   right one (at most about 70 characters a line). The first screen and the
+   foot stay centred, as on the product page. */
+@media (min-width: 1000px) {
+  .ad-part .ad-col {
+    width: min(1040px, 100% - 2 * var(--gutter));
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    column-gap: clamp(40px, 5vw, 72px); align-items: start;
+  }
+  .ad-part .ad-h2 { grid-column: 1; padding-top: 14px; }
+  .ad-list, .ad-facts, .ad-promise { grid-column: 2; }
+  .ad-list, .ad-facts { margin-top: 0; }
+}
+
+/* 4. The foot */
+.ad-end { padding: clamp(88px, 10vw, 128px) 0 clamp(64px, 8vw, 96px); }
+.ad-foot { padding: 22px 0 34px; border-top: 1px solid var(--line); text-align: center; }
+.ad-foot-name { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; color: var(--ink-2); }
+.ad-foot-line { margin-top: 8px; font-size: 13.5px; line-height: 1.5; color: var(--ink-3); }
+
+@media (max-width: 767px) {
+  .ad-col { width: calc(100% - 32px); }
+  .ad-h { font-size: min(9.2vw, 2.6rem); letter-spacing: -0.03em; }
+  .ad-act { align-self: stretch; gap: 5px; }
+  .ad-act .btn { width: 100%; }
+  .ad-window { border-radius: 16px; }
+  .ad-window-bar { display: none; }
+  .ad-list li { grid-template-columns: 40px minmax(0, 1fr); gap: 14px; font-size: 16.5px; }
+  .glyph { width: 40px; }
+  .ad-facts p, .ad-promise { font-size: 16.5px; }
+  .ad-promise { border-radius: 22px; }
+}

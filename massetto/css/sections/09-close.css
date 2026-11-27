@@ -1,0 +1,76 @@
+/* 9. Close. Glow's close: the studio ground with one white pool of light,
+   everything centred (with the first screen, the only centred section).
+   The film's end card: the big mark, about 160 px, over the lockup's words
+   "Massetto by Halcyon"; the one line; the two actions with their captions,
+   side by side on a laptop, stacked on a phone. Nothing else.
+
+   The lockup (lockup-light.svg, 765 by 176) carries its own small mark at
+   its left; here the big mark stands over it, so only the words are shown:
+   the picture is cut to the box x 128 to 765, y 40 to 140 of its viewBox
+   (the words run from x 144, cap top y 54, to about x 736, descender y
+   125). Drawn, never retyped.
+
+   The mark floats (mark.js, data-mark-float) and claps once as it arrives,
+   then every 12 s in view. The line's words rise once, as the first
+   screen's do, and the actions after them (motion.js, close()). With no
+   script, under reduced motion and under Less motion all of it is at
+   rest. */
+
+.close {
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: clamp(112px, 14vw, 200px) 0 clamp(96px, 12vw, 168px);
+  text-align: center;
+}
+.close-field {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side at 50% 44%, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.8) 38%, rgba(255, 255, 255, 0) 100%) 50% 0 / min(1280px, 130%) 100% no-repeat;
+}
+.close-in {
+  width: min(960px, 100% - 2 * var(--gutter)); margin-inline: auto;
+  display: flex; flex-direction: column; align-items: center;
+}
+
+.close-mark {
+  --mark: clamp(120px, 11vw + 20px, 160px);
+  display: block; width: var(--mark); height: var(--mark); line-height: 0;
+  /* the mark's own floor: one soft contact shadow under the slab */
+  filter: drop-shadow(0 18px 22px rgba(7, 64, 92, 0.16));
+}
+.close-mark img, .close-mark svg { width: 100%; height: 100%; }
+
+.close-lockup {
+  /* the words under the mark, quieter than the line below them */
+  --lw: clamp(200px, 10vw + 110px, 250px);
+  width: var(--lw); aspect-ratio: 637 / 100; overflow: hidden;
+  margin-top: clamp(14px, 1.6vw, 20px);
+}
+.close-lockup img {
+  max-width: none; height: auto;
+  width: calc(var(--lw) * 765 / 637);
+  margin-left: calc(var(--lw) * -128 / 637);
+  margin-top: calc(var(--lw) * -40 / 637);
+}
+
+.close-h {
+  margin-top: clamp(36px, 4.4vw, 56px);
+  font-size: clamp(2.1rem, 1.3rem + 2.8vw, 4rem);
+  line-height: 1.04; letter-spacing: -0.032em; font-stretch: 106%;
+  max-width: 13em;
+}
+
+.close-actions {
+  display: flex; justify-content: center; align-items: flex-start;
+  gap: clamp(14px, 1.6vw, 20px);
+  margin-top: clamp(32px, 3.8vw, 44px);
+}
+.close-act { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.close-act .btn { min-height: 52px; padding: 0 28px; font-size: 16px; }
+.close-cap { font-size: 14.5px; line-height: 1.4; color: var(--ink-3); }
+
+/* ------------------------------------------------------------- phones */
+@media (max-width: 599px) {
+  .close { padding: 96px 0 88px; }
+  .close-h { font-size: clamp(2rem, 8.6vw, 2.4rem); max-width: 10em; }
+  .close-actions { flex-direction: column; align-items: stretch; width: 100%; gap: 18px; }
+  .close-act .btn { width: 100%; }
+}

@@ -1,0 +1,1017 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Massetto by Halcyon. The app an industrial flooring contractor runs the company on.</title>
+<meta name="description" content="Quotations by system and thickness, sites coat by coat, material by the kilo, and every machine and supervisor on one map. Built only for industrial flooring contractors in India.">
+<meta name="theme-color" content="#F4F3F0">
+<meta name="color-scheme" content="light">
+<!-- The card a pasted link shows. The address, ruled 27 Nov 2026, is set by
+     tools/set-address.mjs, which writes all three in every page. -->
+<link rel="canonical" href="https://halcyon.uno/massetto">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Massetto by Halcyon">
+<meta property="og:title" content="Massetto by Halcyon. The app an industrial flooring contractor runs the company on.">
+<meta property="og:description" content="Quotations by system and thickness, sites coat by coat, material by the kilo, and every machine and supervisor on one map. Built only for industrial flooring contractors in India.">
+<meta property="og:url" content="https://halcyon.uno/massetto">
+<meta property="og:image" content="https://halcyon.uno/massetto/assets/share/massetto-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Massetto by Halcyon. Your whole company. On one map. Built only for industrial flooring contractors.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/massetto/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/massetto/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/massetto/vendor/lenis.css">
+<link rel="stylesheet" href="/massetto/css/tokens.css">
+<link rel="stylesheet" href="/massetto/css/base.css">
+<link rel="stylesheet" href="/massetto/css/sections/01-nav.css">
+<link rel="stylesheet" href="/massetto/css/sections/02-first.css">
+<link rel="stylesheet" href="/massetto/css/sections/02-pins.css">
+<link rel="stylesheet" href="/massetto/css/sections/02b-made-for.css">
+<link rel="stylesheet" href="/massetto/css/sections/03-questions.css">
+<link rel="stylesheet" href="/massetto/css/sections/04-coats.css">
+<link rel="stylesheet" href="/massetto/css/sections/05-kilo.css">
+<link rel="stylesheet" href="/massetto/assets/shared/phone.css">
+<link rel="stylesheet" href="/massetto/css/sections/06-day.css">
+<link rel="stylesheet" href="/massetto/css/sections/07-everything.css">
+<link rel="stylesheet" href="/massetto/css/sections/08a-data.css">
+<link rel="stylesheet" href="/massetto/css/sections/08b-setup.css">
+<link rel="stylesheet" href="/massetto/css/sections/08c-plans.css">
+<link rel="stylesheet" href="/massetto/css/sections/08d-questions.css">
+<link rel="stylesheet" href="/massetto/css/sections/09-close.css">
+<link rel="stylesheet" href="/massetto/css/sections/10-footer.css">
+<link rel="stylesheet" href="/massetto/css/sections/11-bar.css">
+<!-- The page's settings (the app's address for Log in), before anything
+     reads them. -->
+<script src="/massetto/js/settings.js"></script>
+<!-- motion.js runs first and only marks <html> (.js, .reduce); its work waits
+     for DOMContentLoaded, by which time the deferred libraries have run.
+     Row 8: only what the first screen's entrance needs is here. Once the
+     entrance has started, motion.js fetches ScrollTrigger,
+     CustomBounce and /massetto/assets/shared/mark.js, and Lenis on a laptop with a
+     fine pointer only. -->
+<script src="/massetto/js/motion.js"></script>
+<script defer src="/massetto/vendor/gsap.min.js" fetchpriority="high"></script>
+<script defer src="/massetto/vendor/SplitText.min.js" fetchpriority="high"></script>
+<script defer src="/massetto/vendor/CustomEase.min.js" fetchpriority="high"></script>
+<!-- Rows 6 and 6b: the Map's pins arriving, on a laptop only (data-pins
+     below), are built and SWITCHED OFF. Row 7's checker found that the
+     motion can read as a page still loading. To switch it on again, load
+     /massetto/js/map-pins.js here with a deferred script tag. -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<!-- 1. Nav -->
+<header class="nav" id="nav">
+  <div class="nav-bar">
+    <a class="brand" href="#top" aria-label="Massetto by Halcyon, top of the page">
+      <span data-mark><img src="/massetto/assets/brand/mark.svg" width="28" height="28" alt=""></span>
+      <span class="brand-name" translate="no">Massetto</span>
+      <span class="brand-by">by Halcyon</span>
+    </a>
+    <nav class="nav-links" aria-label="Page">
+      <a class="roll" href="#day">Product</a>
+      <a class="roll" href="#everything">Features</a>
+      <a class="roll" href="#plans">Plans</a>
+      <a class="roll" href="#questions">Questions</a>
+    </nav>
+    <div class="nav-end">
+      <!-- Log in goes to the app's address, set in js/settings.js
+           (data-app-login); same tab. -->
+      <a class="roll nav-login" href="https://massetto.halcyon.uno" data-app-login>Log in</a>
+      <a class="btn btn-line btn-sm nav-sample" href="https://massetto-sample.vercel.app" target="_blank" rel="noopener">Open the sample company</a>
+      <a class="btn btn-primary btn-sm nav-demo" href="/massetto/demo" data-demo>Book a demo</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+  </div>
+  <nav class="menu" id="menu" aria-label="Page, on a phone" hidden>
+    <a href="#day">Product</a>
+    <a href="#everything">Features</a>
+    <a href="#plans">Plans</a>
+    <a href="#questions">Questions</a>
+    <a class="menu-sample" href="https://massetto-sample.vercel.app" target="_blank" rel="noopener"><span>Open the sample company</span><span class="menu-cap">No sign-up</span></a>
+    <a href="https://massetto.halcyon.uno" data-app-login>Log in</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- 2. First screen: the words, then the owner's Map in one large window,
+       standing on the finish coat. -->
+  <section class="first" id="top" aria-labelledby="first-h">
+    <div class="first-light" aria-hidden="true"></div>
+
+    <div class="first-words">
+      <!-- The headline, (a) and only (a) in the page. It is set in three
+           rows so "industrial flooring" can stand still while the words
+           above and below it take turns; motion.js adds the other two
+           wordings as drawn text only (no page text, hidden from screen
+           readers), so the heading's name is always (a). -->
+      <h1 id="first-h" data-headline><span class="hl-row hl-pre"><span class="hl-mask"><span class="hl-w" data-k="a">Built only for</span></span></span>
+        <span class="hl-row hl-key"><span class="hl-key-in"><span class="key">industrial flooring</span></span></span>
+        <span class="hl-row hl-suf"><span class="hl-mask"><span class="hl-w" data-k="a">contractors.</span></span></span></h1>
+      <script>window.Massetto && window.Massetto.headline(document.getElementById('first-h'));</script>
+      <p class="first-sub" data-in>Your whole company. On one map.</p>
+      <!-- Each action with its quiet caption under it (row D3). They rise
+           with the buttons: the whole block is one [data-in]. -->
+      <div class="first-actions" data-in>
+        <div class="first-act">
+          <a class="btn btn-primary" href="/massetto/demo" data-demo>Book a demo</a>
+          <p class="first-cap">A quick meeting, online</p>
+        </div>
+        <div class="first-act">
+          <a class="btn btn-line" href="https://massetto-sample.vercel.app" target="_blank" rel="noopener">Open the sample company</a>
+          <p class="first-cap">No sign-up</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="first-stage">
+      <!-- The finish coat: the mark's own top plane, laid as the floor the
+           window stands on. -->
+      <svg class="first-coat" viewBox="0 0 1400 520" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="fc-top" gradientUnits="userSpaceOnUse" x1="200" y1="0" x2="1100" y2="500">
+            <stop offset="0" stop-color="#D4F3F7"/>
+            <stop offset="0.55" stop-color="#8ED8E6"/>
+            <stop offset="1" stop-color="#4EC3D8"/>
+          </linearGradient>
+          <linearGradient id="fc-edge" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1400" y2="0">
+            <stop offset="0" stop-color="#1E8FB3"/>
+            <stop offset="1" stop-color="#0C6E95"/>
+          </linearGradient>
+          <linearGradient id="fc-band" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+            <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.75"/>
+            <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+          </linearGradient>
+          <clipPath id="fc-face"><polygon points="140,0 1260,0 1400,480 0,480"/></clipPath>
+        </defs>
+        <g class="first-coat-laid">
+          <polygon points="0,480 1400,480 1400,500 0,500" fill="url(#fc-edge)"/>
+          <polygon points="140,0 1260,0 1400,480 0,480" fill="url(#fc-top)"/>
+          <g clip-path="url(#fc-face)">
+            <rect class="first-coat-band" x="-420" y="-20" width="320" height="540" fill="url(#fc-band)" transform="skewX(-28)"/>
+          </g>
+          <polyline points="0,480 140,0 1260,0 1400,480" fill="none" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="1" vector-effect="non-scaling-stroke"/>
+          <polyline points="0,480 1400,480" fill="none" stroke="#3FB8CF" stroke-opacity="0.9" stroke-width="1" vector-effect="non-scaling-stroke"/>
+        </g>
+      </svg>
+
+      <div class="win-spring">
+        <div class="win-rise">
+          <div class="win-tilt">
+            <figure class="window" data-pins>
+              <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <picture>
+                <source media="(max-width: 767px)" type="image/avif" srcset="/massetto/assets/img/map-phone-600.avif 600w, /massetto/assets/img/map-phone-900.avif 900w, /massetto/assets/img/map-phone-1150.avif 1150w" sizes="calc(100vw - 32px)">
+                <source media="(max-width: 767px)" type="image/webp" srcset="/massetto/assets/img/map-phone-600.webp 600w, /massetto/assets/img/map-phone-900.webp 900w, /massetto/assets/img/map-phone-1150.webp 1150w" sizes="calc(100vw - 32px)">
+                <source type="image/avif" srcset="/massetto/assets/img/map-laptop-960.avif 960w, /massetto/assets/img/map-laptop-1600.avif 1600w, /massetto/assets/img/map-laptop-2352.avif 2352w" sizes="min(1040px, 100vw - 64px)">
+                <img class="window-shot" src="/massetto/assets/img/map-laptop-1600.webp" srcset="/massetto/assets/img/map-laptop-960.webp 960w, /massetto/assets/img/map-laptop-1600.webp 1600w, /massetto/assets/img/map-laptop-2352.webp 2352w" sizes="min(1040px, 100vw - 64px)" width="2352" height="1752" alt="The owner's Map: every running site with its machines, the supervisors on their rounds, and the two sites that need a look listed first" fetchpriority="high" decoding="async">
+              </picture>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="first-credit">Map tiles: OpenFreeMap, OpenMapTiles, data from OpenStreetMap.</p>
+  </section>
+
+  <!-- 2b. Made for: who Massetto is for, said once, in one quiet line (note-10
+       7.5, ruled 23 Nov). Its "three" is MIN_SITES of demo/settings.js, and
+       the sweep fails when they differ. No second line. -->
+  <section class="made-for">
+    <div class="wrap made-for-in">
+      <p class="made-for-line">Made for flooring firms running three or more sites at a time, with supervisors on site.</p>
+    </div>
+  </section>
+
+  <!-- 3. The questions you ask all day -->
+  <section class="questions-ask" id="ask" aria-labelledby="ask-h">
+    <div class="wrap">
+      <div class="ask-panel">
+        <h2 class="ask-h" id="ask-h">The questions you ask all day.</h2>
+        <ul class="bubbles">
+          <li class="bubble-row b1"><a class="bubble" href="#machines"><span>Where is the shot blaster?</span><svg class="bubble-go" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 8l5 5 5-5"/></svg></a></li>
+          <li class="bubble-row b2"><a class="bubble" href="#kilo"><span>How much primer did that site use?</span><svg class="bubble-go" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 8l5 5 5-5"/></svg></a></li>
+          <li class="bubble-row b3"><a class="bubble" href="#day"><span>Has the supervisor reached the site?</span><svg class="bubble-go" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 8l5 5 5-5"/></svg></a></li>
+          <li class="bubble-row b4" aria-hidden="true"><span class="typing"><i></i><i></i><i></i></span></li>
+        </ul>
+        <p class="stop">Stop asking.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Built for one trade: the slab, the four coats, the site's Layers
+       card on the finished floor -->
+  <section class="coats" id="trade" aria-labelledby="trade-h">
+    <div class="wrap coats-grid">
+      <div class="coats-still">
+        <div class="stage" id="stage">
+          <div class="layer slab" aria-hidden="true">
+            <svg class="plane" viewBox="0 0 760 620" preserveAspectRatio="xMidYMid meet" focusable="false">
+              <defs>
+                <filter id="slabshadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="26"/></filter>
+                <pattern id="slabtex" patternUnits="userSpaceOnUse" width="768" height="429" patternTransform="translate(330 410) scale(1 0.625) rotate(45)">
+                  <image href="/massetto/assets/slab-texture.jpg" width="768" height="429" preserveAspectRatio="none"/>
+                </pattern>
+                <linearGradient id="slableft" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A9A59C"/><stop offset="1" stop-color="#9E9A91"/></linearGradient>
+                <linearGradient id="slabright" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8C887F"/><stop offset="1" stop-color="#7F7B73"/></linearGradient>
+              </defs>
+              <polygon points="330,300 570,450 330,600 90,450" transform="translate(0 34)" fill="rgba(26,26,24,0.30)" filter="url(#slabshadow)"/>
+              <polygon points="50.0,410.0 330.0,585.0 330.0,615.0 50.0,440.0" fill="url(#slableft)"/>
+              <polygon points="330.0,585.0 610.0,410.0 610.0,440.0 330.0,615.0" fill="url(#slabright)"/>
+              <polygon points="330.0,235.0 610.0,410.0 330.0,585.0 50.0,410.0" fill="url(#slabtex)"/>
+              <polygon points="330.0,235.0 610.0,410.0 330.0,585.0 50.0,410.0" fill="#B9B5AC" fill-opacity="0.42"/>
+              <polyline points="50,410 330,585 610,410" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1" vector-effect="non-scaling-stroke"/>
+            </svg>
+          </div>
+
+          <div class="layer coat" data-coat="0">
+            <div class="drop">
+              <svg class="plane" viewBox="0 0 760 620" preserveAspectRatio="xMidYMid meet" focusable="false" aria-hidden="true">
+                <polygon points="64.0,396.0 330.0,562.2 330.0,570.2 64.0,404.0" fill="#C98E35" fill-opacity="0.78"/>
+                <polygon points="330.0,562.2 596.0,396.0 596.0,404.0 330.0,570.2" fill="#B07A2A" fill-opacity="0.82"/>
+                <polygon points="330.0,229.8 596.0,396.0 330.0,562.2 64.0,396.0" fill="#D89B3C" fill-opacity="0.6"/>
+              </svg>
+              <svg class="leader" viewBox="0 0 760 620" preserveAspectRatio="xMidYMid meet" focusable="false" aria-hidden="true"><polyline points="596,400 622,410 636,410" pathLength="1"/></svg>
+              <span class="label" style="top: calc(410 / 620 * 100%)">Primer</span>
+            </div>
+          </div>
+          <div class="layer coat" data-coat="1">
+            <div class="drop">
+              <svg class="plane" viewBox="0 0 760 620" preserveAspectRatio="xMidYMid meet" focusable="false" aria-hidden="true">
+                <polygon points="76.0,382.0 330.0,540.8 330.0,548.8 76.0,390.0" fill="#7D7970"/>
+                <polygon points="330.0,540.8 584.0,382.0 584.0,390.0 330.0,548.8" fill="#6C6861"/>
+                <polygon points="330.0,223.2 584.0,382.0 330.0,540.8 76.0,382.0" fill="#8F8B82"/>
+              </svg>
+              <svg class="leader" viewBox="0 0 760 620" preserveAspectRatio="xMidYMid meet" focusable="false" aria-hidden="true"><polyline points="584,386 622,372 636,372" pathLength="1"/></svg>
+              <span class="label" style="top: calc(372 / 620 * 100%)">Screed</span>
+            </div>
+          </div>
+          <div class="layer coat" data-coat="2">
+            <div class="drop">
+              <svg class="plane" viewBox="0 0 760 620" preserveAspectRatio="xMidYMid meet" focusable="false" aria-hidden="true">
+                <polygon points="87.0,368.0 330.0,519.9 330.0,527.9 87.0,376.0" fill="#878D90"/>
+                <polygon points="330.0,519.9 573.0,368.0 573.0,376.0 330.0,527.9" fill="#767C7F"/>
+                <polygon points="330.0,216.1 573.0,368.0 330.0,519.9 87.0,368.0" fill="#9DA3A6"/>
+              </svg>
+              <svg class="leader" viewBox="0 0 760 620" preserveAspectRatio="xMidYMid meet" focusable="false" aria-hidden="true"><polyline points="573,372 622,334 636,334" pathLength="1"/></svg>
+              <span class="label" style="top: calc(334 / 620 * 100%)">Body coat</span>
+            </div>
+          </div>
+          <div class="layer coat" data-coat="3">
+            <div class="drop">
+              <svg class="plane" viewBox="0 0 760 620" preserveAspectRatio="xMidYMid meet" focusable="false" aria-hidden="true">
+                <defs>
+                  <linearGradient id="topcoat" gradientUnits="userSpaceOnUse" x1="140" y1="230" x2="520" y2="480"><stop offset="0" stop-color="#4EC3D8"/><stop offset="1" stop-color="#0C6E95"/></linearGradient>
+                  <linearGradient id="topsheen" gradientUnits="userSpaceOnUse" x1="150" y1="300" x2="300" y2="390"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.50"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+                  <linearGradient id="topleft" gradientUnits="userSpaceOnUse" x1="97" y1="0" x2="330" y2="0"><stop offset="0" stop-color="#1E8FB3"/><stop offset="1" stop-color="#0C6E95"/></linearGradient>
+                  <linearGradient id="topright" gradientUnits="userSpaceOnUse" x1="330" y1="0" x2="563" y2="0"><stop offset="0" stop-color="#07577A"/><stop offset="1" stop-color="#0A6386"/></linearGradient>
+                </defs>
+                <polygon points="97.0,354.0 330.0,499.6 330.0,507.6 97.0,362.0" fill="url(#topleft)"/>
+                <polygon points="330.0,499.6 563.0,354.0 563.0,362.0 330.0,507.6" fill="url(#topright)"/>
+                <polygon points="330.0,208.4 563.0,354.0 330.0,499.6 97.0,354.0" fill="url(#topcoat)"/>
+                <polygon points="330.0,208.4 563.0,354.0 330.0,499.6 97.0,354.0" fill="url(#topsheen)"/>
+                <polyline points="97,354 330,208.4 563,354" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1" vector-effect="non-scaling-stroke"/>
+                <polyline points="97,354 330,499.6 563,354" fill="none" stroke="#3FB8CF" stroke-opacity="0.9" stroke-width="1" vector-effect="non-scaling-stroke"/>
+              </svg>
+              <svg class="leader" viewBox="0 0 760 620" preserveAspectRatio="xMidYMid meet" focusable="false" aria-hidden="true"><polyline points="563,358 622,296 636,296" pathLength="1"/></svg>
+              <span class="label label-top" style="top: calc(296 / 620 * 100%)">Top coat</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- The site's real Layers card, landed on the finished floor (on a
+             phone it sits under the stage instead) -->
+        <div class="floor">
+          <figure class="floor-card">
+            <span class="cast" aria-hidden="true"></span>
+            <picture>
+              <source type="image/avif" srcset="/massetto/assets/img/site-layers-640.avif 640w, /massetto/assets/img/site-layers-960.avif 960w, /massetto/assets/img/site-layers-1280.avif 1280w" sizes="(max-width: 899px) calc(100vw - 32px), 420px">
+              <img src="/massetto/assets/img/site-layers-960.webp" srcset="/massetto/assets/img/site-layers-640.webp 640w, /massetto/assets/img/site-layers-960.webp 960w, /massetto/assets/img/site-layers-1280.webp 1280w" sizes="(max-width: 899px) calc(100vw - 32px), 420px" width="2100" height="1650" alt="A site's Layers card: surface preparation done, then primer, copper strip and conductive primer at 650 of 650 sqm, and the ESD coat at 310 of 650 sqm" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+        </div>
+      </div>
+
+      <div class="coats-words">
+        <h2 class="h2 coats-h" id="trade-h">Built for one trade. Not for builders.</h2>
+        <ol class="trade-list">
+          <li>
+            <svg class="glyph" viewBox="0 0 48 44" aria-hidden="true" focusable="false"><use href="#c1"/></svg>
+            <span>Your rate card by system and thickness. Coverage and wastage work out what each site should take.</span>
+          </li>
+          <li>
+            <svg class="glyph" viewBox="0 0 48 44" aria-hidden="true" focusable="false"><use href="#c1"/><use href="#c2"/></svg>
+            <span>Sites as layers: primer, screed, body coat, top coat, each with how much is laid.</span>
+          </li>
+          <li>
+            <svg class="glyph" viewBox="0 0 48 44" aria-hidden="true" focusable="false"><use href="#c1"/><use href="#c2"/><use href="#c3"/></svg>
+            <span>Machines counted at every check out, so one not seen is flagged.</span>
+          </li>
+          <li>
+            <svg class="glyph" viewBox="0 0 48 44" aria-hidden="true" focusable="false"><use href="#c1"/><use href="#c2"/><use href="#c3"/><use href="#c4"/></svg>
+            <span>Material issued to a site, counted at check out, the rest returned.</span>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Every kilo: the one great figure. The figures are the sample
+       company's own Primer row of one site, as row 2's L5 capture of the
+       site's "What this site should take" shows it, the same row Home and
+       tonight's message report; the row under them, with the card's column
+       words, is that capture, never retyped. -->
+  <section class="kilo" id="kilo" aria-labelledby="kilo-h">
+    <div class="wrap kilo-grid">
+      <h2 class="kilo-h" id="kilo-h">Every kilo.</h2>
+      <div class="kilo-pair">
+        <p class="kilo-fig"><span class="kilo-n"><span data-count="171">171</span><span class="kilo-u"> kg</span></span> <span class="kilo-l">should take</span></p>
+        <p class="kilo-fig"><span class="kilo-n"><span data-count="190">190</span><span class="kilo-u"> kg</span></span> <span class="kilo-l">used</span></p>
+      </div>
+      <p class="kilo-over"><span class="kilo-big">+19<span class="kilo-u"> kg</span></span> <span class="kilo-l">over</span></p>
+      <figure class="kilo-row">
+        <div class="kilo-slice kilo-slice--a">
+          <picture>
+            <source type="image/avif" srcset="/massetto/assets/img/primer-row-heads-960.avif 960w, /massetto/assets/img/primer-row-heads-1347.avif 1347w" sizes="(max-width: 599px) 500px, 760px">
+            <img src="/massetto/assets/img/primer-row-heads-1347.webp" srcset="/massetto/assets/img/primer-row-heads-960.webp 960w, /massetto/assets/img/primer-row-heads-1347.webp 1347w" sizes="(max-width: 599px) 500px, 760px" width="1347" height="186" alt="The site's own Primer row under its column words: 0.25 kg per sqm on 650 sqm plus 5 percent wastage; should take 171 kg, sent 200 kg, used 190 kg, left 10 kg when counted on 17 Nov, 19 kg used extra" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="kilo-slice kilo-slice--b" aria-hidden="true">
+          <picture>
+            <source type="image/avif" srcset="/massetto/assets/img/primer-row-heads-960.avif 960w, /massetto/assets/img/primer-row-heads-1347.avif 1347w" sizes="500px">
+            <img src="/massetto/assets/img/primer-row-heads-1347.webp" srcset="/massetto/assets/img/primer-row-heads-960.webp 960w, /massetto/assets/img/primer-row-heads-1347.webp 1347w" sizes="500px" width="1347" height="186" alt="" loading="lazy" decoding="async">
+          </picture>
+        </div>
+      </figure>
+      <p class="kilo-line">Each site knows what it should take. The office sees the day it goes over.</p>
+    </div>
+  </section>
+
+  <!-- 6. The day, as it happens: seven moments of one day in a sticky stack.
+       Phones where the field is the point, laptop windows where the office
+       is; every picture a real capture, a laptop one shown as a crop. -->
+  <section class="day" id="day" aria-labelledby="day-h">
+    <div class="wrap day-head">
+      <h2 class="h2" id="day-h">The day, as it happens.</h2>
+      <p class="day-lede">From Start day to tonight's message: seven moments, each one a real screen of the app.</p>
+    </div>
+
+    <div class="dstack wrap">
+
+      <article class="dc" style="--i:0" aria-labelledby="dc1-h">
+        <div class="dc-lift" aria-hidden="true"></div>
+        <div class="dc-text">
+          <ol class="dc-ruler" aria-hidden="true"><li class="on"></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+          <p class="dc-when">Morning</p>
+          <h3 class="dc-line" id="dc1-h">Start day, then check in at the site with the day's plan.</h3>
+        </div>
+        <div class="dc-fig dc-fig--phones dc-fig--pair">
+          <figure class="kphone kphone--shadow kphone--turn dc-back" style="--turn: 8deg">
+            <picture>
+              <source type="image/avif" srcset="/massetto/assets/img/p1-today-before-360.avif 360w, /massetto/assets/img/p1-today-before-720.avif 720w, /massetto/assets/img/p1-today-before-1080.avif 1080w" sizes="(max-width: 899px) 200px, 230px">
+              <img class="kphone-screen" src="/massetto/assets/img/p1-today-before-720.webp" srcset="/massetto/assets/img/p1-today-before-360.webp 360w, /massetto/assets/img/p1-today-before-720.webp 720w, /massetto/assets/img/p1-today-before-1080.webp 1080w" sizes="(max-width: 899px) 200px, 230px" width="720" height="1564" alt="The supervisor's Today before the day has started, with Start day at the top" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="kphone kphone--shadow kphone--turn dc-front" style="--turn: 8deg">
+            <picture>
+              <source type="image/avif" srcset="/massetto/assets/img/p2b-check-in-plan-360.avif 360w, /massetto/assets/img/p2b-check-in-plan-720.avif 720w, /massetto/assets/img/p2b-check-in-plan-1080.avif 1080w" sizes="(max-width: 899px) 200px, 230px">
+              <img class="kphone-screen" src="/massetto/assets/img/p2b-check-in-plan-720.webp" srcset="/massetto/assets/img/p2b-check-in-plan-360.webp 360w, /massetto/assets/img/p2b-check-in-plan-720.webp 720w, /massetto/assets/img/p2b-check-in-plan-1080.webp 1080w" sizes="(max-width: 899px) 200px, 230px" width="720" height="1564" alt="Checked in at the site: today's plan, the applicator crews and the team, with Save and Later" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+        </div>
+        <div class="dc-dim" aria-hidden="true"></div>
+      </article>
+
+      <article class="dc dc--office" style="--i:1" aria-labelledby="dc2-h">
+        <div class="dc-lift" aria-hidden="true"></div>
+        <div class="dc-text">
+          <ol class="dc-ruler" aria-hidden="true"><li class="past"></li><li class="on"></li><li></li><li></li><li></li><li></li><li></li></ol>
+          <p class="dc-when">Mid-morning</p>
+          <h3 class="dc-line" id="dc2-h">A quotation by system and thickness, with the GST worked out.</h3>
+        </div>
+        <div class="dc-fig">
+          <figure class="dc-win dc-win--narrow" style="--x:.52375; --y:.55537; --w:.423125; --h:.3557; --ar:1.5967; --sx:.53875; --sy:.55537; --sw:.3925; --sh:.3557; --sar:1.4811">
+            <div class="dc-win-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="dc-crop">
+              <picture>
+                <source type="image/avif" srcset="/massetto/assets/img/quote-editor-laptop-960.avif 960w, /massetto/assets/img/quote-editor-laptop-1600.avif 1600w, /massetto/assets/img/quote-editor-laptop-2352.avif 2352w" sizes="(max-width: 899px) 800px, 1650px">
+                <img src="/massetto/assets/img/quote-editor-laptop-1600.webp" srcset="/massetto/assets/img/quote-editor-laptop-960.webp 960w, /massetto/assets/img/quote-editor-laptop-1600.webp 1600w, /massetto/assets/img/quote-editor-laptop-2352.webp 2352w" sizes="(max-width: 899px) 800px, 1650px" width="2352" height="1752" alt="Part of a quotation as it fills: 300 micron epoxy coating on 650 sqm at Rs 320, 0.3 mm thick, then CGST and SGST at 9 percent each and the total payable" loading="lazy" decoding="async">
+              </picture>
+            </div>
+          </figure>
+        </div>
+        <div class="dc-dim" aria-hidden="true"></div>
+      </article>
+
+      <article class="dc dc--strip" style="--i:2" aria-labelledby="dc3-h">
+        <div class="dc-lift" aria-hidden="true"></div>
+        <div class="dc-text">
+          <ol class="dc-ruler" aria-hidden="true"><li class="past"></li><li class="past"></li><li class="on"></li><li></li><li></li><li></li><li></li></ol>
+          <p class="dc-when">Noon</p>
+          <h3 class="dc-line" id="dc3-h">The quotation is won. Start the job, and the site has its job order number.</h3>
+        </div>
+        <div class="dc-fig">
+          <figure class="dc-win" data-cut="all" style="--x:.01375; --y:.03523; --w:.61; --h:.25671; --ar:3.1895; --sx:.01375; --sy:.03523; --sw:.30375; --sh:.43456; --sar:.9382">
+            <div class="dc-win-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="dc-crop">
+              <picture>
+                <source type="image/avif" srcset="/massetto/assets/img/site-started-laptop-960.avif 960w, /massetto/assets/img/site-started-laptop-1600.avif 1600w, /massetto/assets/img/site-started-laptop-2352.avif 2352w" sizes="(max-width: 899px) 1020px, 1680px">
+                <img src="/massetto/assets/img/site-started-laptop-1600.webp" srcset="/massetto/assets/img/site-started-laptop-960.webp 960w, /massetto/assets/img/site-started-laptop-1600.webp 1600w, /massetto/assets/img/site-started-laptop-2352.webp 2352w" sizes="(max-width: 899px) 1020px, 1680px" width="2352" height="1752" alt="A won site's head after Start the job: Running, 4 mm epoxy screed on 1,500 sqm from its quotation, job order JO-0023 and the purchase order, then the layer being laid, visits, issues and photos" loading="lazy" decoding="async">
+              </picture>
+            </div>
+          </figure>
+        </div>
+        <div class="dc-dim" aria-hidden="true"></div>
+      </article>
+
+      <article class="dc" style="--i:3" aria-labelledby="dc4-h">
+        <div class="dc-lift" aria-hidden="true"></div>
+        <div class="dc-text">
+          <ol class="dc-ruler" aria-hidden="true"><li class="past"></li><li class="past"></li><li class="past"></li><li class="on"></li><li></li><li></li><li></li></ol>
+          <p class="dc-when">Afternoon</p>
+          <h3 class="dc-line" id="dc4-h">The warehouse issues material to the site, by the kilo, from what is in stock.</h3>
+        </div>
+        <div class="dc-fig dc-fig--phones">
+          <figure class="kphone kphone--shadow kphone--turn" style="--turn: 8deg">
+            <picture>
+              <source type="image/avif" srcset="/massetto/assets/img/p9-issue-material-360.avif 360w, /massetto/assets/img/p9-issue-material-720.avif 720w, /massetto/assets/img/p9-issue-material-1080.avif 1080w" sizes="(max-width: 899px) 220px, 266px">
+              <img class="kphone-screen" src="/massetto/assets/img/p9-issue-material-720.webp" srcset="/massetto/assets/img/p9-issue-material-360.webp 360w, /massetto/assets/img/p9-issue-material-720.webp 720w, /massetto/assets/img/p9-issue-material-1080.webp 1080w" sizes="(max-width: 899px) 220px, 266px" width="720" height="1564" alt="The warehouse attendant's phone issuing 100 kg of ESD coat to a site, with 900 kg in stock" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+        </div>
+        <div class="dc-dim" aria-hidden="true"></div>
+      </article>
+
+      <article class="dc" style="--i:4" aria-labelledby="dc5-h">
+        <div class="dc-lift" aria-hidden="true"></div>
+        <div class="dc-text">
+          <ol class="dc-ruler" aria-hidden="true"><li class="past"></li><li class="past"></li><li class="past"></li><li class="past"></li><li class="on"></li><li></li><li></li></ol>
+          <p class="dc-when">Evening, at the site</p>
+          <h3 class="dc-line" id="dc5-h">Check out: the crew, what was done, and a roll call of the machines.</h3>
+        </div>
+        <div class="dc-fig dc-fig--phones dc-fig--pair">
+          <figure class="kphone kphone--shadow kphone--turn dc-back" style="--turn: 8deg">
+            <picture>
+              <source type="image/avif" srcset="/massetto/assets/img/p3-check-out-crew-360.avif 360w, /massetto/assets/img/p3-check-out-crew-720.avif 720w, /massetto/assets/img/p3-check-out-crew-1080.avif 1080w" sizes="(max-width: 899px) 200px, 230px">
+              <img class="kphone-screen" src="/massetto/assets/img/p3-check-out-crew-720.webp" srcset="/massetto/assets/img/p3-check-out-crew-360.webp 360w, /massetto/assets/img/p3-check-out-crew-720.webp 720w, /massetto/assets/img/p3-check-out-crew-1080.webp 1080w" sizes="(max-width: 899px) 200px, 230px" width="720" height="1564" alt="Check out: six in the crew today, and what was done, written as a message" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="kphone kphone--shadow kphone--turn dc-front" style="--turn: 8deg">
+            <picture>
+              <source type="image/avif" srcset="/massetto/assets/img/p4-check-out-roll-call-360.avif 360w, /massetto/assets/img/p4-check-out-roll-call-720.avif 720w, /massetto/assets/img/p4-check-out-roll-call-1080.avif 1080w" sizes="(max-width: 899px) 200px, 230px">
+              <img class="kphone-screen" src="/massetto/assets/img/p4-check-out-roll-call-720.webp" srcset="/massetto/assets/img/p4-check-out-roll-call-360.webp 360w, /massetto/assets/img/p4-check-out-roll-call-720.webp 720w, /massetto/assets/img/p4-check-out-roll-call-1080.webp 1080w" sizes="(max-width: 899px) 200px, 230px" width="720" height="1564" alt="Check out: the roll call of the machines on the site, each one Here, Not seen or Moved to" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+        </div>
+        <div class="dc-dim" aria-hidden="true"></div>
+      </article>
+
+      <article class="dc dc--office" style="--i:5" aria-labelledby="dc6-h">
+        <div class="dc-lift" aria-hidden="true"></div>
+        <div class="dc-text">
+          <ol class="dc-ruler" aria-hidden="true"><li class="past"></li><li class="past"></li><li class="past"></li><li class="past"></li><li class="past"></li><li class="on"></li><li></li></ol>
+          <p class="dc-when">Evening, in the office</p>
+          <h3 class="dc-line" id="dc6-h">Home shows the office what came from the sites, and what needs you.</h3>
+        </div>
+        <div class="dc-fig">
+          <figure class="dc-win" data-cut style="--x:.01875; --y:.11074; --w:.69375; --h:.52013; --ar:1.7903; --sx:.028125; --sy:.26426; --sw:.321875; --sh:.37332; --sar:1.1573">
+            <div class="dc-win-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="dc-crop">
+              <picture>
+                <source type="image/avif" srcset="/massetto/assets/img/home-laptop-960.avif 960w, /massetto/assets/img/home-laptop-1600.avif 1600w, /massetto/assets/img/home-laptop-2352.avif 2352w" sizes="(max-width: 899px) 970px, 1010px">
+                <img src="/massetto/assets/img/home-laptop-1600.webp" srcset="/massetto/assets/img/home-laptop-960.webp 960w, /massetto/assets/img/home-laptop-1600.webp 1600w, /massetto/assets/img/home-laptop-2352.webp 2352w" sizes="(max-width: 899px) 970px, 1010px" width="2352" height="1752" alt="The owner's Home: sites running, visits today and machines not reported, then Needs you, first a site's primer over by 19 kg, then the machines not reported and the machines idle" loading="lazy" decoding="async">
+              </picture>
+            </div>
+          </figure>
+        </div>
+        <div class="dc-dim" aria-hidden="true"></div>
+      </article>
+
+      <article class="dc dc--office" style="--i:6" aria-labelledby="dc7-h">
+        <div class="dc-lift" aria-hidden="true"></div>
+        <div class="dc-text">
+          <ol class="dc-ruler" aria-hidden="true"><li class="past"></li><li class="past"></li><li class="past"></li><li class="past"></li><li class="past"></li><li class="past"></li><li class="on"></li></ol>
+          <p class="dc-when">Night</p>
+          <h3 class="dc-line" id="dc7-h">Tonight's message is ready at the time you set. One tap opens it in WhatsApp, ready to send.</h3>
+        </div>
+        <div class="dc-fig">
+          <div class="dc-win-wrap">
+            <figure class="dc-win" data-cut style="--x:.01875; --y:.18037; --w:.54375; --h:.33977; --ar:2.1481; --sx:.028125; --sy:.18037; --sw:.321875; --sh:.33557; --sar:1.2875">
+              <div class="dc-win-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="dc-crop">
+                <picture>
+                  <source type="image/avif" srcset="/massetto/assets/img/tonight-laptop-960.avif 960w, /massetto/assets/img/tonight-laptop-1600.avif 1600w, /massetto/assets/img/tonight-laptop-2352.avif 2352w" sizes="(max-width: 899px) 970px, 1290px">
+                  <img src="/massetto/assets/img/tonight-laptop-1600.webp" srcset="/massetto/assets/img/tonight-laptop-960.webp 960w, /massetto/assets/img/tonight-laptop-1600.webp 1600w, /massetto/assets/img/tonight-laptop-2352.webp 2352w" sizes="(max-width: 899px) 970px, 1290px" width="2352" height="1752" alt="Tonight's message, written from the day: a site's primer over by 19 kg, two machines not reported since Sunday, two machines idle at the warehouse" loading="lazy" decoding="async">
+                </picture>
+              </div>
+            </figure>
+            <figure class="dc-callout" style="--x:.76701; --y:.05137; --w:.17134; --h:.05308; --ar:4.3333">
+              <div class="dc-crop">
+                <picture>
+                  <source type="image/avif" srcset="/massetto/assets/img/tonight-laptop-960.avif 960w, /massetto/assets/img/tonight-laptop-1600.avif 1600w, /massetto/assets/img/tonight-laptop-2352.avif 2352w" sizes="(max-width: 899px) 960px, 1410px">
+                  <img src="/massetto/assets/img/tonight-laptop-1600.webp" srcset="/massetto/assets/img/tonight-laptop-960.webp 960w, /massetto/assets/img/tonight-laptop-1600.webp 1600w, /massetto/assets/img/tonight-laptop-2352.webp 2352w" sizes="(max-width: 899px) 960px, 1410px" width="2352" height="1752" alt="The message's own Send button, cut from the same screen" loading="lazy" decoding="async">
+                </picture>
+              </div>
+            </figure>
+          </div>
+        </div>
+        <div class="dc-dim" aria-hidden="true"></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 7. Everything the company runs on: twelve cells in the 7 and 5
+       rhythm, each a part of the app as it is today and a real screen,
+       shown at a scale where its words read. -->
+  <section class="ev" id="everything" aria-labelledby="everything-h">
+    <div class="wrap">
+      <div class="ev-head">
+        <h2 class="h2" id="everything-h">Everything the company runs on.</h2>
+        <p class="ev-lede">The app, from the office to the site. Each picture is the app's own screen.</p>
+      </div>
+      <ol class="ev-cells">
+      <li class="ev-cell ev-cell--7"><div class="ev-card">
+        <div class="ev-media">
+          <figure class="ev-win" style="--iw:2352; --s:0.42; --ox:30; --oy:50">
+            <picture>
+              <source type="image/avif" srcset="/massetto/assets/img/home-laptop-960.avif 960w, /massetto/assets/img/home-laptop-1600.avif 1600w, /massetto/assets/img/home-laptop-2352.avif 2352w" sizes="(max-width: 599px) 988px, 988px">
+              <img src="/massetto/assets/img/home-laptop-1600.webp" srcset="/massetto/assets/img/home-laptop-960.webp 960w, /massetto/assets/img/home-laptop-1600.webp 1600w, /massetto/assets/img/home-laptop-2352.webp 2352w" sizes="(max-width: 599px) 988px, 988px" width="2352" height="1752" alt="The owner's Home: 16 sites running, 14 visits today, 2 machines not reported and 10 quotes waiting, then Needs you, first a site's primer over by 19 kg" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+        </div>
+        <div class="ev-text">
+          <span class="ev-n" aria-hidden="true">01</span>
+          <h3 class="ev-t">Home</h3>
+          <p class="ev-l">Sites running, visits today, machines not reported and quotes waiting, first thing. Under them, what needs you.</p>
+        </div>
+      </div></li>
+      <li class="ev-cell ev-cell--5"><div class="ev-card">
+        <div class="ev-media">
+          <figure class="ev-win ev-win--b ev-win--low" style="--iw:2352; --s:0.42; --ox:24; --oy:64">
+            <picture>
+              <source type="image/avif" srcset="/massetto/assets/img/quotes-laptop-960.avif 960w, /massetto/assets/img/quotes-laptop-1600.avif 1600w, /massetto/assets/img/quotes-laptop-2352.avif 2352w" sizes="(max-width: 599px) 988px, 988px">
+              <img src="/massetto/assets/img/quotes-laptop-1600.webp" srcset="/massetto/assets/img/quotes-laptop-960.webp 960w, /massetto/assets/img/quotes-laptop-1600.webp 1600w, /massetto/assets/img/quotes-laptop-2352.webp 2352w" sizes="(max-width: 599px) 988px, 988px" width="2352" height="1752" alt="Quotes: 10 waiting, 2 won and 2 lost this month, 3 expiring in 7 days, and the list by Draft, Waiting, Won and Lost" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+        </div>
+        <div class="ev-text">
+          <span class="ev-n" aria-hidden="true">02</span>
+          <h3 class="ev-t">Quotations</h3>
+          <p class="ev-l">Each quotation by system and thickness, with the GST set by the site's state. Draft, waiting, won, or lost with the reason.</p>
+        </div>
+      </div></li>
+      <li class="ev-cell ev-cell--5"><div class="ev-card">
+        <div class="ev-media">
+          <figure class="ev-win" style="--iw:2352; --s:0.42; --ox:24; --oy:220">
+            <picture>
+              <source type="image/avif" srcset="/massetto/assets/img/sites-laptop-960.avif 960w, /massetto/assets/img/sites-laptop-1600.avif 1600w, /massetto/assets/img/sites-laptop-2352.avif 2352w" sizes="(max-width: 599px) 988px, 988px">
+              <img src="/massetto/assets/img/sites-laptop-1600.webp" srcset="/massetto/assets/img/sites-laptop-960.webp 960w, /massetto/assets/img/sites-laptop-1600.webp 1600w, /massetto/assets/img/sites-laptop-2352.webp 2352w" sizes="(max-width: 599px) 988px, 988px" width="2352" height="1752" alt="Sites by Prospects, Running, Draft and Finished, the running sites listed with their customer, job order, system and area" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+        </div>
+        <div class="ev-text">
+          <span class="ev-n" aria-hidden="true">03</span>
+          <h3 class="ev-t">Sites</h3>
+          <p class="ev-l">Prospects, running, draft and finished, with one search across them. Each site with its customer, job order, system and area.</p>
+        </div>
+      </div></li>
+      <li class="ev-cell ev-cell--7"><div class="ev-card">
+        <div class="ev-media">
+          <figure class="ev-win ev-win--b ev-win--in" style="--iw:2352; --s:0.42; --ox:30; --oy:750">
+            <picture>
+              <source type="image/avif" srcset="/massetto/assets/img/site-running-laptop-960.avif 960w, /massetto/assets/img/site-running-laptop-1600.avif 1600w, /massetto/assets/img/site-running-laptop-2352.avif 2352w" sizes="(max-width: 599px) 988px, 988px">
+              <img src="/massetto/assets/img/site-running-laptop-1600.webp" srcset="/massetto/assets/img/site-running-laptop-960.webp 960w, /massetto/assets/img/site-running-laptop-1600.webp 1600w, /massetto/assets/img/site-running-laptop-2352.webp 2352w" sizes="(max-width: 599px) 988px, 988px" width="2352" height="1752" alt="A running site's page: the ESD coat now being laid, 47 percent done, its visits, issues and photos, then the day's plan with what was planned and what was done" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+        </div>
+        <div class="ev-text">
+          <span class="ev-n" aria-hidden="true">04</span>
+          <h3 class="ev-t">A site's page</h3>
+          <p class="ev-l">The layer now being laid and how much of each is done, with the site's visits, issues and photos on the same page.</p>
+        </div>
+      </div></li>
+      <li class="ev-cell ev-cell--7" id="machines"><div class="ev-card">
+        <div class="ev-media">
+          <figure class="ev-win" style="--iw:2352; --s:0.42; --ox:50; --oy:25; --pox:205; --poy:25">
+            <picture>
+              <source type="image/avif" srcset="/massetto/assets/img/machines-list-laptop-960.avif 960w, /massetto/assets/img/machines-list-laptop-1600.avif 1600w, /massetto/assets/img/machines-list-laptop-2352.avif 2352w" sizes="(max-width: 599px) 988px, 988px">
+              <img src="/massetto/assets/img/machines-list-laptop-1600.webp" srcset="/massetto/assets/img/machines-list-laptop-960.webp 960w, /massetto/assets/img/machines-list-laptop-1600.webp 1600w, /massetto/assets/img/machines-list-laptop-2352.webp 2352w" sizes="(max-width: 599px) 988px, 988px" width="2352" height="1752" alt="Machines by where they are tonight: one missing at the roll call, two with no roll call for 4 days, the rest at their sites or the warehouse, with when each was last seen and its next service" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+        </div>
+        <div class="ev-text">
+          <span class="ev-n" aria-hidden="true">05</span>
+          <h3 class="ev-t">Machines</h3>
+          <p class="ev-l">Every machine by where it is tonight, from the last roll call. One missing, or not reported for days, is flagged.</p>
+        </div>
+      </div></li>
+      <li class="ev-cell ev-cell--5"><div class="ev-card">
+        <div class="ev-media">
+          <figure class="ev-win ev-win--b" style="--iw:2352; --s:0.42; --ox:30; --oy:630">
+            <picture>
+              <source type="image/avif" srcset="/massetto/assets/img/stock-laptop-960.avif 960w, /massetto/assets/img/stock-laptop-1600.avif 1600w, /massetto/assets/img/stock-laptop-2352.avif 2352w" sizes="(max-width: 599px) 988px, 988px">
+              <img src="/massetto/assets/img/stock-laptop-1600.webp" srcset="/massetto/assets/img/stock-laptop-960.webp 960w, /massetto/assets/img/stock-laptop-1600.webp 1600w, /massetto/assets/img/stock-laptop-2352.webp 2352w" sizes="(max-width: 599px) 988px, 988px" width="2352" height="1752" alt="Stock: a return to receive from a site, then the warehouse's products on hand against their low level, one of them low" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+        </div>
+        <div class="ev-text">
+          <span class="ev-n" aria-hidden="true">06</span>
+          <h3 class="ev-t">Stock</h3>
+          <p class="ev-l">Every warehouse's stock against its low level, with its last movement. Material out to the sites, and the returns to receive.</p>
+        </div>
+      </div></li>
+      <li class="ev-cell ev-cell--5"><div class="ev-card">
+        <div class="ev-media ev-media--map">
+          <figure class="ev-win" style="--iw:1362; --s:0.5; --ox:47; --oy:355; --poy:390">
+            <picture>
+              <source type="image/avif" srcset="/massetto/assets/img/map-phone-south-machines-off-1150.avif 1150w, /massetto/assets/img/map-south-machines-off-1362.avif 1362w" sizes="681px">
+              <img src="/massetto/assets/img/map-south-machines-off-1362.webp" srcset="/massetto/assets/img/map-phone-south-machines-off-1150.webp 1150w, /massetto/assets/img/map-south-machines-off-1362.webp 1362w" sizes="681px" width="1362" height="1702" alt="The Map of the south: running sites, a warehouse, supervisors' round marks, and nearby places gathered into one" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+        </div>
+        <div class="ev-text">
+          <span class="ev-n" aria-hidden="true">07</span>
+          <h3 class="ev-t">The Map</h3>
+          <p class="ev-l">Every running site, the warehouses and the supervisors on their rounds, on one map. Places close together are gathered into one.</p>
+          <p class="ev-credit">Map tiles: OpenFreeMap, OpenMapTiles, data from OpenStreetMap.</p>
+        </div>
+      </div></li>
+      <li class="ev-cell ev-cell--7"><div class="ev-card">
+        <div class="ev-media ev-media--phones">
+          <div class="ev-phones">
+            <figure class="kphone ev-back">
+              <picture>
+                <source type="image/avif" srcset="/massetto/assets/img/p2-today-checked-in-360.avif 360w, /massetto/assets/img/p2-today-checked-in-720.avif 720w, /massetto/assets/img/p2-today-checked-in-1080.avif 1080w" sizes="(max-width: 599px) 300px, 340px">
+                <img class="kphone-screen" src="/massetto/assets/img/p2-today-checked-in-720.webp" srcset="/massetto/assets/img/p2-today-checked-in-360.webp 360w, /massetto/assets/img/p2-today-checked-in-720.webp 720w, /massetto/assets/img/p2-today-checked-in-1080.webp 1080w" sizes="(max-width: 599px) 300px, 340px" width="720" height="1564" alt="The supervisor's Today, checked in at a site: what is done, the stock on site and the machines there" loading="lazy" decoding="async">
+              </picture>
+            </figure>
+            <figure class="kphone ev-front">
+              <picture>
+                <source type="image/avif" srcset="/massetto/assets/img/p8-offline-waiting-360.avif 360w, /massetto/assets/img/p8-offline-waiting-720.avif 720w, /massetto/assets/img/p8-offline-waiting-1080.avif 1080w" sizes="(max-width: 599px) 300px, 340px">
+                <img class="kphone-screen" src="/massetto/assets/img/p8-offline-waiting-720.webp" srcset="/massetto/assets/img/p8-offline-waiting-360.webp 360w, /massetto/assets/img/p8-offline-waiting-720.webp 720w, /massetto/assets/img/p8-offline-waiting-1080.webp 1080w" sizes="(max-width: 599px) 300px, 340px" width="720" height="1564" alt="The same phone with no signal: one to send, saved on this phone, it sends when the signal is back" loading="lazy" decoding="async">
+              </picture>
+            </figure>
+          </div>
+        </div>
+        <div class="ev-text">
+          <span class="ev-n" aria-hidden="true">08</span>
+          <h3 class="ev-t">The field, with or without signal</h3>
+          <p class="ev-l">The supervisor's phone: start the day, check in, check out with the crew. With no signal, each tap is saved on the phone and sent when the signal is back.</p>
+        </div>
+      </div></li>
+      <li class="ev-cell ev-cell--7"><div class="ev-card">
+        <div class="ev-media">
+          <figure class="ev-win" style="--iw:2352; --s:0.42; --ox:30; --oy:85">
+            <picture>
+              <source type="image/avif" srcset="/massetto/assets/img/attendance-month-laptop-960.avif 960w, /massetto/assets/img/attendance-month-laptop-1600.avif 1600w, /massetto/assets/img/attendance-month-laptop-2352.avif 2352w" sizes="(max-width: 599px) 988px, 988px">
+              <img src="/massetto/assets/img/attendance-month-laptop-1600.webp" srcset="/massetto/assets/img/attendance-month-laptop-960.webp 960w, /massetto/assets/img/attendance-month-laptop-1600.webp 1600w, /massetto/assets/img/attendance-month-laptop-2352.webp 2352w" sizes="(max-width: 599px) 988px, 988px" width="2352" height="1752" alt="Attendance, the month's register: each person's days marked present, leave, weekly off or holiday, with today still open" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+        </div>
+        <div class="ev-text">
+          <span class="ev-n" aria-hidden="true">09</span>
+          <h3 class="ev-t">Attendance</h3>
+          <p class="ev-l">Today, the month's register and the requests to accept or decline. A day can be marked by hand.</p>
+        </div>
+      </div></li>
+      <li class="ev-cell ev-cell--5"><div class="ev-card">
+        <div class="ev-media">
+          <figure class="ev-win ev-win--b ev-win--low" style="--iw:2352; --s:0.42; --ox:30; --oy:554">
+            <picture>
+              <source type="image/avif" srcset="/massetto/assets/img/staff-laptop-960.avif 960w, /massetto/assets/img/staff-laptop-1600.avif 1600w, /massetto/assets/img/staff-laptop-2352.avif 2352w" sizes="(max-width: 599px) 988px, 988px">
+              <img src="/massetto/assets/img/staff-laptop-1600.webp" srcset="/massetto/assets/img/staff-laptop-960.webp 960w, /massetto/assets/img/staff-laptop-1600.webp 1600w, /massetto/assets/img/staff-laptop-2352.webp 2352w" sizes="(max-width: 599px) 988px, 988px" width="2352" height="1752" alt="Staff: each person with a role, a supervisor, a salesperson, a driver and a manager, and where each one is now" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+        </div>
+        <div class="ev-text">
+          <span class="ev-n" aria-hidden="true">10</span>
+          <h3 class="ev-t">People and seven roles</h3>
+          <p class="ev-l">Add a person with a role, a phone number and a six digit PIN. Seven roles, from the owner to the driver, each with its own screens.</p>
+        </div>
+      </div></li>
+      <li class="ev-cell ev-cell--5"><div class="ev-card">
+        <div class="ev-media">
+          <figure class="ev-win" style="--iw:2352; --s:0.42; --ox:764; --oy:603">
+            <picture>
+              <source type="image/avif" srcset="/massetto/assets/img/analysis-laptop-960.avif 960w, /massetto/assets/img/analysis-laptop-1600.avif 1600w, /massetto/assets/img/analysis-laptop-2352.avif 2352w" sizes="(max-width: 599px) 988px, 988px">
+              <img src="/massetto/assets/img/analysis-laptop-1600.webp" srcset="/massetto/assets/img/analysis-laptop-960.webp 960w, /massetto/assets/img/analysis-laptop-1600.webp 1600w, /massetto/assets/img/analysis-laptop-2352.webp 2352w" sizes="(max-width: 599px) 988px, 988px" width="2352" height="1752" alt="Analysis: the Machines and Stock reports, and Everything for the accountant, one workbook for a range of dates, with its Download button" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+        </div>
+        <div class="ev-text">
+          <span class="ev-n" aria-hidden="true">11</span>
+          <h3 class="ev-t">Analysis and the accountant's workbook</h3>
+          <p class="ev-l">Material, coverage, attendance, quotes, machines, stock and travel; every figure opens its rows, and goes out to Excel. One workbook for the accountant, for a range of dates.</p>
+        </div>
+      </div></li>
+      <li class="ev-cell ev-cell--7"><div class="ev-card">
+        <div class="ev-media">
+          <figure class="ev-win ev-win--b ev-win--in" style="--iw:2328; --s:0.48; --ps:0.36; --ox:0; --oy:690; --poy:690">
+            <picture>
+              <source type="image/avif" srcset="/massetto/assets/img/settings-systems-1600.avif 1600w, /massetto/assets/img/settings-systems-whole-2328.avif 2328w" sizes="1117px">
+              <img src="/massetto/assets/img/settings-systems-whole-2328.webp" srcset="/massetto/assets/img/settings-systems-1600.webp 1600w, /massetto/assets/img/settings-systems-whole-2328.webp 2328w" sizes="1117px" width="2328" height="2790" alt="Settings, Systems and layers: a 300 micron epoxy coating laid by the sqm, 0.3 mm thick with 5 percent wastage, its primer at 0.25 kg per sqm and its top coat at 0.35 kg per sqm" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+        </div>
+        <div class="ev-text">
+          <span class="ev-n" aria-hidden="true">12</span>
+          <h3 class="ev-t">Settings that are yours</h3>
+          <p class="ev-l">Your systems and layers with their coverage and wastage, your rate card, formats, numbering and GST. The time of tonight's message, and who it goes to.</p>
+        </div>
+      </div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 8a. Your company's records, and who can see them: twelve facts, each
+       one cleared for the page (the brief of row 5a sets them word for
+       word; any other fact stays out of the markup), and one real crop of
+       Settings, Location. Ruled 23 Nov: public as it reads, the first fact
+       saying "kept in Mumbai" (photos are files beside the database). -->
+  <section class="rec rec--data" id="data" aria-labelledby="data-h">
+    <div class="wrap">
+      <div class="lit data-card rec-rise">
+        <div class="data-col">
+          <h2 class="data-h" id="data-h">Your company's records, and who can see them.</h2>
+          <ul class="data-facts">
+            <li><p><strong>Kept in India.</strong> Your company's records and site photos are kept in Mumbai.</p></li>
+            <li><p><strong>One company never sees another.</strong> Every record carries the company it belongs to, and every read and every change goes through a check of who is asking, their role and their company.</p></li>
+            <li><p><strong>Each person sees what their work needs.</strong> Seven roles, each with its own screens: a salesperson sees only their own customers' quotations; a supervisor sees their own sites and visits.</p></li>
+            <li><p><strong>Someone leaves, their access ends that day.</strong> The owner switches a person off; they can no longer sign in, and everything they recorded stays.</p></li>
+            <li><p><strong>How people sign in.</strong> The owner and the office with an email and a password; people on site with the company code, their phone number and a six digit PIN, with no SMS.</p></li>
+            <li><p><strong>Photos are private.</strong> No one opens a site photo by a link: each view is signed for one hour, for a person allowed to see it, and a salesperson sees none.</p></li>
+          </ul>
+        </div>
+        <div class="data-col">
+          <figure class="data-win">
+            <div class="data-win-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="data-crop">
+              <picture>
+                <source media="(max-width: 599px)" type="image/avif" srcset="/massetto/assets/img/settings-location-phone-1200.avif 1200w, /massetto/assets/img/settings-location-phone-2328.avif 2328w" sizes="334px">
+                <source media="(max-width: 599px)" type="image/webp" srcset="/massetto/assets/img/settings-location-phone-1200.webp 1200w, /massetto/assets/img/settings-location-phone-2328.webp 2328w" sizes="334px">
+                <source type="image/avif" srcset="/massetto/assets/img/settings-location-1200.avif 1200w, /massetto/assets/img/settings-location-1600.avif 1600w, /massetto/assets/img/settings-location-whole-2328.avif 2328w" sizes="513px">
+                <img src="/massetto/assets/img/settings-location-whole-2328.webp" srcset="/massetto/assets/img/settings-location-1200.webp 1200w, /massetto/assets/img/settings-location-1600.webp 1600w, /massetto/assets/img/settings-location-whole-2328.webp 2328w" sizes="513px" width="2328" height="3311" alt="Settings, Location: the company chooses one mode for every supervisor, Check-ins only, During visits or Whole day, and under each the line its supervisors read on Today" loading="lazy" decoding="async">
+              </picture>
+            </div>
+          </figure>
+          <ul class="data-facts">
+            <li><p><strong>Encrypted on the way and where it is kept.</strong> The connection between the app and the database is encrypted, and so are the records on disk.</p></li>
+            <li><p><strong>No key in the app.</strong> The keys of the outside services are kept in the database's own secret store, never in the app or its code.</p></li>
+            <li><p><strong>Location only as your company sets it.</strong> Check-ins only records where the supervisor taps; During visits and Whole day record more, and each supervisor agrees to the words before the day starts.</p></li>
+            <li><p><strong>If you stop paying, you are not locked out.</strong> The office can still read everything, the supervisors keep working, and only office changes are held until the account is settled.</p></li>
+            <li><p><strong>Your records out, any day.</strong> Every report exports to Excel, and "Everything for the accountant" gives one workbook for a range of dates.</p></li>
+            <li><p><strong>Every rule is tested.</strong> Each of the database's rules is tested against a real database with two companies before a change goes live.</p></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8b. Setup, done with you: what we do with the company (ruled 23 Nov:
+       every machine gets a number written on it; printing labels is not a
+       setup step), beside the app's own Machines list, where each machine's
+       number is seen. The price line, with Plans, approved 27 Nov 2026. No
+       number of days to go live: none has been timed. -->
+  <section class="rec rec--setup" id="setup" aria-labelledby="setup-h">
+    <div class="wrap">
+      <div class="lit setup-card rec-rise">
+        <div class="setup-words">
+          <h2 class="setup-h" id="setup-h">Setup, done with you.</h2>
+          <ul class="setup-lines">
+            <li>We load your sites, people, machines, stock and history.</li>
+            <li>Every machine gets a number. Write it on the machine, and that is all it needs.</li>
+            <li>We show your supervisors the app, and agree the day your company starts on it. From you we need the lists you already keep, and some of one person's time.</li>
+          </ul>
+          <p class="setup-price" id="setup-price">Setup, once: <strong class="amt">Rs 20,000.</strong></p>
+        </div>
+        <div class="setup-fig">
+          <figure class="setup-win">
+            <picture>
+              <source type="image/avif" srcset="/massetto/assets/img/machines-list-laptop-960.avif 960w, /massetto/assets/img/machines-list-laptop-1600.avif 1600w, /massetto/assets/img/machines-list-laptop-2352.avif 2352w" sizes="(max-width: 599px) 1035px, 1176px">
+              <img src="/massetto/assets/img/machines-list-laptop-1600.webp" srcset="/massetto/assets/img/machines-list-laptop-960.webp 960w, /massetto/assets/img/machines-list-laptop-1600.webp 1600w, /massetto/assets/img/machines-list-laptop-2352.webp 2352w" sizes="(max-width: 599px) 1035px, 1176px" width="2352" height="1752" alt="The app's Machines list: each machine by its number and name, No. 2 Vacuum, No. 1 Grinder, No. 3 Grinder, No. 4 Mixer and the rest, its number on its picture too, and where it is tonight" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8c. Plans: the two plans as ruled 26 Nov 2026, Large's line as
+       ruled 27 Nov 2026 (the two plans differ by sites only); the Monthly
+       and Yearly switch and the parts of the app in each card, asked 27 Nov
+       2026. The switch is two radio inputs and CSS alone: with script off
+       it is not shown and each card reads its month's price, then its
+       year's as a plain line. Setup is in each card in both states. Then
+       the one action. The nav's Plans link lands here. The first plan's
+       name, Massetto Regular, and the list's heading, "Both plans
+       include:", ruled 27 Nov 2026; on a phone Massetto Large's card shows
+       one line, "Everything in Massetto Regular.", in place of its heading
+       and its list (CSS alone), ruled the same day. The price words as they
+       stand approved 27 Nov 2026. Under the cards, one band with the 15 day
+       promise and the action (row F8, 27 Nov 2026): the trial as ruled 27
+       Nov 2026, its words approved 27 Nov 2026 (row F2b), so it carries no
+       hold; its first words are the band's heading. -->
+  <section class="rec plans" id="plans" aria-labelledby="plans-h">
+    <div class="wrap">
+      <div class="plans-head">
+        <h2 class="h2 plans-h" id="plans-h">Plans</h2>
+        <div class="plans-pay">
+          <fieldset class="plans-switch">
+            <legend class="visually-hidden">Show the price</legend>
+            <input class="visually-hidden" type="radio" name="plans-pay" id="pay-month" value="month" checked>
+            <label for="pay-month">Monthly</label>
+            <input class="visually-hidden" type="radio" name="plans-pay" id="pay-year" value="year">
+            <label for="pay-year">Yearly <span class="plans-off">2 months off</span></label>
+          </fieldset>
+          <p class="plans-ahead">Pay a year ahead: 12 months for the price of&nbsp;10.</p>
+        </div>
+      </div>
+      <div class="plans-cards">
+        <article class="lit plan rec-rise" aria-labelledby="plan1-h">
+          <h3 class="plan-name" id="plan1-h"><span translate="no">Massetto</span> Regular.</h3>
+          <div class="plan-cost">
+            <p class="plan-price plan-month"><span class="amt">Rs 20,000</span> a month for the whole company.</p>
+            <p class="plan-price plan-year"><span class="amt">Rs 2,00,000</span> a year for the whole company, paid&nbsp;ahead.</p>
+          </div>
+          <p class="plan-setup">Setup, once: Rs 20,000.</p>
+          <p class="plan-line">Up to 15 sites a month. Every person, every feature.</p>
+          <p class="plan-parts-h" id="plan1-parts">Both plans include:</p>
+          <ul class="plan-parts" aria-labelledby="plan1-parts">
+            <li>Quotations by system and&nbsp;thickness</li>
+            <li>Sites, coat by coat</li>
+            <li>Stock, and material by the kilo</li>
+            <li>Machines and supervisors on one&nbsp;map</li>
+            <li>The field, with or without signal</li>
+            <li>Attendance, and seven roles</li>
+          </ul>
+        </article>
+        <article class="lit plan rec-rise" aria-labelledby="plan2-h">
+          <h3 class="plan-name" id="plan2-h"><span translate="no">Massetto</span> Large.</h3>
+          <div class="plan-cost">
+            <p class="plan-price plan-month"><span class="amt">Rs 30,000</span> a month.</p>
+            <p class="plan-price plan-year"><span class="amt">Rs 3,00,000</span> a year, paid ahead.</p>
+          </div>
+          <p class="plan-setup">Setup, once: Rs 20,000.</p>
+          <p class="plan-line">More than 15 sites a month. First place for&nbsp;fixes.</p>
+          <p class="plan-all">Everything in <span translate="no">Massetto</span>&nbsp;Regular.</p>
+          <p class="plan-parts-h" id="plan2-parts">Both plans include:</p>
+          <ul class="plan-parts" aria-labelledby="plan2-parts">
+            <li>Quotations by system and&nbsp;thickness</li>
+            <li>Sites, coat by coat</li>
+            <li>Stock, and material by the kilo</li>
+            <li>Machines and supervisors on one&nbsp;map</li>
+            <li>The field, with or without signal</li>
+            <li>Attendance, and seven roles</li>
+          </ul>
+        </article>
+      </div>
+      <div class="plans-foot rec-foot">
+        <div class="plans-promise" id="promise">
+          <h3 class="plans-promise-h">15&nbsp;day trial period.</h3>
+          <p class="plans-promise-p">Setup is paid once, at the start. After the handover, your firm runs on <span translate="no">Massetto</span> for 15&nbsp;days before any monthly or yearly fee. We are confident you will want to keep it. If it does not work out for you, there is no need to continue, and nothing more to pay.</p>
+        </div>
+        <div class="plans-act">
+          <a class="btn btn-primary" href="/massetto/demo" data-demo>Book a demo</a>
+          <p class="plans-cap">A quick meeting, online</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8d. Where it stops, and the questions, in one lit card: the four
+       lines on where it stops, then seven questions in a plain accordion
+       (details open with JavaScript off). Words as the brief of row 5b
+       sets them; questions 4 and 6, and the first sentence of 7, as ruled
+       23 Nov. The nav's Questions link lands here. -->
+  <section class="rec qa" id="questions" aria-labelledby="questions-h">
+    <div class="wrap">
+      <div class="lit qa-card rec-rise">
+        <div class="qa-row qa-stops">
+          <h2 class="qa-stops-h" id="stops-h">Where it stops.</h2>
+          <ul class="qa-stops-lines" aria-labelledby="stops-h">
+            <li>It isn't accounting software. Your accounts stay in Tally.</li>
+            <li>It isn't payroll.</li>
+            <li>Sending needs a signal; the phone keeps your taps and sends them when it finds one.</li>
+            <li>The sample company runs on invented data.</li>
+          </ul>
+        </div>
+        <div class="qa-row qa-main">
+          <h2 class="qa-h" id="questions-h">Questions, answered.</h2>
+          <div class="qa-list">
+            <details class="qa-item" id="q-tally">
+              <summary>Does this replace Tally or our ERP?</summary>
+              <div class="qa-a"><p>Your accounts stay where they are. We don't replace Tally or your ERP, and we don't ask you to. What the accountant needs comes out as Excel.</p></div>
+            </details>
+            <details class="qa-item" id="q-whose">
+              <summary>Whose data is it?</summary>
+              <div class="qa-a"><p>Yours. Every report exports to Excel, any day. If you stop paying, the office can still read everything and the supervisors keep working.</p></div>
+            </details>
+            <details class="qa-item" id="q-signal">
+              <summary>What happens where there is no signal?</summary>
+              <div class="qa-a"><p>The phone keeps working. With no signal, each tap is saved on the phone and sent when the signal is back.</p></div>
+            </details>
+            <details class="qa-item" id="q-answers">
+              <summary>Who answers when something breaks?</summary>
+              <div class="qa-a"><p>We do. You write to Halcyon support, and we answer you ourselves.</p></div>
+            </details>
+            <details class="qa-item" id="q-roles">
+              <summary>Who signs in, and who sees what?</summary>
+              <div class="qa-a"><p>People on site sign in with the company code, their phone number and a six digit PIN, with no SMS; the owner and the office with an email and a password. Seven roles, each with its own screens: owner, manager, office, salesperson, supervisor, warehouse, driver. The owner can switch anyone off the day they leave.</p></div>
+            </details>
+            <details class="qa-item" id="q-start">
+              <summary>How do we start?</summary>
+              <div class="qa-a"><p>We set your company up with you: your sites, people, machines, stock and history go in, every machine gets a number to write on it, and your supervisors are shown the app. The field starts on the phones, the office on the laptop.</p></div>
+            </details>
+            <details class="qa-item" id="q-kept">
+              <summary>Where is our data kept, and who can see it?</summary>
+              <div class="qa-a">
+                <p>In Mumbai. Each person sees only what their role and their company allow.</p>
+                <p class="qa-link"><a href="#data">How your records are kept</a></p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Close. Glow's field and its pool of light, the film's end card:
+       the big mark (it claps once as it arrives, then floats; still under
+       reduced motion and Less motion) over the lockup's words, the one
+       line, and the two actions with their captions. -->
+  <section class="close" id="close" aria-labelledby="close-h">
+    <div class="close-field" aria-hidden="true"></div>
+    <div class="close-in">
+      <span class="close-mark" data-mark data-mark-float aria-hidden="true"><img src="/massetto/assets/brand/mark.svg" width="160" height="160" alt=""></span>
+      <p class="close-lockup"><img src="/massetto/assets/brand/lockup-light.svg" width="765" height="176" alt="Massetto by Halcyon" loading="lazy" decoding="async"></p>
+      <h2 class="close-h" id="close-h">From the first quote to the last coat.</h2>
+      <div class="close-actions">
+        <div class="close-act">
+          <a class="btn btn-primary" href="/massetto/demo" data-demo>Book a demo</a>
+          <p class="close-cap">A quick meeting, online</p>
+        </div>
+        <div class="close-act">
+          <a class="btn btn-line" href="https://massetto-sample.vercel.app" target="_blank" rel="noopener">Open the sample company</a>
+          <p class="close-cap">No sign-up</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 10. Footer: Coats' title block in Archivo sentence case. The links, the
+     block (the name with no city, the support email, the Less
+     motion switch), and the one foot line. No hours. Log in goes to the
+     app's address, set in js/settings.js (data-app-login). -->
+<footer class="foot" id="foot">
+  <div class="wrap">
+    <nav class="foot-links" aria-label="Page, at the foot">
+      <a href="#day">Product</a>
+      <a href="#everything">Features</a>
+      <a href="#plans">Plans</a>
+      <a href="#questions">Questions</a>
+      <a href="#data">Your data</a>
+      <a href="/massetto/demo" data-demo>Book a demo</a>
+      <a href="https://massetto.halcyon.uno" data-app-login>Log in</a>
+      <a href="https://halcyon.uno">Halcyon</a>
+    </nav>
+    <div class="foot-block">
+      <p class="foot-cell foot-name"><img src="/massetto/assets/brand/mark.svg" width="18" height="18" alt="">Massetto by Halcyon · Meetings held online</p>
+      <p class="foot-cell foot-mail"><span id="foot-email">support@halcyon.uno</span></p>
+      <!-- The Less motion switch works only with script, so it is shown by
+           motion.js; kept in localStorage under massetto.motion. -->
+      <div class="foot-cell foot-motion" hidden>
+        <button class="less" type="button" aria-pressed="false" data-less><span class="less-label">Less motion</span><span class="less-track" aria-hidden="true"><i></i></span></button>
+      </div>
+    </div>
+    <p class="foot-line">Every screen on this page is a real capture from the sample company, which runs on invented data.</p>
+  </div>
+</footer>
+
+<!-- The four coat glyphs for the list numerals, from the slab up -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="c1"><polygon points="24,25 44,33.5 24,42 4,33.5" fill="#D89B3C" fill-opacity="0.75"/><polygon points="4,33.5 24,42 24,44 4,35.5" fill="#B07A2A"/><polygon points="24,42 44,33.5 44,35.5 24,44" fill="#9C6B24"/></g>
+    <g id="c2"><polygon points="24,18 44,26.5 24,35 4,26.5" fill="#8F8B82"/><polygon points="4,26.5 24,35 24,37 4,28.5" fill="#7D7970"/><polygon points="24,35 44,26.5 44,28.5 24,37" fill="#6C6861"/></g>
+    <g id="c3"><polygon points="24,11 44,19.5 24,28 4,19.5" fill="#9DA3A6"/><polygon points="4,19.5 24,28 24,30 4,21.5" fill="#878D90"/><polygon points="24,28 44,19.5 44,21.5 24,30" fill="#767C7F"/></g>
+    <linearGradient id="c4top" gradientUnits="userSpaceOnUse" x1="10" y1="6" x2="38" y2="20"><stop offset="0" stop-color="#4EC3D8"/><stop offset="1" stop-color="#0C6E95"/></linearGradient>
+    <g id="c4"><polygon points="24,4 44,12.5 24,21 4,12.5" fill="url(#c4top)"/><polygon points="4,12.5 24,21 24,23 4,14.5" fill="#1E8FB3"/><polygon points="24,21 44,12.5 44,14.5 24,23" fill="#07577A"/><polyline points="4,12.5 24,4 44,12.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="0.6"/></g>
+  </defs>
+</svg>
+
+<!-- The phone's bottom bar (under 768 px), from the moment the first screen
+     has left to the moment the close arrives. Absent with JavaScript off:
+     motion.js arms it. -->
+<div class="bar" id="bar" hidden>
+  <p class="bar-cap">A quick meeting, online</p>
+  <a class="btn btn-primary btn-sm bar-demo" href="/massetto/demo" data-demo>Book a demo</a>
+</div>
+</body>
+</html>

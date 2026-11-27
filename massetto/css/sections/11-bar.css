@@ -1,0 +1,50 @@
+/* The phone's bottom bar, under 768 px only: from the moment the first
+   screen has left to the moment the close arrives (motion.js, bar()), so
+   it is never on screen with the first screen's or the close's own
+   buttons. A slim bar on the studio ground with a hairline above: "A quick
+   meeting, online" at the left, the filled "Book a demo" at the right. It
+   rises 14 px and fades in over 240 ms on the house curve, and goes the
+   same way. It hides while a field has focus.
+
+   With no script it is absent (the hidden attribute; motion.js arms it
+   with html.bar-armed). Under reduced motion and Less motion it only
+   fades. While it is armed the page keeps the bar's height clear at the
+   bottom for anything scrolled into view (scroll-padding-bottom), so a
+   focused link or a found word is never left under it. */
+
+.bar { display: none; }
+
+@media (max-width: 767px) {
+  html.bar-armed { scroll-padding-bottom: calc(var(--bar-h) + 16px); }
+  html.bar-armed .bar[hidden] { display: none; }
+  html.bar-armed .bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    min-height: var(--bar-h);
+    padding: 8px var(--gutter) calc(8px + env(safe-area-inset-bottom, 0px));
+    background: var(--studio);
+    box-shadow: 0 -1px 0 var(--line-2);
+    opacity: 0; transform: translateY(14px); visibility: hidden; pointer-events: none;
+    transition: opacity 240ms var(--ease), transform 240ms var(--ease), visibility 0s linear 240ms;
+  }
+  html.bar-armed .bar.is-on {
+    opacity: 1; transform: none; visibility: visible; pointer-events: auto;
+    transition: opacity 240ms var(--ease), transform 240ms var(--ease), visibility 0s linear 0s;
+  }
+  /* Row 5c: stepped away, the same 240 ms, while one of the page's own
+     "Book a demo" buttons (the plans') is on screen. It stays .is-on, so
+     the nav's pill (01-nav.css, row D3) stays away too: one on screen. */
+  html.bar-armed .bar.is-on.is-away {
+    opacity: 0; transform: translateY(14px); visibility: hidden; pointer-events: none;
+    transition: opacity 240ms var(--ease), transform 240ms var(--ease), visibility 0s linear 240ms;
+  }
+  .bar-cap { font-size: 14px; line-height: 1.3; color: var(--ink-2); letter-spacing: -0.004em; min-width: 0; }
+  .bar-demo { flex: none; }
+  html.reduce.bar-armed .bar { transform: none; transition: opacity 120ms linear, visibility 0s linear 120ms; }
+  html.reduce.bar-armed .bar.is-on { transition: opacity 120ms linear, visibility 0s linear 0s; }
+  html.reduce.bar-armed .bar.is-on.is-away { transform: none; transition: opacity 120ms linear, visibility 0s linear 120ms; }
+}
+:root { --bar-h: 60px; }
+@media (prefers-reduced-motion: reduce) {
+  html.bar-armed .bar { transform: none; }
+}

@@ -1,0 +1,194 @@
+/* 6. The day, as it happens. Daylight's sticky stack: seven moments of one
+   day, each a time, one line and one real screen. Phones (the drawn frame
+   of assets/shared/phone.css) where the field is the point, laptop windows
+   where the office is.
+
+   The stack is native position: sticky, so phones and readers without
+   script get the same stack. motion.js (day()) adds, where motion is
+   allowed: the covered card scrubbed to 0.96 (laptops only), dimmed and
+   its long shadow taken away; in the card that arrives the phone turns
+   from 18 to 8 degrees and the words rise. Every rest state below is the
+   final frame, so reduced motion and no script need nothing more.
+
+   A laptop picture is a crop of the 2352 by 1752 capture, given as
+   fractions of the whole: --x --y (top left), --w --h (size) and --ar
+   (its width over its height). A phone may take a tighter crop: --sx --sy
+   --sw --sh --sar, under 900 px. Nothing in a picture is painted over. */
+
+.day { padding: clamp(72px, 9vw, 128px) 0 clamp(72px, 9vw, 128px); }
+/* A link to #day (the nav's Product, the third question) lands the heading
+   about 32 px under the nav, not the section's top padding. */
+.day { scroll-margin-top: calc(16px - clamp(72px, 9vw, 128px)); }
+.day-head { max-width: 1200px; }
+.day-lede {
+  margin-top: 18px; max-width: 34em;
+  font-size: clamp(17px, 0.95rem + 0.3vw, 19px); line-height: 1.5;
+  color: var(--ink-2); letter-spacing: -0.008em;
+}
+
+.dstack {
+  margin-top: clamp(36px, 5vw, 64px);
+  --step: 10px;
+  --card-top: calc(var(--nav-h) + 20px);
+  /* the last card's top is six steps down; it still ends inside the screen */
+  --card-h: clamp(460px, calc(100svh - var(--nav-h) - 104px), 700px);
+  --card-py: clamp(24px, 2.6vw, 34px);
+}
+/* A sticky card stays, margin and all, inside the stack's content box (its
+   padding does not count), so the stack runs on past the last card by one
+   card's margin, as content: the covered cards keep their places under
+   card 7, and card 7 holds as long as the others did before the stack
+   leaves together. */
+.dstack::after { content: ""; display: block; height: 26vh; }
+
+.dc {
+  position: sticky; top: calc(var(--card-top) + var(--i) * var(--step));
+  height: var(--card-h); margin-bottom: 26vh;
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center; gap: clamp(28px, 3.4vw, 48px);
+  padding: var(--card-py) clamp(28px, 4.4vw, 56px);
+  background: var(--card); border-radius: var(--r-card);
+  box-shadow: 0 0 0 1px var(--line), var(--shadow-contact);
+  isolation: isolate; transform-origin: 50% 0;
+}
+.dc:last-child { margin-bottom: 0; }
+/* the light on the card: a white pool behind the screen */
+.dc::before {
+  content: ""; position: absolute; z-index: -1; right: 3%; top: 6%; width: 60%; height: 88%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+.dc-lift {
+  position: absolute; inset: 0; z-index: -2; border-radius: inherit;
+  box-shadow: var(--shadow-long); pointer-events: none;
+}
+.dc-dim {
+  position: absolute; inset: -1px; z-index: 5; border-radius: inherit;
+  background: rgba(23, 24, 26, 0.07); opacity: 0; pointer-events: none;
+}
+
+/* the office's cards give the picture more of the width */
+.dc--office { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+/* card 3: the words above a wide strip of the site's head */
+.dc--strip {
+  grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr);
+  align-items: stretch; row-gap: clamp(20px, 2.6vw, 32px);
+}
+.dc--strip .dc-text { align-self: end; }
+.dc--strip .dc-line { max-width: 24em; }
+.dc--strip .dc-fig { align-items: flex-start; }
+
+/* ---------------------------------------------------------------- words */
+.dc-text { align-self: center; min-width: 0; }
+.dc-ruler { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; width: min(232px, 100%); margin-bottom: 22px; }
+.dc-ruler li { height: 3px; border-radius: 2px; background: var(--line-2); }
+.dc-ruler li.past { background: rgba(23, 24, 26, 0.30); }
+.dc-ruler li.on { background: var(--ocean); }
+.dc-when { font-size: 15px; font-weight: 500; color: var(--ink-2); letter-spacing: -0.005em; }
+.dc-line {
+  margin-top: 12px;
+  font-size: clamp(1.5rem, 1rem + 1.25vw, 2.2rem);
+  line-height: 1.14; letter-spacing: -0.022em; font-weight: 600; font-stretch: 102%;
+  max-width: 13em;
+}
+
+/* --------------------------------------------------------------- figure */
+.dc-fig {
+  position: relative; height: 100%; min-height: 0; min-width: 0;
+  display: flex; align-items: center; justify-content: center;
+  container-type: size;
+}
+
+/* a phone: as tall as the card allows, at most 290 px wide */
+.dc .kphone { flex: none; --pw: min(290px, 100cqh * 0.4821, 100cqw); }
+.dc .kphone-screen { background: #E9EEF1; }
+/* two phones: the earlier screen behind and higher, the later in front */
+.dc-fig--pair .kphone { --pw: min(250px, 100cqh * 0.446, 100cqw * 0.56); }
+.dc-fig--pair .dc-back { z-index: 0; margin-right: calc(var(--pw) * -0.22); translate: 0 -3.6%; }
+.dc-fig--pair .dc-front { z-index: 1; translate: 0 3.6%; }
+/* The floor shadow is cast by the figure, not by the phone: Chrome draws a
+   turned phone that carries its own filter from a low-resolution copy (seen
+   at 390 by 844, 3x: the screen's words went soft), and the same shadow on
+   the parent keeps the screen sharp. */
+.dc .kphone--shadow { filter: none; }
+.dc-fig--phones {
+  filter:
+    drop-shadow(0 1px 2px rgba(22, 26, 32, 0.16))
+    drop-shadow(0 16px 24px rgba(22, 26, 32, 0.18));
+}
+
+/* a laptop window holding a crop of the office's screen */
+.dc-win-wrap { position: relative; }
+.dc-win {
+  --cx: var(--x); --cy: var(--y); --cw: var(--w); --ch: var(--h); --car: var(--ar);
+  position: relative; margin: 0;
+  width: min(100cqw, (100cqh - 27px) * var(--car));
+  background: var(--white); border-radius: var(--r-window); overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(23, 24, 26, 0.10), var(--shadow-contact), 0 40px 80px -34px rgba(23, 24, 26, 0.32);
+}
+/* card 2's crop is narrow: held at a size where its words read as the
+   app's own, not blown up */
+.dc-win--narrow { width: min(100cqw, 580px, (100cqh - 27px) * var(--car)); }
+/* a crop that cuts lines at its right edge fades there */
+.dc-win[data-cut="all"] .dc-crop { -webkit-mask-image: linear-gradient(to right, #000 88%, transparent); mask-image: linear-gradient(to right, #000 88%, transparent); }
+.dc-win-bar { display: flex; gap: 6px; align-items: center; height: 26px; padding: 0 12px; border-bottom: 1px solid var(--line); background: #FBFBFA; }
+.dc-win-bar i { width: 7px; height: 7px; border-radius: 50%; background: rgba(23, 24, 26, 0.14); }
+.dc-crop { position: relative; overflow: hidden; aspect-ratio: var(--car); background: #EEF4F6; }
+.dc-crop img {
+  position: absolute; max-width: none; height: auto;
+  width: calc(100% / var(--cw));
+  left: calc(-100% * var(--cx) / var(--cw));
+  top: calc(-100% * var(--cy) / var(--ch));
+}
+
+/* card 7: the app's own Send button, cut from the same screen and set
+   over the window's corner, a little larger */
+.dc-callout {
+  --cx: var(--x); --cy: var(--y); --cw: var(--w); --ch: var(--h); --car: var(--ar);
+  position: absolute; z-index: 2; right: -18px; top: -22px;
+  width: clamp(150px, 34cqw, 250px);
+  /* the button's own corner: 22 of its 403 by 93 pixels */
+  border-radius: 5.5% / 23.7%; overflow: hidden;
+  box-shadow: 0 2px 4px rgba(7, 64, 92, 0.18), 0 22px 40px -18px rgba(7, 64, 92, 0.55);
+}
+.dc-callout .dc-crop { border-radius: inherit; }
+
+/* ------------------------------------------------------------ on phones */
+@media (max-width: 899px) {
+  .dstack {
+    --step: 6px;
+    --card-top: calc(var(--nav-h) + 12px);
+    --card-h: calc(100svh - var(--nav-h) - 72px);
+    --card-py: 20px;
+  }
+  .dstack::after { height: 18vh; }
+  .dc, .dc--office, .dc--strip {
+    grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr);
+    align-items: stretch; gap: 16px; row-gap: 16px;
+    padding: 20px 18px 18px; margin-bottom: 18vh;
+  }
+  .dc:last-child { margin-bottom: 0; }
+  .dc::before { right: 0; top: 34%; width: 100%; height: 64%; }
+  .dc-text, .dc--strip .dc-text { align-self: start; display: block; }
+  .dc-ruler { margin-bottom: 14px; width: 168px; }
+  .dc-when { font-size: 14px; }
+  .dc-line, .dc--strip .dc-line { margin-top: 6px; font-size: clamp(1.2rem, 0.95rem + 1.3vw, 1.6rem); line-height: 1.18; max-width: 22em; }
+  .dc .kphone { --pw: min(240px, 100cqh * 0.4821, 100cqw); }
+  .dc-fig--pair .kphone { --pw: min(210px, 100cqh * 0.446, 100cqw * 0.56); }
+  .dc-win, .dc-callout { --cx: var(--sx, var(--x)); --cy: var(--sy, var(--y)); --cw: var(--sw, var(--w)); --ch: var(--sh, var(--h)); --car: var(--sar, var(--ar)); }
+  /* the office's cards: the words and the window as one block, centred in
+     the card, the window the card's full width */
+  .dc--office, .dc--strip { grid-template-rows: auto auto; align-content: center; }
+  .dc--office .dc-fig, .dc--strip .dc-fig { height: auto; container-type: inline-size; }
+  .dc-win { width: 100cqw; }
+  /* a phone's tighter crop cuts some lines at the right: it fades there */
+  .dc-win[data-cut] .dc-crop { -webkit-mask-image: linear-gradient(to right, #000 86%, transparent); mask-image: linear-gradient(to right, #000 86%, transparent); }
+  .dc-callout { right: -6px; top: -16px; width: min(170px, 46cqw); }
+  .dc-win-wrap { margin-top: 12px; }
+}
+
+@media (max-width: 899px) and (max-height: 700px) {
+  .dc-ruler { display: none; }
+}

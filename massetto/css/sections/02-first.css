@@ -1,0 +1,163 @@
+/* 2. First screen. Daylight's lit, centred composition: the words, then one
+   large window holding the owner's Map, standing on the finish coat (the
+   mark's own top plane). No phone, no printed sheet.
+   The window arrives tilted and lands flat: Chrome draws any 3D-turned
+   layer from a softer copy, and the Map's words must stay sharp at rest
+   ("none of the hero screens show the UI clearly"). So at rest it is a 2D
+   scale only, 0.94, which the scroll takes to 1. */
+
+.first {
+  position: relative; isolation: isolate; overflow-x: clip;
+  padding: clamp(20px, 3.6svh, 40px) 0 clamp(40px, 6vw, 96px);
+  /* the headline answers the height too, so the words keep to the top
+     third of a 1280 by 800 screen */
+  --h1: min(clamp(2.4rem, 1.6rem + 3.4vw, 4.5rem), 7.6svh);
+}
+.first-light {
+  position: absolute; inset: -80px 0 0; z-index: -1; pointer-events: none; overflow: hidden;
+}
+.first-light::before {
+  /* one white pool of light where the window stands; drawn, never moving */
+  content: ""; position: absolute; left: 50%; top: 22%; width: min(1500px, 120%); height: 78%;
+  translate: -50% 0; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.55) 45%, rgba(255, 255, 255, 0) 100%);
+}
+
+.first-words {
+  position: relative; z-index: 2;
+  width: min(1040px, 100% - 2 * var(--gutter)); margin-inline: auto;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.first h1 {
+  font-size: var(--h1); line-height: 1.02; letter-spacing: -0.034em;
+  font-weight: 600; font-stretch: 106%;
+  max-width: 15em;
+}
+.first h1 .key { color: var(--ocean); }
+
+/* The headline in three rows, each one line at every width: the words
+   before "industrial flooring", the still blue line, the words after it.
+   Every wording lives in the same grid cell of its row, so a row is as
+   wide as its longest wording and the heading is three lines tall for all
+   three: nothing under it moves when it turns.
+   A mask is the row's own line, clipped (clip-path, not overflow, so the
+   lines sit exactly as plain text would) with room for the side bearings
+   and, away from the blue line, the descenders and capitals. Towards the
+   blue line each mask stops short of its glyphs: the rows are set tight
+   (1.02), and a word rolling through the blue line's ascenders or under
+   its g would read as a collision. */
+.first h1 .hl-row { display: block; white-space: nowrap; }
+.first h1 .hl-mask { display: inline-grid; vertical-align: top; }
+.first h1 .hl-w { grid-area: 1 / 1; justify-self: center; }
+.first h1 .hl-alt { visibility: hidden; }
+.first h1 .hl-alt::before { content: attr(data-text); }
+.first h1 .hl-key-in { position: relative; display: inline-block; }
+/* (c)'s full stop after "flooring" hangs outside the centring, so the blue
+   line keeps its place in all three. */
+.first h1 .hl-dot { position: absolute; left: 100%; top: 0; }
+
+/* Turning (motion.js) and the ?h= pins: the masks clip, the other
+   wordings are drawn. The pins set the rest state here; the turn sets it
+   with GSAP. */
+.first h1.is-turning .hl-pre .hl-mask, .first h1[data-show] .hl-pre .hl-mask { clip-path: inset(0 -0.25em -0.085em -0.25em); }
+.first h1.is-turning .hl-suf .hl-mask, .first h1[data-show] .hl-suf .hl-mask { clip-path: inset(0.05em -0.25em -0.07em -0.25em); }
+.first h1.is-turning .hl-dot, .first h1[data-show] .hl-dot { clip-path: inset(0 -0.25em -0.05em 0); }
+.first h1.is-turning .hl-alt, .first h1[data-show] .hl-alt { visibility: visible; }
+.first h1[data-show] .hl-w { transform: translateY(135%); }
+.first h1[data-show="a"] [data-k="a"],
+.first h1[data-show="b"] [data-k="b"],
+.first h1[data-show="c"] [data-k="c"] { transform: none; }
+.first-sub {
+  margin-top: clamp(12px, 2svh, 18px);
+  font-size: clamp(19px, 0.9rem + 0.6vw, 24px); line-height: 1.35;
+  font-weight: 500; letter-spacing: -0.014em; color: var(--ink-2);
+}
+.first-actions { margin-top: clamp(18px, 3svh, 26px); display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+/* Each action with its caption under it, centred (row D3): what the demo
+   is, and what the sample company asks of no one. Quiet: 13 px in ink-3,
+   set close under its button so it reads as that button's. */
+.first-act { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.first-cap { font-size: 13px; line-height: 1.3; color: var(--ink-3); letter-spacing: -0.003em; }
+
+/* The stage: the coat behind, the window in front. Perspective lives here;
+   the spring, the rise and the tilt are three nested wrappers so the
+   intro, the scrub and the pointer never write the same transform.
+   The buttons and their captions are the last words: the window stood
+   about 44 px below the buttons at 1280 by 800 (row 1b); since row D3 it
+   stands about 20 px below the captions, the same place as before, which
+   keeps the words and the Map two separate things and as much of the Map
+   above the fold. On a phone the two stacked captions take more than the
+   old 30 px gap held, so the window stands 14 px under the last one and
+   the Map shows somewhat less (row D3's hand-back has the figures). */
+.first-stage {
+  position: relative; z-index: 1;
+  /* Row D3: the captions under the buttons take 24 px (7 px and a 17 px
+     line); the window stands that much less below, so the Map shows above
+     the fold as before them. */
+  width: min(1040px, 100% - 2 * var(--gutter)); margin: calc(clamp(32px, 5.5svh, 52px) - 24px) auto 0;
+  perspective: 1800px; perspective-origin: 50% 0%;
+}
+.win-spring, .win-rise { transform-style: preserve-3d; }
+.win-tilt {
+  transform-origin: 50% 0%;
+  transform: scale(0.94);
+}
+.window {
+  position: relative; background: var(--white);
+  border-radius: var(--r-window); overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(23, 24, 26, 0.10), var(--shadow-contact), 0 50px 90px -36px rgba(23, 24, 26, 0.34);
+}
+.window-bar { display: flex; gap: 6px; align-items: center; height: 26px; padding: 0 12px; border-bottom: 1px solid var(--line); background: #FBFBFA; }
+.window-bar i { width: 7px; height: 7px; border-radius: 50%; background: rgba(23, 24, 26, 0.14); }
+.window-shot { width: 100%; height: auto; }
+
+/* The coat lies under the window as its floor: its far edge a third of the
+   way down the window, its near edge a little below the window's foot. */
+.first-coat {
+  position: absolute; z-index: -1;
+  left: -14%; width: 128%; top: 22%; height: 84%;
+  overflow: visible; pointer-events: none; max-width: none;
+  filter: drop-shadow(0 18px 30px rgba(12, 110, 149, 0.16));
+}
+.first-credit { display: none; }
+
+/* Phones: the window flat, a 4:5 crop of the south, no tilt, no scrub. */
+@media (max-width: 767px) {
+  /* sized so the longest row, "The one app built for", keeps the 16 px
+     gutter at 360 */
+  .first { --h1: min(9.2vw, 2.6rem); padding-top: 22px; }
+  .first h1 { letter-spacing: -0.03em; }
+  /* stacked: each caption close under its own button, the next button a
+     clear step below it, so a caption never reads as the next one's */
+  .first-actions { width: 100%; flex-direction: column; align-items: stretch; gap: 12px; }
+  .first-actions .btn { width: 100%; }
+  .first-act { gap: 4px; }
+  .first-stage { perspective: none; margin-top: 14px; }
+  .win-tilt { transform: none; }
+  .window-bar { display: none; }
+  .window { border-radius: 16px; }
+  .first-coat { left: -12%; width: 124%; top: 58%; height: 50%; }
+  /* Row 10: the coat's blue edge reaches 7.6 percent of the window's width
+     below the window's foot (its top at 58 percent of the window's height,
+     half that tall, the edge at 500 of 520; the window 1437 by 1150), so
+     the line stands that far down and 12 px more: clear ground at every
+     phone width. */
+  .first-credit {
+    display: block; width: min(1040px, 100% - 2 * var(--gutter)); margin: calc(12px + 0.076 * (100% - 2 * var(--gutter))) auto 0;
+    font-size: 13px; line-height: 1.45; color: var(--ink-3); text-align: center;
+  }
+}
+
+/* Armed by motion.js only; with JavaScript off every word and the window
+   are in place. .settled releases everything (and the 3 s failsafe). */
+html.js:not(.reduce):not(.settled) .first [data-in],
+html.js:not(.reduce):not(.settled) .win-rise,
+html.js:not(.reduce):not(.settled) .first-coat-laid { opacity: 0; }
+html.js:not(.reduce):not(.settled) .first h1 { visibility: hidden; }
+
+html.reduce .win-tilt { transform: none; }
+html.reduce .first-stage { perspective: none; }
+@media (prefers-reduced-motion: reduce) {
+  .win-tilt { transform: none; }
+  .first-stage { perspective: none; }
+}

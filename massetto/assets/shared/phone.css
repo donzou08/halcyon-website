@@ -1,0 +1,118 @@
+/*
+ * The phone, drawn in CSS around the exact capture: no picture of a phone
+ * body, no generated plate. Row 2, 19 Nov 2026.
+ *
+ *   <figure class="kphone kphone--shadow" style="--pw: 280px">
+ *     <img class="kphone-screen" src="assets/img/p2-today-checked-in-720.webp"
+ *          width="720" height="1564" alt="...">
+ *   </figure>
+ *
+ * The screen is the iPhone 18 Pro Max's: 440 by 956 points, 1320 by 2868
+ * pixels (Apple's specs page, read 19 Nov 2026). The phone captures of
+ * tools/shoot.mjs are exactly that, so the picture fills the screen with
+ * nothing cropped, and the tab bar's labels stay whole inside the corners.
+ *
+ * The drawing, in hundredths of the phone's outer width (u):
+ *   titanium edge   1.3u each side
+ *   black bezel     2.9u each side, even all round
+ *   screen          91.6u by 199.02u  (91.6 x 956 / 440)
+ *   phone           100u by 207.42u
+ *   screen corner   11.45u, 12.5 percent of the screen's width (about 55
+ *                   points at 440: Apple publishes no figure; drawn to the
+ *                   device by eye)
+ *   bezel corner    14.35u, edge corner 15.65u (each grown by its band, so
+ *                   the bands keep one width round the corners)
+ *   island          26u by 7.7u, its top 2.29u under the screen's top
+ *                   (about 125 by 37 points, 11 points down, at 440)
+ * Every box and corner below is that table turned into percentages of the
+ * box it sits in, so the phone keeps its drawing at any width, also when
+ * max-width shrinks it under --pw.
+ *
+ * Size it with --pw (120 px to 440 px proven on tools/phone-frame/phone-frame.html). Turn it
+ * with .kphone--turn and --turn (8 and 18 degrees proven). Reduced motion
+ * changes nothing here: nothing in this file moves.
+ */
+.kphone {
+  --pw: 280px;
+  --ti-1: #d9dbdd;
+  --ti-2: #9a9ea3;
+  --ti-3: #eef0f1;
+  --ti-4: #7f8388;
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: var(--pw);
+  max-width: 100%;
+  aspect-ratio: 100 / 207.42;
+  margin: 0;
+  line-height: 0;
+  border-radius: 15.65% / 7.545%;
+  /* the titanium edge: a brushed band, lighter where the light falls */
+  background: linear-gradient(160deg, var(--ti-3) 0%, var(--ti-2) 18%, var(--ti-1) 34%, var(--ti-4) 58%, var(--ti-1) 80%, var(--ti-3) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.6),
+    inset 0 0 0 2px rgba(60, 63, 67, 0.16);
+  isolation: isolate;
+}
+
+/* the black glass round the screen, the same width on every side */
+.kphone::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 1.3%;
+  right: 1.3%;
+  top: 0.6267%;
+  bottom: 0.6267%;
+  border-radius: 14.733% / 7.006%;
+  background: #050506;
+}
+
+.kphone-screen {
+  position: absolute;
+  z-index: 1;
+  left: 4.2%;
+  top: 2.0249%;
+  width: 91.6%;
+  height: 95.9502%;
+  max-width: none;
+  margin: 0;
+  border-radius: 12.5% / 5.7532%;
+  object-fit: fill;
+  background: #050506;
+}
+/* a <picture> round the screen keeps out of the way */
+.kphone > picture { display: contents; }
+
+/* the island */
+.kphone::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: 37%;
+  top: 3.1289%;
+  width: 26%;
+  height: 3.7123%;
+  border-radius: 14.808% / 50%;
+  background: #000;
+}
+
+/* A two-layer floor shadow that follows the phone's outline. */
+.kphone--shadow {
+  filter:
+    drop-shadow(0 1px 2px rgba(22, 26, 32, 0.16))
+    drop-shadow(0 calc(var(--pw) * 0.06) calc(var(--pw) * 0.09) rgba(22, 26, 32, 0.18));
+}
+
+/* Turned about its upright axis, the right side away from the reader: the
+   left edge comes forward and shows the frame's thickness as a band. The
+   phone is 11.2u deep (8.7 mm on a 78 mm width), so the band is 11.2u times
+   the sine of the turn: 1.56u at 8 degrees, 3.46u at 18. */
+.kphone--turn {
+  --turn: 12deg;
+  transform: perspective(calc(var(--pw) * 6)) rotateY(var(--turn));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.6),
+    inset 0 0 0 2px rgba(60, 63, 67, 0.16),
+    calc(var(--pw) * -0.112 * sin(var(--turn))) 0 0 0 var(--ti-4);
+}

@@ -1,0 +1,378 @@
+/* The page behind "Book a demo" (note-10 sections 2 and 3). The product
+   page's ground, type, buttons and nav (tokens.css, base.css, 01-nav.css);
+   one centred column a step: 720 px for step 1, 600 for the questions and
+   the closes, 480 for the details, 960 for the calendar; 16 px gutters on a
+   phone. No icons: the coat glyphs stand only as step 1's numerals and in
+   the sales video's skip button. */
+
+[hidden] { display: none !important; }
+
+/* The nav, cut down: the mark and the name back to the page, one pill. */
+.demo-nav .nav-bar { gap: 16px; }
+.say-short { display: none; }
+@media (max-width: 399px) {
+  .say-long { display: none; }
+  .say-short { display: inline; }
+}
+
+.demo {
+  position: relative;
+  min-height: calc(100svh - var(--nav-h));
+  padding: clamp(20px, 7.8svh, 64px) 0 clamp(48px, 8svh, 88px);
+}
+.step { position: relative; }
+.col { width: min(var(--w, 600px), 100% - 2 * var(--gutter)); margin-inline: auto; }
+.col-start { --w: 720px; }
+.col-form { --w: 600px; }
+.col-time { --w: 960px; }
+@media (max-width: 767px) {
+  .col { width: calc(100% - 32px); }
+  .demo { padding-top: clamp(16px, 3.4svh, 30px); }
+}
+[tabindex="-1"]:focus { outline: none; }
+
+/* ------------------------------------------------------------- step 1 */
+.kicker { font-size: 15px; line-height: 1.4; color: var(--ink-3); letter-spacing: -0.003em; }
+.start-h {
+  margin-top: 12px;
+  font-size: clamp(34px, calc(19px + 2.9vw), 56px); line-height: 1.04;
+  letter-spacing: -0.032em; font-stretch: 104%; font-weight: 600;
+  width: max-content; max-width: min(100vw - 2 * var(--gutter), 1000px);
+}
+.start-h .w { display: inline-block; }
+.start-h .key { color: var(--ocean); }
+.start-sub {
+  margin-top: clamp(10px, 1.6svh, 16px);
+  font-size: clamp(18px, calc(15px + 0.5vw), 22px); line-height: 1.4;
+  font-weight: 500; letter-spacing: -0.012em; color: var(--ink-2); text-wrap: pretty;
+}
+.start-list { margin-top: clamp(22px, 3.6svh, 32px); border-top: 1px solid var(--line-2); }
+.start-list li {
+  display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 18px; align-items: center;
+  padding-block: 15px; border-bottom: 1px solid var(--line-2);
+  font-size: 17.5px; line-height: 1.5; text-wrap: pretty;
+}
+.glyph { width: 44px; height: auto; filter: drop-shadow(0 1px 2px rgba(26, 26, 24, 0.12)); }
+/* Row P2: at most about 70 characters a line (84 to 86 at a laptop's
+   width) */
+.start-list li > span, .price-main { max-width: 48ch; }
+.start-first { margin-top: clamp(18px, 2.8svh, 24px); font-size: 17px; color: var(--ink-2); text-wrap: pretty; }
+/* The price, as plain information under the three lines. */
+.start-price { margin-top: clamp(16px, 2.6svh, 22px); }
+.price-main { font-size: 17.5px; line-height: 1.5; font-weight: 500; color: var(--ink); text-wrap: pretty; }
+.price-more { margin-top: 4px; font-size: 15px; line-height: 1.5; color: var(--ink-3); text-wrap: pretty; }
+.start-price + .start-first { margin-top: 12px; }
+
+.actions { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
+.btn-lg { min-height: 52px; padding: 0 26px; font-size: 16px; }
+.with-note { display: inline-flex; flex-direction: column; align-items: center; gap: 7px; }
+.note { font-size: 13px; line-height: 1.3; color: var(--ink-3); }
+.nojs { max-width: 34em; font-size: 16px; line-height: 1.5; color: var(--ink-2); padding: 2px 0 12px; }
+html:not(.js) .js-only { display: none; }
+
+@media (max-width: 767px) {
+  .start-h { width: auto; }
+  .start-list li { grid-template-columns: 40px minmax(0, 1fr); gap: 14px; padding-block: 13px; font-size: 16px; }
+  .glyph { width: 38px; }
+  .price-main { font-size: 16px; }
+  .price-more { font-size: 14px; }
+  .actions { flex-direction: column; align-items: stretch; gap: 14px; }
+  .actions .btn, .with-note { width: 100%; }
+  .with-note .btn { width: 100%; }
+}
+
+/* The videos' places. Hidden while the setting is null, so they take no
+   space. The sales video at #time (ruled 27 Nov 2026): "Skip to the times"
+   above it on the right, a button, then the 16:9 player the column's width
+   (960 px at 1280), never starting by itself. */
+.demo-video { margin-top: clamp(16px, 2.6svh, 24px); }
+.video-skip {
+  display: flex; width: max-content; margin-left: auto; align-items: center; gap: 8px;
+  min-height: 36px; padding: 0; border: 0; background: none; cursor: pointer;
+  font: 500 15px/1.3 var(--font); color: var(--ocean); text-decoration: none;
+}
+.video-skip:focus-visible { outline: 2px solid var(--ocean); outline-offset: 3px; border-radius: 6px; }
+.video-skip .glyph { width: 26px; filter: none; }
+@media (hover: hover) and (pointer: fine) { .video-skip:hover { text-decoration: underline; text-underline-offset: 3px; } }
+.video-frame {
+  margin-top: 6px; aspect-ratio: 16 / 9; background: var(--ink); border-radius: var(--r-window); overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(23, 24, 26, 0.10), var(--shadow-window);
+}
+.video-frame video { width: 100%; height: 100%; object-fit: cover; }
+
+/* The sales video's chapters (video one's, ruled 19 Nov): under the player,
+   so the player keeps the column's 960 px at #time; in two columns where
+   the screen has the room, one on a phone. */
+.chapters {
+  margin-top: 12px; padding: 8px; border-radius: 16px;
+  background: var(--card); box-shadow: 0 0 0 1px var(--hair);
+}
+.ch-h { padding: 4px 10px 6px; font-size: 13px; line-height: 1.3; color: var(--ink-3); }
+.chapters ol { display: grid; gap: 2px; }
+.chapters button {
+  display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 8px; align-items: baseline;
+  width: 100%; min-height: 40px; padding: 9px 10px; border: 0; border-radius: 10px;
+  background: transparent; color: var(--ink); text-align: left; cursor: pointer;
+  font: 500 15px/1.3 var(--font); letter-spacing: -0.004em;
+  transition: background-color 200ms ease, color 200ms ease, transform 120ms var(--ease);
+}
+.chapters button:active { transform: scale(0.98); }
+.ch-at { font-size: 13.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.chapters button[aria-current="true"] { background: var(--white); color: var(--ocean); box-shadow: inset 2px 0 0 var(--ocean), 0 0 0 1px var(--hair); }
+.chapters button[aria-current="true"] .ch-at { color: var(--ocean); }
+@media (hover: hover) and (pointer: fine) { .chapters button:hover { background: var(--white); } }
+@media (min-width: 768px) {
+  .chapters ol { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 8px; }
+}
+
+/* --------------------------------------------------------- the questions */
+.qcard {
+  background: var(--card); border-radius: var(--r-card); box-shadow: 0 0 0 1px var(--hair), var(--shadow-contact);
+  padding: 22px 32px 32px;
+}
+.q-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; }
+.q-back {
+  display: inline-flex; align-items: center; min-height: 44px; padding-right: 12px;
+  font-size: 15px; font-weight: 500; color: var(--ink-2); text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) { .q-back:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; } }
+.q-count { font-size: 15px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.q-segs { margin-top: 6px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.q-segs i { position: relative; height: 3px; border-radius: 2px; background: var(--line-2); overflow: hidden; }
+.q-segs i::after { content: ""; position: absolute; inset: 0; background: var(--ocean); transform: scaleX(0); transform-origin: 0 50%; }
+.q-segs i.on::after { transform: none; }
+.q-h {
+  margin-top: 26px;
+  font-size: clamp(26px, calc(18px + 1.4vw), 36px); line-height: 1.12;
+  letter-spacing: -0.026em; font-stretch: 103%;
+}
+.q-help { margin-top: 8px; font-size: 16px; line-height: 1.45; color: var(--ink-2); }
+.q-rows { margin: 22px 0 0; padding: 0; border: 0; min-width: 0; display: grid; gap: 10px; }
+.q-row {
+  position: relative; display: flex; align-items: center; min-height: 64px; padding: 10px 22px;
+  background: var(--white); border-radius: 14px; box-shadow: inset 0 0 0 1px var(--line-2);
+  font-size: 18px; line-height: 1.3; font-weight: 500; letter-spacing: -0.008em; color: var(--ink);
+  cursor: pointer; user-select: none;
+  transition: transform 120ms var(--ease), background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+}
+.q-row input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.q-row:active { transform: scale(0.97); }
+.q-row:has(input:checked) { background: var(--ocean); color: #fff; box-shadow: inset 0 0 0 1px var(--ocean), 0 10px 24px -14px rgba(7, 64, 92, 0.55); }
+.q-row:has(input:focus-visible) { outline: 2px solid var(--ocean); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .q-row:hover { box-shadow: inset 0 0 0 1px var(--cyan); }
+  .q-row:has(input:checked):hover { box-shadow: inset 0 0 0 1px var(--ocean), 0 10px 24px -14px rgba(7, 64, 92, 0.55); }
+}
+/* Question 4: rows that tick, a little tighter (six of them), a box at the
+   right of each, then Next. */
+.q-many { gap: 8px; }
+.q-many .q-row { min-height: 50px; padding-right: 58px; font-size: 17px; }
+/* a wider card, so the question stands on one line and Next is in view
+   at 1280 by 800 */
+[data-step="q4"] .col-q { --w: 680px; }
+[data-step="q4"] .q-rows { margin-top: 18px; }
+.q-many .q-row::after {
+  content: ""; position: absolute; right: 18px; top: 50%; width: 22px; height: 22px; margin-top: -11px;
+  border-radius: 6px; box-shadow: inset 0 0 0 1.5px var(--line-2); background: var(--white);
+  transition: box-shadow 200ms ease, background-color 200ms ease;
+}
+.q-many .q-row::before {
+  content: ""; position: absolute; right: 25.5px; top: 50%; width: 5px; height: 10px; margin-top: -7px; z-index: 1;
+  border: solid var(--ocean); border-width: 0 2px 2px 0; transform: rotate(45deg); opacity: 0;
+}
+.q-many .q-row:has(input:checked)::after { box-shadow: none; }
+.q-many .q-row:has(input:checked)::before { opacity: 1; }
+/* Question 5's "Type it yourself": the box opens in place under its row,
+   with the details step's field look; its Next under the card's rows. */
+.q-own { padding: 6px 2px 2px; }
+.q-own input { max-width: 420px; }
+.q-next { margin-top: 18px; }
+.q-next .btn { min-width: 160px; }
+.q-next .btn:disabled { background: var(--line-2); color: var(--ink-3); box-shadow: none; cursor: default; transform: none; }
+
+@media (max-width: 767px) {
+  .q-many .q-row { min-height: 52px; font-size: 16px; padding-right: 54px; }
+  .q-next .btn { width: 100%; }
+  .qcard { padding: 12px 18px 22px; border-radius: 20px; }
+  .q-h { margin-top: 18px; }
+  .q-help { font-size: 15px; margin-top: 6px; }
+  .q-rows { margin-top: 18px; }
+  .q-row { min-height: 60px; padding: 8px 18px; font-size: 17px; }
+}
+@media (max-width: 767px) and (max-height: 700px) {
+  .q-h { margin-top: 12px; }
+  .q-rows { margin-top: 14px; }
+}
+
+/* ----------------------------------------- the closes, details, booked */
+.t-h {
+  font-size: clamp(26px, calc(18px + 1.4vw), 36px); line-height: 1.12;
+  letter-spacing: -0.026em; font-stretch: 103%;
+}
+.t-lead { margin-top: 16px; font-size: 18px; line-height: 1.55; color: var(--ink); text-wrap: pretty; }
+.t-p { margin-top: 14px; font-size: 17px; line-height: 1.55; color: var(--ink-2); text-wrap: pretty; }
+.step-close .actions, .step-booked .actions { margin-top: 22px; }
+.t-after { margin-top: 22px; }
+.t-change { margin-top: 26px; font-size: 15px; color: var(--ink-3); }
+.t-change a { color: var(--ink-2); font-weight: 500; text-underline-offset: 3px; text-decoration-color: var(--line-2); }
+/* Row P2: a 44 px target for a link that stands alone on its line (it was
+   16 px tall), without moving the line: the padding is taken back by the
+   margin */
+.t-change a { display: inline-block; padding-block: 14px; margin-block: -14px; }
+/* the WhatsApp number on #booked is never broken across two lines */
+[data-b="phone"] { white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) { .t-change a:hover { color: var(--ocean); text-decoration-color: currentColor; } }
+@media (max-width: 767px) { .t-lead { font-size: 17px; } .t-p { font-size: 16px; } }
+
+/* The details. Labels above the fields; the errors under them, never
+   moving. */
+.staff-line {
+  margin-top: 18px; padding: 14px 18px; border-radius: 16px;
+  background: var(--card); box-shadow: 0 0 0 1px var(--hair);
+  font-size: 16px; line-height: 1.5; color: var(--ink);
+}
+.you-form { margin-top: 22px; display: grid; gap: 16px; }
+/* "Do you decide this for the firm?": three pills, one tap. */
+.decide { margin: 0; padding: 0; border: 0; min-width: 0; }
+.decide legend { padding: 0; font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+.decide-opts { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; }
+.decide-opts label {
+  position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px;
+  border-radius: 999px; background: var(--white); box-shadow: inset 0 0 0 1px var(--line-2);
+  font-size: 15.5px; font-weight: 500; cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease, transform 120ms var(--ease);
+}
+.decide-opts label:active { transform: scale(0.97); }
+.decide-opts input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.decide-opts label:has(input:checked) { background: var(--ocean); color: #fff; box-shadow: inset 0 0 0 1px var(--ocean); }
+.decide-opts label:has(input:focus-visible) { outline: 2px solid var(--ocean); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .decide-opts label:hover { box-shadow: inset 0 0 0 1px var(--cyan); } .decide-opts label:has(input:checked):hover { box-shadow: inset 0 0 0 1px var(--ocean); } }
+.decide .staff-line { margin-top: 10px; padding: 0 0 0 12px; border-radius: 0; background: none; box-shadow: inset 2px 0 0 var(--ocean); font-size: 15.5px; color: var(--ink-2); }
+/* Name and firm side by side, city and number side by side, at 768 px and
+   wider; one column on a phone. */
+@media (min-width: 768px) {
+  .you-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; }
+  .you-form .wide, .you-form .tick, .you-form .you-go { grid-column: 1 / -1; }
+}
+.field label { display: block; font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+.field .opt { margin-left: 6px; font-weight: 400; color: var(--ink-3); }
+.field input, .tel input {
+  display: block; width: 100%; margin-top: 7px; height: 50px; padding: 0 14px;
+  font: 400 17px/1 var(--font); color: var(--ink); background: var(--white);
+  border: 0; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line-2);
+  transition: box-shadow 200ms ease;
+}
+.field input:focus, .tel input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--ocean); }
+.tel { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 8px; }
+.tel .tel-code { text-align: center; color: var(--ink-2); }
+.help { margin-top: 6px; font-size: 14px; line-height: 1.4; color: var(--ink-3); }
+.err { margin-top: 6px; font-size: 14.5px; line-height: 1.4; font-weight: 500; color: var(--coral-ink); }
+.field input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--coral); }
+.field input[aria-invalid="true"]:focus { box-shadow: inset 0 0 0 2px var(--coral), 0 0 0 3px rgba(12, 110, 149, 0.28); }
+.tick { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; font-size: 16px; line-height: 1.45; color: var(--ink); padding-block: 4px; }
+.tick input {
+  appearance: none; -webkit-appearance: none; flex: none; margin: 0; width: 22px; height: 22px; border-radius: 6px;
+  background: var(--white); box-shadow: inset 0 0 0 1.5px var(--line-2), 0 0 0 0 transparent; cursor: pointer; position: relative;
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+.tick input:checked { background: var(--ocean); box-shadow: inset 0 0 0 1.5px var(--ocean); }
+.tick input:checked::after {
+  content: ""; position: absolute; left: 7.5px; top: 3.5px; width: 5px; height: 10px;
+  border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.tick input:focus-visible { outline: 2px solid var(--ocean); outline-offset: 3px; }
+.you-go { margin-top: 4px; }
+.you-go .btn { min-width: 200px; }
+.fine { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--ink-3); }
+/* the notice about a visitor's details stands above the button (ruled
+   27 Nov 2026) */
+.you-go .fine { margin: 0 0 14px; max-width: 36em; }
+@media (max-width: 767px) { .you-go .btn { width: 100%; } }
+/* The field no person sees: off the screen, never display none (some
+   robots skip those). */
+.hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+
+/* The supervisor's checklist (ruled 27 Nov 2026): the closes' offer and the
+   cards on #time and #booked, a quiet card in the page's own look. */
+.offer {
+  margin-top: 26px; padding: 22px 24px 24px; border-radius: 20px;
+  background: var(--card); box-shadow: 0 0 0 1px var(--hair);
+}
+.offer-h { font-size: 20px; line-height: 1.25; font-weight: 600; letter-spacing: -0.014em; color: var(--ink); }
+.offer .t-p { margin-top: 8px; }
+.offer .btn { margin-top: 18px; }
+.step-close .offer + .t-p { margin-top: 26px; }
+/* the sample's sentence under the offer, whichever close shows, stands at
+   the column's own gap, the same as the gap above the card (row F8, 27 Nov
+   2026); with the offer hidden each keeps the place it had */
+.step-close .offer:not([hidden]) ~ .t-p[data-close-also]:not(.t-after) { margin-top: 26px; }
+.step-time .offer-file { margin-top: 24px; }
+@media (max-width: 767px) {
+  .offer { padding: 20px 18px 20px; border-radius: 18px; }
+  .offer-h { font-size: 19px; }
+  .offer .btn { width: 100%; }
+}
+/* #list: Back above the heading, the questions' own look; the form as
+   #you's. */
+.t-back { margin-bottom: 6px; }
+.t-back a {
+  display: inline-flex; align-items: center; min-height: 44px; padding-right: 12px;
+  font-size: 15px; font-weight: 500; color: var(--ink-2); text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) { .t-back a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; } }
+.step-list .t-lead + .t-p { margin-top: 10px; }
+.step-list [data-list-done] .actions { margin-top: 22px; }
+.step-you > .col > .t-change { margin-top: 22px; }
+
+/* The calendar's place (row D2, 27 Nov 2026): one white card with the
+   page's hairline and corners, Cal.com's frame inside it a pixel in, so the
+   hairline stays whole (Cal.com's own border is turned off in demo.js).
+   Its height is kept before anything loads, as Cal.com's frame measures at
+   that width, so nothing below it jumps: its month view (the frame wider
+   than 768 px) 570 px tall; its stacked view, under that, about 508 px and
+   0.866 of its width (791 at 326 wide, 817 at 356, 1112 at 705), and no
+   wider than 482 px, where its stacked grid would only stretch. While it
+   loads the card breathes, slowly and faintly (held still under reduced or
+   less motion); the frame fades in over 200 ms when it says it is ready. */
+.col-time { container-type: inline-size; }
+.cal-area {
+  margin-top: 24px; max-width: 482px; min-height: calc(509px + 0.866 * (min(100cqw, 482px) - 2px)); padding: 1px;
+  border-radius: 16px; overflow: hidden;
+  background: var(--white); box-shadow: inset 0 0 0 1px var(--line-2);
+}
+@container (min-width: 771px) { .cal-area { max-width: none; min-height: 570px; } }
+.cal-area:not(.on) { animation: cal-wait 1.6s ease-in-out infinite alternate; }
+@keyframes cal-wait { to { background-color: #F3F7F9; } }
+html.reduce .cal-area { animation: none; }
+.cal-area > * { opacity: 0; transition: opacity 200ms ease; }
+.cal-area.on > * { opacity: 1; }
+.cal-fail .actions { margin-top: 22px; }
+/* When the calendar will not load: its lines in the calendar's place. */
+.cal-fail {
+  margin-top: 24px; padding: clamp(20px, 3vw, 32px); border-radius: 16px;
+  background: var(--white); box-shadow: inset 0 0 0 1px var(--line-2);
+}
+.cal-fail .t-p:first-child { margin-top: 0; }
+.cal-fail a { color: var(--ocean); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.step-booked .demo-video { margin-top: 26px; }
+
+/* ----------------------------------------------------------- the foot */
+.demo-foot {
+  width: min(960px, 100% - 2 * var(--gutter)); margin-inline: auto;
+  padding: 22px 0 30px; border-top: 1px solid var(--line);
+  text-align: center; font-size: 14px; line-height: 1.5; color: var(--ink-3);
+}
+.foot-name { margin-top: 4px; color: var(--ink-3); }
+
+/* ----------------------------------------------------------- motion
+   Armed by demo.js only: the first frame of step 1's entrance, released by
+   .settled (and a 3 s failsafe). With JavaScript off, step 1 reads whole.
+   A typed later step hides step 1 until the page has routed. */
+html.js.arming [data-step="start"] [data-part] { opacity: 0; }
+html.js.routing [data-step="start"] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .q-row { transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease; }
+  .q-row:active { transform: none; }
+}
+html.reduce .q-row:active { transform: none; }

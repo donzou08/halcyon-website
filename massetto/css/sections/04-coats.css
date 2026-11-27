@@ -1,0 +1,77 @@
+/* 4. Built for one trade. Coats' stage on its warm concrete: the slab, the
+   four coats that fall and settle, each on a leader; then the site's real
+   Layers card lands on the finished floor, large enough to read. The words
+   at the right with the coat glyphs as numerals. */
+
+.coats { padding: clamp(48px, 6vw, 88px) 0 clamp(96px, 12vw, 176px); }
+.coats-grid { display: grid; gap: 40px; }
+@media (min-width: 900px) {
+  .coats-grid { grid-template-columns: minmax(0, 640px) minmax(0, 1fr); column-gap: clamp(40px, 5vw, 72px); align-items: center; }
+}
+/* Row P2: under 1280 px the stage at 640 px left the words a column of
+   about 200 px at 960 (the heading on five lines of a word or two); the two
+   now share the width, the stage a little the larger */
+@media (min-width: 900px) and (max-width: 1279px) {
+  .coats-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+}
+
+.coats-still {
+  position: relative; container-type: inline-size;
+  background: var(--concrete); border-radius: var(--r-cell);
+  box-shadow: 0 0 0 1px var(--hair);
+  padding: 84px 28px 20px;
+}
+
+.stage { position: relative; width: 100%; aspect-ratio: 760 / 620; container-type: inline-size; }
+.layer { position: absolute; inset: 0; pointer-events: none; }
+.layer .drop { position: absolute; inset: 0; }
+.plane { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.coat .plane { filter: drop-shadow(0 1px 2px rgba(26, 26, 24, 0.12)); }
+.leader { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.leader polyline { fill: none; stroke: var(--ink-3); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.label {
+  position: absolute; left: calc(642 / 760 * 100%); transform: translateY(-50%);
+  font-weight: 500; font-size: clamp(13px, 2.3cqw, 14.5px); letter-spacing: 0; line-height: 1;
+  color: var(--ink-2); white-space: nowrap;
+}
+.label-top { color: var(--ocean); font-weight: 650; }
+
+/* The card stands on the top coat: its foot on the coat's centre (760 by
+   620 units: x 330, y 354), 70 percent of the stage wide. */
+.floor {
+  position: absolute; z-index: 3;
+  left: calc(28px + 8.4cqw); width: 70cqw;
+  bottom: calc(20px + 100cqw * 266 / 760);
+}
+.floor-card { position: relative; margin: 0; }
+.floor-card img {
+  width: 100%; height: auto; border-radius: 1.6cqw;
+  box-shadow: 0 0 0 1px rgba(23, 24, 26, 0.08), var(--shadow-contact), 0 30px 60px -28px rgba(26, 26, 24, 0.42);
+}
+.floor-card .cast {
+  position: absolute; left: 8%; right: 8%; bottom: -1.4cqw; height: 2.8cqw; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(7, 64, 92, 0.42), rgba(7, 64, 92, 0));
+  filter: blur(1px);
+}
+
+.coats-words { min-width: 0; }
+.trade-list { margin-top: clamp(24px, 3vw, 36px); border-top: 1px solid var(--line-2); }
+.trade-list li {
+  display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 18px; align-items: center;
+  padding-block: 20px; border-bottom: 1px solid var(--line-2);
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem); line-height: 1.5; color: var(--ink);
+  text-wrap: pretty;
+}
+.glyph { width: 48px; height: auto; filter: drop-shadow(0 1px 2px rgba(26, 26, 24, 0.12)); }
+
+/* Phones and narrow screens: the stage at full width, the card under it,
+   not on it. */
+@media (max-width: 899px) {
+  .coats-still { padding: 20px 14px 14px; }
+  /* room at the right for the labels at 13 px */
+  .stage { width: 84%; }
+  .floor { position: relative; left: auto; bottom: auto; width: 100%; margin-top: 8px; }
+  .floor-card img { border-radius: 14px; }
+  .floor-card .cast { display: none; }
+  .label { font-size: 13px; }
+}

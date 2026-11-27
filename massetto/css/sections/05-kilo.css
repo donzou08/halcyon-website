@@ -1,0 +1,104 @@
+/* 5. Every kilo. The film's kilo beat as one great figure: what the site
+   should take and what it used, side by side, then what it went over by in
+   the app's own coral, the largest type on the page. Under it the app's own
+   Primer row, a real capture cut at the row's edges (never retyped).
+
+   motion.js (kilo()) counts 171 and 190 up once on entry, lands "+19 kg" and
+   lifts the row. Every rest state below is the final frame, so reduced
+   motion and no script show the figures as they are. */
+
+/* overflow clipped sideways: before it lands, "+19 kg" waits at 1.15 times
+   its size, which on a phone reaches past the screen's edge */
+.kilo { padding: clamp(72px, 9vw, 128px) 0 clamp(64px, 8vw, 112px); overflow-x: clip; }
+/* the second question lands "Every kilo." about 32 px under the nav */
+.kilo { scroll-margin-top: calc(16px - clamp(72px, 9vw, 128px)); }
+
+.kilo-h {
+  font-size: clamp(17px, 0.95rem + 0.35vw, 20px); line-height: 1.3;
+  font-weight: 600; letter-spacing: -0.01em; color: var(--ink-2);
+}
+
+.kilo-pair {
+  display: flex; flex-wrap: wrap; gap: 0 clamp(40px, 7vw, 112px);
+  margin-top: clamp(28px, 4vw, 52px);
+}
+.kilo-fig { display: flex; flex-direction: column; }
+.kilo-n, .kilo-big {
+  font-weight: 600; font-stretch: 112%; font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.kilo-n {
+  font-size: clamp(44px, 1.6rem + 4.2vw, 84px); line-height: 1;
+  letter-spacing: -0.035em; color: var(--ink);
+}
+.kilo-u { font-size: 0.5em; letter-spacing: -0.01em; }
+/* the count keeps its width while it runs, so nothing beside it moves */
+.kilo-n [data-count] { display: inline-block; min-width: 3ch; }
+.kilo-l {
+  margin-top: 10px; font-size: clamp(15px, 0.85rem + 0.25vw, 17px); line-height: 1.3;
+  font-weight: 500; color: var(--ink-2);
+}
+
+.kilo-over { display: flex; flex-direction: column; margin-top: clamp(20px, 3vw, 40px); }
+.kilo-over .kilo-l { margin-top: 2px; color: var(--coral-ink); }
+/* +19 kg: larger than the headline and than "Stop asking." at every width */
+.kilo-big {
+  display: inline-block; transform-origin: 0% 70%;
+  font-size: clamp(88px, 17.5vw, 248px); line-height: 0.92;
+  letter-spacing: -0.05em; color: var(--coral);
+  margin-left: -0.04em;
+}
+.kilo-big .kilo-u { font-size: 0.42em; letter-spacing: -0.02em; }
+
+/* The app's own row, as it stands in the site's "What this site should
+   take": the capture's own ground round it, so the cut reads as the card. */
+.kilo-row {
+  position: relative; margin: clamp(32px, 4.4vw, 56px) 0 0;
+  /* about 1.1 times the app's own size: the 2x cut stays sharp */
+  width: min(100%, 800px);
+  padding: clamp(14px, 1.6vw, 20px) clamp(16px, 2vw, 26px);
+  background: #F9FBFC; border-radius: 14px;
+  box-shadow: 0 0 0 1px rgba(23, 24, 26, 0.08), var(--shadow-contact), 0 30px 60px -36px rgba(23, 24, 26, 0.30);
+}
+.kilo-slice { position: relative; overflow: hidden; }
+.kilo-slice img { display: block; width: 100%; height: auto; }
+.kilo-slice--b { display: none; }
+
+.kilo-line {
+  margin-top: clamp(24px, 3vw, 36px); max-width: 30em;
+  font-size: clamp(18px, 0.95rem + 0.5vw, 22px); line-height: 1.45;
+  letter-spacing: -0.012em; color: var(--ink); text-wrap: pretty;
+}
+
+/* On a laptop the line stands to the right of the great figure, on its
+   foot, and the app's row runs under both. */
+@media (min-width: 900px) {
+  .kilo-grid {
+    display: grid; grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: clamp(40px, 6vw, 96px); align-items: end;
+  }
+  .kilo-grid > .kilo-h, .kilo-grid > .kilo-pair, .kilo-grid > .kilo-row { grid-column: 1 / -1; }
+  .kilo-grid > .kilo-over { grid-column: 1; grid-row: 3; }
+  .kilo-grid > .kilo-line { grid-column: 2; grid-row: 3; align-self: end; margin: 0 0 clamp(40px, 4.4vw, 60px); max-width: 17.5em; }
+  .kilo-grid > .kilo-row { grid-row: 4; }
+}
+
+/* On a phone the whole row would put its words at 6 px: it is shown as two
+   cuts of the same capture at a size that reads, the second under the
+   first, as the row wraps. The first runs from "Material" to "Used", the
+   second from "Left" to "Used extra" (867 and 480 of its 1,347 pixels, the
+   cut between "190 kg" and "counted"), each with its own column words. Both
+   keep the scale of a row 888 px wide, so the words read at the size they
+   always have and the two cuts stand as tall as before. */
+@media (max-width: 599px) {
+  .kilo-pair { gap: 0 32px; }
+  .kilo-big { font-size: min(23vw, 108px); }
+  .kilo-row { padding: 12px 12px 10px; }
+  .kilo-slice--a { width: calc(100% * 867 / 888); aspect-ratio: 867 / 186; }
+  .kilo-slice--a img { position: absolute; left: 0; top: 0; width: calc(100% * 1347 / 867); max-width: none; }
+  .kilo-slice--b {
+    display: block; margin: 8px 0 0 auto;
+    width: calc(100% * 480 / 888); aspect-ratio: 480 / 186;
+  }
+  .kilo-slice--b img { position: absolute; top: 0; left: calc(-100% * 867 / 480); width: calc(100% * 1347 / 480); max-width: none; }
+}

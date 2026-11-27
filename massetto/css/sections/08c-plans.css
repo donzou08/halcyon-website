@@ -1,0 +1,268 @@
+/* 8c. Plans. The heading on the ground with the Monthly and Yearly switch
+   beside it (under it on a phone), then two of Daylight's lit cards (.lit,
+   in 08a-data.css) side by side, the first first; stacked on a phone. Each
+   card: its name, its price, setup once, its line under a hairline, then
+   the parts of the app in the page's own words, the same in both cards (the
+   two plans differ by sites only). No "most chosen", no badge on a card, no
+   button inside. Under both, one band (row F8): the 15 day promise and the
+   one action, "Book a demo", with its caption. The switch and the parts were asked 27 Nov 2026. The list's
+   heading, "Both plans include:", ruled 27 Nov 2026; on a phone Massetto
+   Large's card shows one line, "Everything in Massetto Regular.", in
+   place of its heading and its list, set as one of the parts with the same
+   ocean tick (it says what the plan holds); 600 px and wider, the list and
+   not the line. What is not shown is display: none, so a screen reader
+   hears the same as the eye. Ruled the same day.
+
+   The switch is two radio inputs and CSS alone (:has). It is shown only
+   where the page's script has run (html.js) and :has is understood; with
+   neither, each card reads its month's price large and its year's as a
+   plain line under it, so every figure can be read. Setup sits outside the
+   switched part, so it reads the same on Monthly and on Yearly. Under
+   reduced motion and Less motion (html.reduce) it changes at once.
+
+   Every rest state is the final frame. */
+
+.plans { padding-bottom: clamp(80px, 10vw, 144px); }
+/* the nav's Plans link lands the heading about 32 px under the nav */
+.plans { scroll-margin-top: calc(16px - clamp(40px, 5vw, 72px)); }
+.plans-h { font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.75rem); }
+
+/* ------------------------------------------------- the head and the switch */
+.plans-head {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 18px 32px;
+}
+.plans-pay { display: grid; justify-items: end; gap: 10px; }
+.plans-ahead {
+  font-size: 15px; line-height: 1.45; color: var(--ink-2);
+  letter-spacing: -0.006em; text-align: right;
+}
+
+.plans-switch { display: none; }
+.plans-switch {
+  position: relative; margin: 0; padding: 4px; border: 0; min-inline-size: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-radius: 999px; background: var(--concrete);
+  box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 2px rgba(23, 24, 26, 0.06);
+}
+/* the side that is on: a white pill lit like the cards, under the words */
+.plans-switch::before {
+  content: ""; position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 4px;
+  width: calc(50% - 4px); border-radius: 999px; background: var(--white);
+  box-shadow: 0 0 0 1px var(--line), var(--shadow-contact), 0 8px 16px -10px rgba(23, 24, 26, 0.40);
+  transition: transform 340ms var(--ease);
+}
+.plans-switch label {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 18px; border-radius: 999px;
+  font-size: 15.5px; font-weight: 600; letter-spacing: -0.006em; line-height: 1;
+  color: var(--ink-2); white-space: nowrap; cursor: pointer;
+  transition: color 200ms ease;
+}
+.plans-switch input:checked + label { color: var(--ink); }
+.plans-switch input:focus-visible + label { outline: 2px solid var(--ocean); outline-offset: 2px; }
+.plans-off {
+  padding: 4px 8px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 600; letter-spacing: 0; line-height: 1;
+  color: var(--ocean-hover); background: rgba(12, 110, 149, 0.10);
+}
+/* Row P2: the side that is off in ink-2 and the chip in the ocean's darker
+   shade, so both read at 4.5 to 1 on the switch's concrete (they measured
+   4.26 and 4.12 to 1) */
+@media (hover: hover) and (pointer: fine) {
+  .plans-switch input:not(:checked) + label:hover { color: var(--ink); }
+}
+
+/* --------------------------------------------------------------- cards */
+.plans-cards {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  margin-top: clamp(28px, 3.6vw, 44px);
+}
+.plan {
+  display: flex; flex-direction: column;
+  padding: clamp(28px, 3.4vw, 44px) clamp(24px, 3.4vw, 44px) clamp(28px, 3.2vw, 40px);
+}
+/* the pool of light kept inside the card, so nothing reaches past the
+   page's edge on a phone */
+.plan::before { right: 0; top: 0; width: 80%; height: 90%; }
+.plan-name {
+  font-size: clamp(20px, 1rem + 0.5vw, 24px); line-height: 1.2;
+  letter-spacing: -0.02em; font-stretch: 106%;
+}
+.plan-cost { margin-top: clamp(18px, 2.2vw, 28px); }
+.plan-price {
+  font-size: clamp(17px, 0.95rem + 0.3vw, 19px); line-height: 1.4;
+  color: var(--ink-2); letter-spacing: -0.008em;
+}
+.plan-month .amt {
+  display: block; margin-bottom: 6px;
+  font-size: clamp(40px, 1.6rem + 2.6vw, 60px); line-height: 1;
+  font-weight: 600; font-stretch: 110%; letter-spacing: -0.035em;
+  color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+/* the year's price as a plain line: with script off, or where the switch
+   cannot work */
+.plan-year { margin-top: 12px; font-size: 16px; line-height: 1.5; }
+.plan-year .amt { font-weight: 600; color: var(--ink); white-space: nowrap; }
+
+/* setup, once: in each card, on Monthly and on Yearly */
+.plan-setup {
+  margin-top: 14px; font-size: 15.5px; line-height: 1.45;
+  color: var(--ink-2); letter-spacing: -0.006em;
+}
+.plan-line {
+  margin-top: clamp(20px, 2.4vw, 26px); padding-top: 16px;
+  border-top: 1px solid var(--line-2);
+  font-size: 17px; line-height: 1.5; color: var(--ink); letter-spacing: -0.008em;
+  max-width: 24em;
+}
+
+/* the parts of the app, each with a tick drawn in CSS in the ocean */
+.plan-parts-h {
+  margin-top: clamp(18px, 2vw, 22px);
+  font-size: 14.5px; line-height: 1.4; color: var(--ink-3); letter-spacing: -0.004em;
+}
+.plan-parts { margin-top: 10px; display: grid; gap: 7px; }
+.plan-parts li, .plan-all {
+  position: relative; padding-left: 27px;
+  font-size: 16px; line-height: 1.45; color: var(--ink); letter-spacing: -0.006em;
+}
+.plan-parts li::before, .plan-all::before {
+  content: ""; position: absolute; left: 3px; top: 0.4em;
+  width: 11px; height: 6px;
+  border-left: 2px solid var(--ocean); border-bottom: 2px solid var(--ocean);
+  transform: rotate(-45deg);
+}
+/* Massetto Large's one line: shown on a phone only (see the phones below) */
+.plan-all { display: none; }
+
+/* ------------------------------------- the switch at work (script and :has) */
+@supports selector(:has(*)) {
+  html.js .plans-switch { display: grid; }
+  html.js .plans-switch:has(#pay-year:checked)::before { transform: translateX(100%); }
+
+  /* the month's and the year's price in one place: the one shown holds the
+     space, the other lies over it, out of sight (so a phone where the
+     year's words take two lines shows no empty line on Monthly) */
+  html.js .plan-cost { position: relative; }
+  html.js .plan-cost > .plan-price {
+    margin-top: 0;
+    font-size: clamp(17px, 0.95rem + 0.3vw, 19px); line-height: 1.4;
+    transition: opacity 260ms var(--ease) 60ms, transform 380ms var(--ease) 60ms, visibility 0s linear 0s;
+  }
+  html.js .plan-year .amt {
+    display: block; margin-bottom: 6px;
+    font-size: clamp(40px, 1.6rem + 2.6vw, 60px); line-height: 1;
+    font-stretch: 110%; letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums;
+  }
+  html.js .plans:has(#pay-month:checked) .plan-year,
+  html.js .plans:has(#pay-year:checked) .plan-month {
+    position: absolute; top: 0; left: 0; right: 0;
+    opacity: 0; visibility: hidden; transform: translateY(8px);
+    transition: opacity 200ms var(--ease), transform 200ms var(--ease), visibility 0s linear 200ms;
+  }
+}
+
+/* reduced motion and the page's Less motion: the switch changes at once */
+html.reduce .plans-switch::before,
+html.reduce .plans-switch label,
+html.reduce .plan-cost > .plan-price { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .plans-switch::before, .plans-switch label, .plan-cost > .plan-price { transition: none !important; }
+}
+/* high contrast: the white pill is not drawn, so the side that is on is
+   outlined */
+@media (forced-colors: active) {
+  .plans-switch input:checked + label { outline: 2px solid CanvasText; outline-offset: -2px; }
+}
+
+/* ------------------------------------- under both: the promise and action */
+/* Row F8 (27 Nov 2026): one band, the full width of the two cards, under
+   them at the cards' own gap. Quiet beside them: the cards' ground, a
+   hairline, their corners, no shadow. Positioned, so it paints over the
+   cards' long shadow as a card would. 900 px and wider: the promise on the
+   left, the action on the right, centred on each other; 600 to 899 px: the
+   action under the words; a phone: stacked, the button the full width. */
+.plans-foot {
+  position: relative;
+  display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start;
+  gap: 24px;
+  margin-top: clamp(16px, 2vw, 24px);
+  padding: clamp(26px, 3vw, 36px) clamp(24px, 3.4vw, 44px);
+  background: var(--card); border-radius: var(--r-card);
+  box-shadow: 0 0 0 1px var(--hair);
+}
+/* the 15 day promise (the trial as ruled 27 Nov 2026): its first words the
+   band's heading, as a card's name is set (28 px from 900 px, row F8b); the rest at 17 px in ink-2, at
+   most 62 characters a line (43ch: a "0" is wider than the average letter);
+   "15 day" and "15 days" held together by their no-break spaces */
+.plans-promise { min-width: 0; text-align: left; }
+.plans-promise-h {
+  font-size: clamp(20px, 1rem + 0.5vw, 24px); line-height: 1.2;
+  letter-spacing: -0.02em; font-stretch: 106%; color: var(--ink);
+}
+.plans-promise-p {
+  margin-top: 10px; max-width: 43ch;
+  font-size: 17px; line-height: 1.55; color: var(--ink-2); letter-spacing: -0.008em;
+}
+.plans-act { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.plans-act .btn { min-height: 52px; padding: 0 28px; font-size: 16px; }
+.plans-cap { font-size: 14.5px; line-height: 1.4; color: var(--ink-3); padding-left: 4px; }
+/* Row F8b (27 Nov 2026): no empty middle at a laptop's width. 900 px and
+   wider the heading is the claim, 28 px; the sentence runs to 44ch (at most
+   62 characters, measured); the zones share the band's width with even
+   gaps (justify-content: space-between), the action on the band's right
+   edge. 900 to 999 px: two zones, the heading above the sentence, then the
+   action. 1000 px and wider (asked from 1100; it fits from 1000, and the
+   two zones left the middle empty there): three zones on one row, centred
+   on each other: the heading on one line, the sentence, the action (the promise
+   lends its two columns to its heading and its sentence as a subgrid; where
+   subgrid is not known, the heading simply stands above the sentence). */
+@media (min-width: 900px) {
+  .plans-foot {
+    grid-template-columns: minmax(0, 44ch) auto; justify-content: space-between;
+    align-items: center; column-gap: 48px;
+  }
+  .plans-promise-h { font-size: 28px; line-height: 1.15; letter-spacing: -0.022em; white-space: nowrap; }
+  .plans-promise-p { max-width: 44ch; }
+  .plans-act { justify-self: end; align-items: center; }
+  .plans-cap { padding-left: 0; }
+}
+/* Row P2 (27 Nov 2026): 900 to 999 px, no empty middle either. The heading
+   on the left, the sentence beside it on the band's right side, their first
+   lines on one baseline; the action under the sentence, on its left edge. */
+@media (min-width: 900px) and (max-width: 999px) {
+  .plans-foot { grid-template-columns: auto minmax(0, 44ch); row-gap: 22px; align-items: start; }
+  .plans-promise {
+    grid-column: 1 / 3; display: grid; grid-template-columns: subgrid; align-items: first baseline;
+  }
+  .plans-promise-p { margin-top: 0; }
+  .plans-act { grid-column: 2; justify-self: start; }
+}
+@media (min-width: 1000px) {
+  .plans-foot { grid-template-columns: auto minmax(0, 44ch) auto; column-gap: 44px; }
+  .plans-promise {
+    grid-column: 1 / 3; display: grid; grid-template-columns: subgrid; align-items: center;
+  }
+  .plans-promise-p { margin-top: 0; }
+}
+
+/* ------------------------------------------------------------- phones */
+@media (max-width: 599px) {
+  .plans-head { flex-direction: column; align-items: stretch; gap: 18px; }
+  .plans-pay { justify-items: stretch; }
+  .plans-ahead { text-align: left; padding-left: 2px; }
+  .plans-switch label { padding: 0 8px; }
+  .plans-cards { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .plan { padding: 26px 22px 24px; border-radius: 22px; }
+  /* Massetto Large: one line in place of its heading and its list */
+  .plan-all { display: block; margin-top: 18px; }
+  .plan-all ~ .plan-parts-h, .plan-all ~ .plan-parts { display: none; }
+  .plans-foot { margin-top: 14px; padding: 26px 22px 24px; border-radius: 22px; gap: 22px; }
+  .plans-act { justify-self: stretch; align-items: center; }
+  .plans-act .btn { align-self: stretch; }
+  .plans-cap { padding-left: 0; }
+}

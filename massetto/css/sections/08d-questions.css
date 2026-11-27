@@ -1,0 +1,138 @@
+/* 8d. Where it stops, and the questions. One of Daylight's lit cards (.lit,
+   in 08a-data.css), so the four record sections are one hand; its layout is
+   its own: two rows on the same two columns, a narrow one for the heads and
+   a wide one for the words. The first row is quiet: "Where it stops." small
+   at the left, its four lines in two columns at the right. Under a
+   hairline, "Questions, answered." at the left and the seven questions at
+   the right, a plain accordion of <details> (they open with no script).
+   On a phone, one column.
+
+   The accordion opens 240 ms on the house curve, height and opacity
+   (::details-content where the browser has it; elsewhere it simply opens).
+   No icons: the sign at the right is two hairlines, a plus that turns to a
+   minus. Every rest state is the final frame; under reduced motion and
+   Less motion nothing moves. */
+
+/* a link to #questions lands the card about 32 px under the nav, not the
+   section's top padding (.rec + .rec, 08a-data.css) */
+.qa { scroll-margin-top: calc(16px - clamp(40px, 5vw, 72px)); }
+
+.qa-card {
+  padding: clamp(32px, 4vw, 56px) clamp(28px, 4.4vw, 56px) clamp(24px, 3.2vw, 44px);
+}
+.qa-card::before { right: 0; top: 2%; width: 70%; height: 60%; }
+.qa-row {
+  display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  column-gap: clamp(32px, 4.8vw, 64px);
+}
+
+/* -------------------------------------------------- where it stops */
+.qa-stops { padding-bottom: clamp(28px, 3.4vw, 40px); }
+.qa-stops-h {
+  font-size: clamp(19px, 1rem + 0.4vw, 22px); line-height: 1.25;
+  letter-spacing: -0.016em; font-stretch: 104%;
+  padding-top: 13px;
+}
+.qa-stops-lines {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(24px, 3vw, 40px);
+}
+.qa-stops-lines li {
+  padding: 13px 0 15px; border-top: 1px solid var(--line-2);
+  font-size: 16.5px; line-height: 1.5; color: var(--ink-2); letter-spacing: -0.004em;
+}
+
+/* ---------------------------------------------------- the questions */
+.qa-main {
+  padding-top: clamp(32px, 4vw, 48px);
+  border-top: 1px solid var(--line-2);
+  align-items: start;
+}
+.qa-h {
+  font-size: clamp(2rem, 1.3rem + 2vw, 3.1rem);
+  line-height: 1.06; letter-spacing: -0.026em; font-stretch: 104%;
+  max-width: 7em;
+}
+.qa-list { margin-top: -6px; }
+.qa-item { border-bottom: 1px solid var(--line-2); }
+.qa-item:last-child { border-bottom: 0; }
+.qa-item summary {
+  position: relative; display: block; cursor: pointer; list-style: none;
+  min-height: 44px; padding: 17px 48px 18px 0;
+  font-size: clamp(17.5px, 1rem + 0.3vw, 19.5px); line-height: 1.35;
+  font-weight: 600; letter-spacing: -0.014em; color: var(--ink);
+  border-radius: 6px;
+  transition: color 200ms ease;
+}
+.qa-item summary::-webkit-details-marker { display: none; }
+/* the sign: two hairlines, a plus; the upright one turns flat when open */
+.qa-item summary::before,
+.qa-item summary::after {
+  content: ""; position: absolute; right: 8px; top: calc(17px + 0.675em - 0.75px);
+  width: 14px; height: 1.5px; border-radius: 1px; background: var(--ink-2);
+  transition: transform 240ms var(--ease), background-color 200ms ease;
+}
+.qa-item summary::after { transform: rotate(90deg); }
+.qa-item[open] summary::after { transform: rotate(0deg); }
+.qa-item summary:focus-visible { outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .qa-item summary:hover { color: var(--ocean); }
+  .qa-item summary:hover::before, .qa-item summary:hover::after { background: var(--ocean); }
+}
+
+.qa-a { padding: 0 48px 22px 0; }
+.qa-a p {
+  font-size: 16.5px; line-height: 1.55; color: var(--ink-2);
+  letter-spacing: -0.004em; max-width: 32em;
+}
+/* Row P2: 32em, at most about 72 characters a line (38em gave 84 to 93) */
+.qa-a p + p { margin-top: 10px; }
+.qa-link a {
+  color: var(--ocean); font-weight: 600; text-decoration: underline;
+  text-decoration-thickness: 1px; text-underline-offset: 4px;
+  text-decoration-color: rgba(12, 110, 149, 0.4);
+  transition: text-decoration-color 200ms ease;
+}
+/* Row P2: a 44 px target (it was 17 px tall), the line not moved */
+.qa-link a { display: inline-block; padding-block: 13px; margin-block: -13px; }
+@media (hover: hover) and (pointer: fine) {
+  .qa-link a:hover { text-decoration-color: var(--ocean); }
+}
+
+/* the opening, 240 ms, height and opacity */
+@supports selector(::details-content) {
+  .qa-list { interpolate-size: allow-keywords; }
+  .qa-item::details-content {
+    block-size: 0; opacity: 0; overflow: hidden;
+    transition: block-size 240ms var(--ease), opacity 240ms var(--ease), content-visibility 240ms allow-discrete;
+  }
+  .qa-item[open]::details-content { block-size: auto; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qa-item summary::before, .qa-item summary::after { transition: none; }
+  .qa-item::details-content { transition: none; }
+}
+html.reduce .qa-item summary::before, html.reduce .qa-item summary::after { transition: none; }
+html.reduce .qa-item::details-content { transition: none; }
+
+/* ------------------------------------------------------------ tablets */
+@media (max-width: 899px) {
+  .qa-row { grid-template-columns: minmax(0, 1fr); }
+  .qa-stops-h { padding-top: 0; margin-bottom: 14px; }
+  .qa-h { max-width: none; margin-bottom: 14px; }
+  .qa-list { margin-top: 0; }
+}
+
+/* ------------------------------------------------------------- phones */
+@media (max-width: 599px) {
+  .qa-card { padding: 26px 18px 10px; border-radius: 22px; }
+  .qa-stops { padding-bottom: 18px; }
+  .qa-main { padding-top: 26px; }
+  .qa-stops-lines { grid-template-columns: minmax(0, 1fr); }
+  .qa-stops-lines li { font-size: 16px; padding: 12px 0 14px; }
+  .qa-h { font-size: clamp(1.75rem, 1.2rem + 2.6vw, 2.1rem); }
+  .qa-item summary { padding: 15px 36px 16px 0; font-size: 17px; }
+  .qa-item summary::before, .qa-item summary::after { right: 4px; top: calc(15px + 0.675em - 0.75px); width: 13px; }
+  .qa-a { padding: 0 8px 18px 0; }
+  .qa-a p { font-size: 16px; }
+}
