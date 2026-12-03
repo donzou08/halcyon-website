@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before your demo call. Massetto by Halcyon.</title>
+<meta name="description" content="What happens on your demo call, who joins, and how to move or cancel it.">
+<!-- The page a firm reads before its demo call (row H2, 3 Dec 2026),
+     reached from the booked step's "What to expect on the call" and from
+     the booking's confirmation email. Kept out of search engines and out of
+     the sitemap; no card. Its words come only from the second video's
+     script (VIDEO-2-after-booking.md, 27 Nov 2026) and the booked step. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F4F3F0">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="/massetto/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/massetto/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/massetto/css/tokens.css">
+<link rel="stylesheet" href="/massetto/css/base.css">
+<link rel="stylesheet" href="/massetto/css/sections/01-nav.css">
+<link rel="stylesheet" href="/massetto/css/demo.css">
+<!-- The demo page's settings (VIDEO_TWO, the hours lines), then this
+     page's own small script: it fills the second video's place once
+     VIDEO_TWO is set. With JavaScript off the page reads whole. -->
+<script src="/massetto/demo/settings.js"></script>
+<script defer src="/massetto/call/call.js"></script>
+</head>
+<body>
+
+<header class="nav demo-nav" id="nav">
+  <div class="nav-bar">
+    <a class="brand" href="/massetto" aria-label="Massetto by Halcyon, the Massetto page">
+      <span data-mark><img src="/massetto/assets/brand/mark.svg" width="28" height="28" alt=""></span>
+      <span class="brand-name" translate="no">Massetto</span>
+      <span class="brand-by">by Halcyon</span>
+    </a>
+    <div class="nav-end">
+      <a class="btn btn-line btn-sm" href="https://massetto-sample.vercel.app" target="_blank" rel="noopener" data-sample><span class="say-long">Open the sample company</span><span class="say-short">Sample company</span></a>
+    </div>
+  </div>
+</header>
+
+<main class="demo call" id="main">
+  <div class="col col-call">
+    <h1 class="t-h" id="call-h">Before your demo call.</h1>
+    <!-- The second video's place: empty and hidden while VIDEO_TWO is null;
+         once set, call.js draws the player with its poster and captions. -->
+    <div class="demo-video" data-video="two" hidden></div>
+    <p class="t-lead">You are booked. The time and the Google Meet link are in your email.</p>
+
+    <ol class="call-list">
+      <li>
+        <h2 class="call-h">The call</h2>
+        <div>
+          <p class="t-p">A quick meeting, online, on Google Meet.</p>
+          <p class="t-p">On the call, we show you one app running a whole flooring company, live, on our sample company.</p>
+        </div>
+      </li>
+      <li>
+        <h2 class="call-h">Who joins</h2>
+        <div>
+          <p class="t-p">The person who decides for your firm: the owner or a manager. Bring a supervisor too if you like.</p>
+        </div>
+      </li>
+      <li>
+        <h2 class="call-h">What we show</h2>
+        <div>
+          <p class="t-p">We start with your firm, and the part you want to see first. If you wrote it in the note when you booked, we start there.</p>
+          <p class="t-p">We show a quotation by system and thickness, a site coat by coat, and machines and supervisors on one map. We also show the stock in every warehouse and the returns to receive, attendance with the month's register, and one workbook for the accountant.</p>
+        </div>
+      </li>
+      <li>
+        <h2 class="call-h">What you leave with</h2>
+        <div>
+          <p class="t-p">You get your plan and price in writing.</p>
+          <p class="t-p">If you go ahead, we set it up with you. Then comes the 15&nbsp;day trial period. We are confident you will want to keep it.</p>
+        </div>
+      </li>
+      <li>
+        <h2 class="call-h">To move or cancel</h2>
+        <div>
+          <p class="t-p">To move or cancel the call, use the link in the email.</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="call-end">
+      <p class="t-p">Until the call, you can look through the sample company yourself.</p>
+      <div class="actions">
+        <span class="with-note">
+          <a class="btn btn-primary btn-lg" href="https://massetto-sample.vercel.app" target="_blank" rel="noopener" data-sample>Open the sample company</a>
+          <span class="note">No sign-up</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="demo-foot">
+  <p data-set="HOURS_CALLS">Demo calls are held Monday to Friday, 11 am to 1 pm and 3 pm to 5 pm India time.</p>
+  <p data-set="HOURS_MESSAGES">We answer messages from 10 am to 6 pm India time, Monday to Friday.</p>
+  <p class="foot-name">Massetto by Halcyon</p>
+  <p class="foot-links"><a href="/massetto/privacy">Privacy</a></p>
+</footer>
+</body>
+</html>

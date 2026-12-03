@@ -1,6 +1,6 @@
 /* 3. The questions you ask all day. The film's scene 2 on the light ground,
    in Glow's white-cell language: three bubbles at three depths, each a link
-   to its answer further down, the typing dots, then "Stop asking." */
+   to its answer further down, the typing dots, then the line that they are answered. */
 
 .questions-ask { padding: clamp(72px, 9vw, 128px) 0 clamp(48px, 6vw, 88px); }
 .ask-panel {
@@ -51,14 +51,17 @@
 
 .stop {
   margin-top: clamp(28px, 4vw, 56px);
-  font-size: min(9vw, 132px); line-height: 0.95; letter-spacing: -0.045em;
+  /* 3 Dec 2026: a whole sentence in place of "Stop asking.", so it wraps
+     (two lines on a laptop, three on a phone) at a smaller size. */
+  max-width: 15em;
+  font-size: min(5.6vw, 84px); line-height: 1.02; letter-spacing: -0.035em;
   font-weight: 650; font-stretch: 112%; color: var(--ink);
-  white-space: nowrap;
+  text-wrap: balance;
 }
 
 @media (max-width: 640px) {
   .b2 { padding-left: 28px; }
   .b3, .b4 { padding-left: 12px; }
   .bubble { gap: 12px; border-radius: 22px 22px 22px 6px; }
-  .stop { font-size: 12.5vw; }
+  .stop { font-size: 9vw; }
 }

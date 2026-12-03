@@ -31,6 +31,12 @@ window.MASSETTO_DEMO = Object.freeze({
   PRICE_MONTH_LARGE: 30000,
   PRICE_SETUP: 20000,
   LARGE_SITES: 16,
+  // A very large firm (row H2, 3 Dec 2026): more than 15 sites, more than
+  // 50 people, or more than Rs 25 crore (answers at or above these values,
+  // or this turnover band). It books as any firm that fits; its row in the
+  // sheet carries "large", and the booked step asks what it would want
+  // shaped around the way it works.
+  VERY_LARGE: { sites: 16, people: 51, turnover: ['25'] },
   // The booking calendar (row D2, set 27 Nov 2026): the event's link on
   // Cal.com, as name/event, and Cal.com's embed script, as its own embed
   // snippet names it.
@@ -42,9 +48,18 @@ window.MASSETTO_DEMO = Object.freeze({
   // above the calendar (ruled 27 Nov 2026: after the form; the site goes
   // public without it): { src, type, poster, captions, chapters: [{ at:
   // seconds, title }] }. VIDEO_TWO is the booked step's, the same without
-  // chapters; nothing is planned for it.
+  // chapters; it also plays at the top of /massetto/call, "Before your
+  // demo call" (row H2, 3 Dec 2026), with its poster and captions.
   VIDEO_SALES: null,
-  VIDEO_TWO: null,
+  // The second video, version 5, approved 3 Dec 2026 ("Video is good"):
+  // 35 s at 1280 by 720, its captions and its poster ("You are booked.
+  // Thank you.", the film's first card).
+  VIDEO_TWO: {
+    src: '/massetto/assets/video/before-your-call-720.mp4',
+    type: 'video/mp4',
+    poster: '/massetto/assets/video/before-your-call-poster.jpg',
+    captions: '/massetto/assets/video/before-your-call.vtt'
+  },
   // The two hours lines (ruled 23 Nov; the calls' line ruled 27 Nov 2026).
   HOURS_CALLS: 'Demo calls are held Monday to Friday, 11 am to 1 pm and 3 pm to 5 pm India time.',
   HOURS_MESSAGES: 'We answer messages from 10 am to 6 pm India time, Monday to Friday.',
@@ -60,5 +75,13 @@ window.MASSETTO_DEMO = Object.freeze({
   // Where to write if the calendar will not load (ruled 23 Nov), shown in
   // the calendar's place on #time; with none, only the first line shows.
   // The company's support address since 27 Nov 2026 (row F8).
-  FALLBACK_EMAIL: 'support@halcyon.uno'
+  FALLBACK_EMAIL: 'support@halcyon.uno',
+  // Counting where visitors stop (row J, 3 Dec 2026). false: nothing is
+  // requested. 'events' (Vercel's Pro plan) or 'views' (any plan): the
+  // three pages load Vercel Web Analytics from this host
+  // (/_vercel/insights/script.js, no cookie), once it is switched on for
+  // the project in Vercel. The same value stands in js/settings.js and
+  // js/start.js (tools/sweep.mjs fails when they differ);
+  // tools/count-switch.mjs sets the three and the privacy page's line.
+  COUNT: false
 });

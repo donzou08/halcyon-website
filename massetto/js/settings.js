@@ -14,8 +14,17 @@
  * sweep fails if the two differ.
  */
 window.MASSETTO_PAGE = Object.freeze({
-  APP_URL: 'https://massetto.halcyon.uno'
+  APP_URL: 'https://massetto.halcyon.uno',
+  // Counting (row J, 3 Dec 2026): the same value as COUNT in
+  // demo/settings.js, which says what it does. Not false: this page's view
+  // is counted by Vercel Web Analytics, from this host.
+  COUNT: false
 });
+
+if (window.MASSETTO_PAGE.COUNT) {
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  document.head.appendChild(document.createElement('script')).src = '/_vercel/insights/script.js';
+}
 
 document.addEventListener('DOMContentLoaded', function () {
   var url = window.MASSETTO_PAGE.APP_URL;

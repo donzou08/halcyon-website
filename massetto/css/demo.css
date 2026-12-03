@@ -312,6 +312,22 @@ html:not(.js) .js-only { display: none; }
   .offer-h { font-size: 19px; }
   .offer .btn { width: 100%; }
 }
+/* Row H2 (3 Dec 2026): a close's short form under the close's words, as
+   #you's; once sent, its thank-you in a quiet card in its place. The offer
+   under it keeps its own card. */
+.step-close .you-form { margin-top: 26px; }
+.route-done {
+  margin-top: 26px; padding: 22px 24px 24px; border-radius: 20px;
+  background: var(--card); box-shadow: 0 0 0 1px var(--hair);
+}
+.route-done .t-lead { margin-top: 0; font-weight: 500; }
+.route-done .t-p { margin-top: 6px; }
+.route-done .actions { margin-top: 18px; }
+.decide .err { margin-top: 8px; }
+@media (max-width: 767px) {
+  .route-done { padding: 20px 18px; border-radius: 18px; }
+  .route-done .btn { width: 100%; }
+}
 /* #list: Back above the heading, the questions' own look; the form as
    #you's. */
 .t-back { margin-bottom: 6px; }
@@ -363,6 +379,33 @@ html.reduce .cal-area { animation: none; }
   text-align: center; font-size: 14px; line-height: 1.5; color: var(--ink-3);
 }
 .foot-name { margin-top: 4px; color: var(--ink-3); }
+/* the link to the privacy page (row H2, 3 Dec 2026): a 44 px target that
+   does not move the line */
+.foot-links { margin-top: 2px; }
+.foot-links a {
+  display: inline-block; padding-block: 12px; margin-block: -12px;
+  color: var(--ink-2); text-underline-offset: 3px; text-decoration-color: var(--line-2);
+}
+@media (hover: hover) and (pointer: fine) { .foot-links a:hover { color: var(--ocean); text-decoration-color: currentColor; } }
+
+/* /massetto/call, "Before your demo call" (row H2, 3 Dec 2026): the demo
+   page's look, one 720 px column; the second video's place at the top,
+   hidden while VIDEO_TWO is null; then each part of the call, its name
+   beside its words from 768 px, above them on a phone. */
+.col-call { --w: 720px; }
+.call .demo-video { margin-top: 22px; }
+.call-list { margin-top: 28px; border-top: 1px solid var(--line-2); }
+.call-list li { padding-block: 18px 20px; border-bottom: 1px solid var(--line-2); }
+.call-h { font-size: 17px; line-height: 1.4; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+.call-list .t-p { margin-top: 6px; color: var(--ink); }
+.call-list .t-p + .t-p { margin-top: 10px; }
+.call-list .t-p, .call .t-lead { max-width: 60ch; }
+@media (min-width: 768px) {
+  .call-list li { display: grid; grid-template-columns: 188px minmax(0, 1fr); column-gap: 28px; align-items: baseline; }
+  .call-list li > div > .t-p:first-child { margin-top: 0; }
+}
+.call-end { margin-top: 30px; }
+.call-end .actions { margin-top: 14px; }
 
 /* ----------------------------------------------------------- motion
    Armed by demo.js only: the first frame of step 1's entrance, released by

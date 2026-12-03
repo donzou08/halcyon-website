@@ -3,11 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Massetto by Halcyon. Built only for industrial flooring contractors.</title>
-<meta name="description" content="Quotations by system and thickness, sites coat by coat, material by the kilo, and every machine and supervisor on one map. Built only for industrial flooring contractors in India.">
-<!-- The page for people who come from adverts (row F5, 27 Nov 2026). Kept
-     out of search engines and linked from no page; no card, no script, so it
-     reads the same with JavaScript off. -->
+<title>Know what is happening on every site. Massetto by Halcyon.</title>
+<meta name="description" content="Massetto puts your sites, supervisors, machines and material on one screen, updated from the supervisor's phone. Built only for industrial flooring.">
+<!-- The page for people who come from adverts (row F5, 27 Nov 2026; rebuilt
+     by row H1, 3 Dec 2026, to the landing page rules: one promise, one
+     action, the three biggest questions under the fold, nothing else). Kept
+     out of search engines and out of the sitemap; no card. One small script,
+     js/start.js, carries an advert's utm tags on to the demo page; with
+     JavaScript off the page reads the same. -->
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#F4F3F0">
 <meta name="color-scheme" content="light">
@@ -15,98 +18,74 @@
 <link rel="preload" href="/massetto/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/massetto/css/tokens.css">
 <link rel="stylesheet" href="/massetto/css/base.css">
-<link rel="stylesheet" href="/massetto/css/sections/01-nav.css">
-<link rel="stylesheet" href="/massetto/css/sections/02b-made-for.css">
 <link rel="stylesheet" href="/massetto/css/start.css">
+<script src="/massetto/js/start.js" defer></script>
 </head>
 <body>
 
-<header class="nav ad-nav" id="nav">
-  <div class="nav-bar">
-    <a class="brand" href="/massetto" aria-label="Massetto by Halcyon, the Massetto page">
-      <span data-mark><img src="/massetto/assets/brand/mark.svg" width="28" height="28" alt=""></span>
-      <span class="brand-name" translate="no">Massetto</span>
-      <span class="brand-by">by Halcyon</span>
-    </a>
-    <div class="nav-end">
-      <a class="btn btn-primary btn-sm" href="/massetto/demo?from=ad#q1" data-demo-ad>Book a demo</a>
-    </div>
-  </div>
+<header class="ad-top">
+  <a class="ad-brand" href="/massetto" aria-label="Massetto by Halcyon, the Massetto page">
+    <img src="/massetto/assets/brand/mark.svg" width="26" height="26" alt="">
+    <span class="ad-brand-name" translate="no">Massetto</span>
+    <span class="ad-brand-by">by Halcyon</span>
+  </a>
 </header>
 
 <main id="main">
 
-  <!-- 1. The first words, the one action, and the owner's Map in its
-       window, flat and still. -->
+  <!-- 1. The first screen: the context, the promise, what it is, the one
+       action and what it gets you, and the picture that proves the promise
+       (the owner's Map on a phone, one supervisor's card open). -->
   <section class="ad-first" aria-labelledby="ad-h">
-    <div class="ad-col ad-words">
-      <h1 class="ad-h" id="ad-h"><span class="ad-row">Built only for</span> <span class="ad-row key">industrial flooring</span> <span class="ad-row">contractors.</span></h1>
-      <p class="ad-sub">Your whole company. On one map.</p>
-      <p class="made-for-line">Made for flooring firms running three or more sites at a time, with supervisors on site.</p>
+    <div class="ad-words">
+      <p class="ad-context">For industrial flooring contractors</p>
+      <h1 class="ad-h" id="ad-h">Know what is happening on every site. <span class="key">Without calling a single supervisor.</span></h1>
+      <p class="ad-sub"><span translate="no">Massetto</span> puts your sites, supervisors, machines and material on one screen, updated from the supervisor's phone. Built only for industrial flooring.</p>
       <div class="ad-act">
         <a class="btn btn-primary btn-lg" href="/massetto/demo?from=ad#q1" data-demo-ad>Book a demo</a>
-        <p class="ad-cap">A quick meeting, online</p>
+        <p class="ad-cap">A quick meeting, online. You get your plan and price in writing.</p>
+        <p class="ad-steps">Answer five quick questions, then pick a time.</p>
       </div>
     </div>
-    <div class="ad-stage">
-      <figure class="ad-window">
-        <div class="ad-window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-        <picture>
-          <source media="(max-width: 767px)" type="image/avif" srcset="/massetto/assets/img/map-phone-600.avif 600w, /massetto/assets/img/map-phone-900.avif 900w, /massetto/assets/img/map-phone-1150.avif 1150w" sizes="calc(100vw - 32px)">
-          <source media="(max-width: 767px)" type="image/webp" srcset="/massetto/assets/img/map-phone-600.webp 600w, /massetto/assets/img/map-phone-900.webp 900w, /massetto/assets/img/map-phone-1150.webp 1150w" sizes="calc(100vw - 32px)">
-          <source type="image/avif" srcset="/massetto/assets/img/map-laptop-960.avif 960w, /massetto/assets/img/map-laptop-1600.avif 1600w, /massetto/assets/img/map-laptop-2352.avif 2352w" sizes="min(1040px, 100vw - 64px)">
-          <img class="ad-shot" src="/massetto/assets/img/map-laptop-1600.webp" srcset="/massetto/assets/img/map-laptop-960.webp 960w, /massetto/assets/img/map-laptop-1600.webp 1600w, /massetto/assets/img/map-laptop-2352.webp 2352w" sizes="min(1040px, 100vw - 64px)" width="2352" height="1752" alt="The owner's Map: every running site with its machines, the supervisors on their rounds, and the two sites that need a look listed first" fetchpriority="high" decoding="async">
-        </picture>
-      </figure>
-      <p class="ad-credit">Map tiles: OpenFreeMap, OpenMapTiles, data from OpenStreetMap.</p>
-    </div>
+    <figure class="ad-hero">
+      <picture>
+        <source media="(max-width: 999px)" type="image/avif" srcset="/massetto/assets/img/map-card-pins-480.avif 480w, /massetto/assets/img/map-card-pins-720.avif 720w, /massetto/assets/img/map-card-pins-1080.avif 1080w" sizes="min(440px, 100vw - 32px)">
+        <source media="(max-width: 999px)" type="image/webp" srcset="/massetto/assets/img/map-card-pins-480.webp 480w, /massetto/assets/img/map-card-pins-720.webp 720w, /massetto/assets/img/map-card-pins-1080.webp 1080w" sizes="min(440px, 100vw - 32px)">
+        <source type="image/avif" srcset="/massetto/assets/img/map-card-phone-480.avif 480w, /massetto/assets/img/map-card-phone-720.avif 720w, /massetto/assets/img/map-card-phone-1080.avif 1080w" sizes="(min-width: 1000px) 400px, min(440px, 100vw - 32px)">
+        <img class="ad-shot" src="/massetto/assets/img/map-card-phone-720.webp" srcset="/massetto/assets/img/map-card-phone-480.webp 480w, /massetto/assets/img/map-card-phone-720.webp 720w, /massetto/assets/img/map-card-phone-1080.webp 1080w" sizes="(min-width: 1000px) 400px, min(440px, 100vw - 32px)" width="1080" height="1404" alt="The owner's map on a phone: the sites and supervisors across India, and one supervisor's card: Ravi Teja Varma, last seen today 11:15 am at Baravel Warehouse 3, checked in" fetchpriority="high" decoding="async">
+      </picture>
+      <p class="ad-fit">Made for flooring firms running three or more sites at a time.</p>
+      <figcaption class="ad-credit">Map tiles: OpenFreeMap, OpenMapTiles, data from OpenStreetMap.</figcaption>
+    </figure>
   </section>
 
-  <!-- 2. The call: the demo page's three lines, with their coat glyphs. -->
-  <section class="ad-part" aria-labelledby="ad-call-h">
+  <!-- 2. Under the fold: the three biggest questions, the most common
+       first, each answered in words that stand on the product page. -->
+  <section class="ad-part" aria-labelledby="ad-q-h">
     <div class="ad-col">
-      <h2 class="ad-h2" id="ad-call-h">See <span translate="no">Massetto</span> on work like yours.</h2>
-      <ol class="ad-list">
+      <h2 class="ad-h2" id="ad-q-h">Before you book.</h2>
+      <ol class="ad-qs">
         <li>
-          <svg class="glyph" viewBox="0 0 48 44" aria-hidden="true" focusable="false"><use href="#c1"/></svg>
-          <span>A quick meeting, online.</span>
+          <h3>Will my supervisors use it?</h3>
+          <p>We show your supervisors the app when we set you up. On their phone they start the day, check in and check out with the crew, even with no signal.</p>
         </li>
         <li>
-          <svg class="glyph" viewBox="0 0 48 44" aria-hidden="true" focusable="false"><use href="#c1"/><use href="#c2"/></svg>
-          <span>Shown on work like yours: a quotation by system and thickness, a site coat by coat, machines and supervisors on the Map.</span>
+          <h3>What does it cost, and what if it does not suit us?</h3>
+          <p>Rs 20,000 a month for the whole company of up to 15 sites, with no fee per person, and Rs 20,000 once for setup. After the handover comes a 15&nbsp;day trial period: if it does not work out for you, there is no need to continue.</p>
         </li>
         <li>
-          <svg class="glyph" viewBox="0 0 48 44" aria-hidden="true" focusable="false"><use href="#c1"/><use href="#c2"/><use href="#c3"/></svg>
-          <span>Your plan and price in writing.</span>
+          <h3>We already use Tally.</h3>
+          <p>Your accounts stay in Tally. We don't replace it, and we don't ask you to. What the accountant needs comes out as Excel.</p>
         </li>
       </ol>
     </div>
   </section>
 
-  <!-- 3. Before you book: three facts, each its first sentence strong, and
-       the 15 day promise word for word as #promise in the product page's
-       Plans, set as that page's band is: a quiet card. -->
-  <section class="ad-part" aria-labelledby="ad-facts-h">
-    <div class="ad-col">
-      <h2 class="ad-h2" id="ad-facts-h">Before you book.</h2>
-      <ul class="ad-facts">
-        <li><p><strong>Your accounts stay in Tally.</strong> <span translate="no">Massetto</span> isn't accounting software. What the accountant needs comes out as Excel.</p></li>
-        <li><p><strong>Kept in India.</strong> Your company's records and site photos are kept in Mumbai.</p></li>
-        <li><p><strong>If you stop paying, you are not locked out.</strong> The office can still read everything, the supervisors keep working, and only office changes are held until the account is settled.</p></li>
-      </ul>
-      <p class="ad-promise" id="promise-ad"><strong>15&nbsp;day trial period.</strong> Setup is paid once, at the start. After the handover, your firm runs on <span translate="no">Massetto</span> for 15&nbsp;days before any monthly or yearly fee. We are confident you will want to keep it. If it does not work out for you, there is no need to continue, and nothing more to pay.</p>
-    </div>
-  </section>
-
-  <!-- 4. The foot: the close's line, the action again, the name and the
-       foot line. -->
-  <section class="ad-end" aria-labelledby="ad-end-h">
-    <div class="ad-col ad-words">
-      <h2 class="ad-h2" id="ad-end-h">From the first quote to the last coat.</h2>
-      <div class="ad-act">
-        <a class="btn btn-primary btn-lg" href="/massetto/demo?from=ad#q1" data-demo-ad>Book a demo</a>
-        <p class="ad-cap">A quick meeting, online</p>
-      </div>
+  <!-- 3. The action again, with the same line. -->
+  <section class="ad-end" aria-label="Book a demo">
+    <div class="ad-col ad-act">
+      <a class="btn btn-primary btn-lg" href="/massetto/demo?from=ad#q1" data-demo-ad>Book a demo</a>
+      <p class="ad-cap">A quick meeting, online. You get your plan and price in writing.</p>
     </div>
   </section>
 
@@ -114,18 +93,9 @@
 
 <footer class="ad-foot">
   <div class="ad-col">
-    <p class="ad-foot-name"><img src="/massetto/assets/brand/mark.svg" width="18" height="18" alt="">Massetto by Halcyon</p>
-    <p class="ad-foot-line">Every screen on this page is a real capture from the sample company, which runs on invented data.</p>
+    <p class="ad-foot-links"><a class="ad-foot-name" href="/massetto"><img src="/massetto/assets/brand/mark.svg" width="18" height="18" alt="">Massetto by Halcyon</a><a href="/massetto/privacy">Privacy</a></p>
+    <p class="ad-foot-line">Every picture of the app on this page is a real screenshot from the sample company, which runs on invented data.</p>
   </div>
 </footer>
-
-<!-- The coat glyphs for the three lines, from the slab up -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <g id="c1"><polygon points="24,25 44,33.5 24,42 4,33.5" fill="#D89B3C" fill-opacity="0.75"/><polygon points="4,33.5 24,42 24,44 4,35.5" fill="#B07A2A"/><polygon points="24,42 44,33.5 44,35.5 24,44" fill="#9C6B24"/></g>
-    <g id="c2"><polygon points="24,18 44,26.5 24,35 4,26.5" fill="#8F8B82"/><polygon points="4,26.5 24,35 24,37 4,28.5" fill="#7D7970"/><polygon points="24,35 44,26.5 44,28.5 24,37" fill="#6C6861"/></g>
-    <g id="c3"><polygon points="24,11 44,19.5 24,28 4,19.5" fill="#9DA3A6"/><polygon points="4,19.5 24,28 24,30 4,21.5" fill="#878D90"/><polygon points="24,28 44,19.5 44,21.5 24,30" fill="#767C7F"/></g>
-  </defs>
-</svg>
 </body>
 </html>
