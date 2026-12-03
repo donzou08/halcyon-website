@@ -183,8 +183,6 @@
       $('[data-route-open]', s).hidden = done;
       $('[data-route-done]', s).hidden = !done;
     }
-    var m = marks();
-    if (to === 'you') decideLine();
     if (to === 'list') { $('[data-list-open]', s).hidden = !!st.took; $('[data-list-done]', s).hidden = !st.took; }
     if (to === 'time') {
       // the sales video's place stays hidden while it holds no video
@@ -204,8 +202,6 @@
         $('[data-b="phone"]').textContent = me ? me.tel : '';
         $('[data-b-remind]').hidden = !(me && me.remind);
       }
-      $('[data-who="all"]').hidden = m.decide;
-      $('[data-who="decide"]').hidden = !m.decide;
       $('[data-big]').hidden = !big();
     }
     $('[data-foot="calls"]').hidden = to === 'booked';
@@ -473,12 +469,6 @@
     return done;
   }
 
-  // "Do you decide this for the firm?": the line asking them to bring that
-  // person shows for the answers DECIDE_LINE names.
-  function decideLine() {
-    var d = $('[name="decide"]:checked');
-    $('[data-line="decide"]').hidden = !(d && S.DECIDE_LINE.indexOf(d.value) >= 0);
-  }
   // Question 4: Next waits for a row to be ticked.
   function many(s) { var b = $('[data-next]', s); if (b) b.disabled = !$$('.q-many input:checked', s).length; }
   // Question 5's "Type it yourself": its box and Next stand while that row
@@ -610,7 +600,6 @@
         if (t.checked) $$('.q-many input').forEach(function (i) { if (i !== t && (i.value === 'none') !== (t.value === 'none')) i.checked = false; });
         many(t.closest('[data-step]'));
       }
-      if (t.name === 'decide') decideLine();
       if (t.name === 'q5') own(false);
     });
     document.addEventListener('click', function (e) {

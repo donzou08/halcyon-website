@@ -20,8 +20,9 @@ window.MASSETTO_DEMO = Object.freeze({
   // three bands pass, and so does "Type it yourself": a typed answer is
   // never read as a number and always passes (ruled 19 Nov).
   TURNOVER_FAIL: ['u1'],
-  // The details step's "Do you decide this for the firm?": these show
-  // "Please bring them to the call, so they see it too." and a mark.
+  // The details step's "Do you decide this for the firm?": these give
+  // the booking a mark (the line that asked them to bring that person was
+  // removed on his word of 3 Dec 2026).
   DECIDE_LINE: ['with', 'no'],
   // The prices, in rupees, shown on step 1 as information, without GST
   // words. At or above LARGE_SITES
