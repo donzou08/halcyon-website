@@ -356,6 +356,23 @@ html:not(.js) .js-only { display: none; }
 html.reduce .cal-area { animation: none; }
 .cal-area > * { opacity: 0; transition: opacity 200ms ease; }
 .cal-area.on > * { opacity: 1; }
+/* Phone test of 3 Dec 2026: "Loading the times..." and a quiet turning
+   ring in the card until Cal.com says linkReady; laid over the card, so
+   the calendar comes in under it without a jump, and gone once it has. */
+.cal-area { position: relative; }
+.cal-area > .cal-wait {
+  position: absolute; left: 0; right: 0; top: clamp(96px, 22%, 180px); margin: 0;
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  font-size: 16px; line-height: 1.4; color: var(--ink-2); opacity: 1;
+}
+.cal-area.on > .cal-wait { display: none; }
+.cal-spin {
+  width: 28px; height: 28px; border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--line-2); border: 2px solid transparent; border-top-color: var(--ocean);
+  animation: cal-spin 1s linear infinite;
+}
+@keyframes cal-spin { to { transform: rotate(360deg); } }
+html.reduce .cal-spin { animation: none; border-top-color: var(--line-2); }
 .cal-fail .actions { margin-top: 22px; }
 /* When the calendar will not load: its lines in the calendar's place. */
 .cal-fail {
@@ -363,7 +380,7 @@ html.reduce .cal-area { animation: none; }
   background: var(--white); box-shadow: inset 0 0 0 1px var(--line-2);
 }
 .cal-fail .t-p:first-child { margin-top: 0; }
-.cal-fail a { color: var(--ocean); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.cal-fail .t-p a { color: var(--ocean); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .step-booked .demo-video { margin-top: 26px; }
 
 /* ----------------------------------------------------------- the foot */

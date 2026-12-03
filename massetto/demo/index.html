@@ -303,29 +303,29 @@
         </fieldset>
         <div class="field" data-part>
           <label for="f-name">Your name</label>
-          <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" aria-describedby="e-name">
+          <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" enterkeyhint="next" aria-describedby="e-name">
           <p class="err" id="e-name" hidden>Please write your name.</p>
         </div>
         <div class="field" data-part>
           <label for="f-firm">Firm's name</label>
-          <input id="f-firm" name="firm" type="text" autocomplete="organization" maxlength="120" aria-describedby="e-firm">
+          <input id="f-firm" name="firm" type="text" autocomplete="organization" maxlength="120" enterkeyhint="next" aria-describedby="e-firm">
           <p class="err" id="e-firm" hidden>Please write your firm's name.</p>
         </div>
         <div class="field" data-part>
           <label for="f-city">City <span class="opt">If you like</span></label>
-          <input id="f-city" name="city" type="text" autocomplete="address-level2" maxlength="60">
+          <input id="f-city" name="city" type="text" autocomplete="address-level2" maxlength="60" enterkeyhint="next">
         </div>
         <div class="field" data-part>
           <label for="f-phone">WhatsApp number</label>
           <div class="tel">
             <input class="tel-code" name="code" type="text" inputmode="tel" value="+91" aria-label="Country code" maxlength="5" autocomplete="tel-country-code">
-            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" aria-describedby="e-phone">
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" enterkeyhint="next" aria-describedby="e-phone">
           </div>
           <p class="err" id="e-phone" hidden>Please write a 10 digit mobile number.</p>
         </div>
         <div class="field wide" data-part>
           <label for="f-email">Email</label>
-          <input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="h-email e-email">
+          <input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" enterkeyhint="go" aria-describedby="h-email e-email">
           <p class="help" id="h-email">For the invite and the meeting link.</p>
           <p class="err" id="e-email" hidden>Please check the email. The meeting link goes there.</p>
         </div>
@@ -400,7 +400,10 @@
       <div class="demo-video" data-video="sales" data-part data-time-open hidden></div>
       <p class="t-lead" id="time-line" data-part data-time-open data-time-line>You can book up to two working days ahead. All times are India time.</p>
       <p class="t-lead" data-part data-time-done hidden>You are already booked. The time is in your email.</p>
-      <div class="cal-area" data-cal data-part data-time-open></div>
+      <!-- Phone test of 3 Dec 2026: until the calendar says it is ready
+           (Cal.com's linkReady), its place says so, the same size as the
+           calendar, so nothing moves when it comes. -->
+      <div class="cal-area" data-cal data-part data-time-open><p class="cal-wait" data-cal-wait role="status"><span class="cal-spin" aria-hidden="true"></span>Loading the times...</p></div>
       <!-- When the calendar will not load (note-10's words for it; ruled
            23 Nov: the address is FALLBACK_EMAIL). Row D2: after 12 seconds
            the first line and "Try again"; after a second failure, the
@@ -409,7 +412,7 @@
       <div class="cal-fail" data-cal-fail data-part hidden>
         <p class="t-p">The calendar did not load. Check the connection and try again.</p>
         <p class="t-p" data-cal-mail hidden>If it still does not load, write to <a data-mail href="#time"></a> with your name and number, and we will send you two times.</p>
-        <div class="actions"><button class="btn btn-line btn-lg" type="button" data-cal-retry hidden>Try again</button></div>
+        <div class="actions"><button class="btn btn-line btn-lg" type="button" data-cal-retry hidden>Try again</button> <a class="btn btn-line btn-lg" data-cal-page href="https://app.cal.com/massetto/massetto-demo" target="_blank" rel="noopener">Open the calendar in a new tab</a></div>
       </div>
       <!-- The supervisor's checklist, under the calendar and quiet (ruled
            27 Nov 2026): shown while the offer is on, once the details were

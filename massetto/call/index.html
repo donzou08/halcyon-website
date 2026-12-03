@@ -44,9 +44,12 @@
 <main class="demo call" id="main">
   <div class="col col-call">
     <h1 class="t-h" id="call-h">Before your demo call.</h1>
-    <!-- The second video's place: empty and hidden while VIDEO_TWO is null;
-         once set, call.js draws the player with its poster and captions. -->
-    <div class="demo-video" data-video="two" hidden></div>
+    <!-- The second video (VIDEO_TWO), drawn in the page itself so its 16:9
+         place stands from the first paint and nothing below it moves (phone
+         test, 3 Dec 2026); never starting by itself. call.js empties and
+         hides it if VIDEO_TWO is set to null; tools/demo-sweep.mjs holds it
+         to the setting. -->
+    <div class="demo-video" data-video="two"><div class="video-frame"><video controls playsinline preload="none" poster="/massetto/assets/video/before-your-call-cover.jpg"><source src="/massetto/assets/video/before-your-call-720.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" default src="/massetto/assets/video/before-your-call.vtt"></video></div></div>
     <p class="t-lead">You are booked. The time and the Google Meet link are in your email.</p>
 
     <ol class="call-list">

@@ -3,10 +3,7 @@
  * tab), #you's details in memory. The store (STORE_URL): the details on
  * "See the times", #list and a close's form on their buttons, a booking
  * before #booked; never waited on. ?store=test and ?video=test work on this
- * computer only; ?from=ad marks the ad page. Row H2: a close's form goes as
- * a checklist entry; "happens" starts with the route ("Route: small:
- * quote.", "Route: custom.", "Route: large."). Row J: the advert's tags
- * ride last in "happens"; counting below. */
+ * computer only; ?from=ad marks the ad page. */
 (function () {
   'use strict';
   var t0 = Date.now();
@@ -213,7 +210,7 @@
      in on linkReady; not ready in 12 s, "Try again"; after a second
      failure, FALLBACK_EMAIL. No CAL_LINK: the lines stand at once.
      bookingSuccessfulV2 opens #booked. */
-  var calK, calT = 0, calN = 0;
+  var calK, calT = 0, calN = 0, calW;
   function calOut() {
     var s = sec('time'), f = !calN || !!calT, m = S.FALLBACK_EMAIL, a = $('[data-mail]', s);
     if (m) { a.textContent = m; a.href = 'mailto:' + m; }
@@ -228,7 +225,7 @@
     calK = k; if (!again) calN = 0;
     clearTimeout(calT); calT = setTimeout(calBad, 12000);
     calOut();
-    A.classList.remove('on'); A.textContent = '';
+    A.classList.remove('on'); A.replaceChildren(calW = calW || A.firstChild); // the loading line
     if (!C || !C.instance) {
       C = window.Cal = function () { C.q.push(arguments); };
       C.q = []; C.ns = {};
@@ -321,10 +318,7 @@
     pending = { run: run, timer: setTimeout(function () { pending = null; run(); }, 200) };
   }
 
-  // Step 1's entrance, once (2.1): the small line fades in (400 ms); the
-  // heading's words rise 0.6 em out of a 12 px blur, 700 ms, 80 ms apart,
-  // "whole flooring company" turning ocean 400 ms after it lands; from 300 ms the
-  // rest rises 14 px, 650 ms, 60 ms apart. Settled by about 1,500 ms.
+  // Step 1's entrance, once (2.1), settled by about 1,500 ms.
   function intro() {
     var s = sec('start'), out = [];
     out.push(anim($('.kicker', s), [{ opacity: 0 }, { opacity: 1 }], 400));
@@ -407,10 +401,19 @@
       lead(rf, r, { need: val(rf, 'need') });
       swap(sec('close'), 'route');
     });
-    // An error clears as soon as its field is right; nothing moves.
+    // Phone test, 3 Dec 2026: the button comes up above the keyboard
+    var go = $('[type="submit"]', form), up;
+    fld(form, 'email').addEventListener('input', function () {
+      var ok = rules(form).email, v = window.visualViewport, d = v && Math.min(go.getBoundingClientRect().bottom + 16 - v.height, this.getBoundingClientRect().top - 72) - v.offsetTop;
+      if (ok && !up && d > 0) scrollBy({ top: d, behavior: reduce ? 'auto' : 'smooth' });
+      up = ok;
+    });
+    // An error clears as soon as its field is right; nothing moves. The
+    // number box refuses letters.
     [form, list, rf].forEach(function (f) {
       f.addEventListener('input', function (e) {
-        var n = e.target.name === 'code' ? 'phone' : e.target.name;
+        var t = e.target, n = t.name === 'code' ? 'phone' : t.name, w = t.value.replace(/[^\d\s+()-]/g, '');
+        if (t.name === 'phone' && w !== t.value) { t.value = w; return mark(f, n, false); }
         if (fld(f, n) && fld(f, n).getAttribute('aria-invalid') && rules(f)[n]) mark(f, n, true);
       });
     });
@@ -502,9 +505,8 @@
       .formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
     return p.weekday + ' ' + p.day + ' ' + p.month + ' at ' + p.hour + ':' + p.minute + ' ' + String(p.dayPeriod || '').toLowerCase();
   }
-  // The sales video at #time: above it on the right a button (a "#" link
-  // would be read as a step), "Skip to the times", then the player, never
-  // starting by itself and never standing in the calendar's way.
+  // A video's player, never starting by itself; at #time "Skip to the
+  // times" above it (a button: a "#" link would be read as a step).
   function video(slot, v) {
     var box = $('[data-video="' + slot + '"]');
     if (!box || !v) return;
@@ -519,8 +521,7 @@
     if (slot === 'sales' && v.chapters && v.chapters.length) chapters(box, el, v.chapters);
   }
   // "Skip to the times": the line above the calendar comes into view under
-  // the nav (the page's scroll-padding), the calendar's area under it, and
-  // the focus moves to the line.
+  // the nav, focused.
   function skip() {
     var l = $('[data-time-line]');
     l.setAttribute('tabindex', '-1');

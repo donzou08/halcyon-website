@@ -53,12 +53,14 @@ window.MASSETTO_DEMO = Object.freeze({
   // demo call" (row H2, 3 Dec 2026), with its poster and captions.
   VIDEO_SALES: null,
   // The second video, version 5, approved 3 Dec 2026 ("Video is good"):
-  // 35 s at 1280 by 720, its captions and its poster ("You are booked.
-  // Thank you.", the film's first card).
+  // 35 s at 1280 by 720, its captions and its cover ("You are booked.
+  // Thank you.", the film's first card, its words set on the left so a
+  // phone's play button sits clear of them: phone test, 3 Dec 2026). The
+  // call page draws the same player in its own HTML; keep the two alike.
   VIDEO_TWO: {
     src: '/massetto/assets/video/before-your-call-720.mp4',
     type: 'video/mp4',
-    poster: '/massetto/assets/video/before-your-call-poster.jpg',
+    poster: '/massetto/assets/video/before-your-call-cover.jpg',
     captions: '/massetto/assets/video/before-your-call.vtt'
   },
   // The two hours lines (ruled 23 Nov; the calls' line ruled 27 Nov 2026).
