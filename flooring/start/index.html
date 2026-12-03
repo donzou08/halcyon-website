@@ -13,7 +13,7 @@
 <meta property="og:title" content="Halcyon Quote and Crew: software for flooring contractors">
 <meta property="og:description" content="Two apps for flooring, coating and waterproofing contractors. Quote writes the quotation on your letterhead in a minute. Crew records every site visit by GPS. Message us on WhatsApp for a demo.">
 <meta property="og:url" content="https://halcyon.uno/flooring/start">
-<meta property="og:image" content="https://halcyon.uno/flooring/assets/og/start.85b6e215f5.jpg">
+<meta property="og:image" content="https://halcyon.uno/flooring/assets/og/start.c6351f7d82.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Halcyon Quote and Crew, from Halcyon">
@@ -29,9 +29,9 @@
 <link rel="icon" href="/flooring/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/flooring/apple-touch-icon.png">
 <link rel="manifest" href="/flooring/site.webmanifest">
-<link rel="preload" href="/flooring/assets/fonts/onest-subset.b95a27d90e.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/flooring/assets/fonts/onest-subset.7e83e1b3fe.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/flooring/assets/fonts/instrument-serif-italic-subset.be8c9b1484.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/flooring/assets/fonts/geist-mono-subset.112b088b73.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/flooring/assets/fonts/geist-mono-subset.79034914aa.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 :root {
   
@@ -167,14 +167,14 @@
 }
 @font-face {
   font-family: 'Onest';
-  src: url('/flooring/assets/fonts/onest-subset.b95a27d90e.woff2') format('woff2-variations');
+  src: url('/flooring/assets/fonts/onest-subset.7e83e1b3fe.woff2') format('woff2-variations');
   font-weight: 300 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Geist Mono';
-  src: url('/flooring/assets/fonts/geist-mono-subset.112b088b73.woff2') format('woff2-variations');
+  src: url('/flooring/assets/fonts/geist-mono-subset.79034914aa.woff2') format('woff2-variations');
   font-weight: 500 600;
   font-style: normal;
   font-display: swap;
@@ -1451,6 +1451,21 @@ a.mark { box-sizing: content-box; padding-block: 18px; }
 .plan-setup { padding-top: var(--hq-s-4); border-top: 2px solid var(--hq-accent-200); font-weight: 600; }
 .plan-note { color: var(--hq-ink-2); font-size: var(--hq-t-site-small); }
 .plan .btn-wa { margin-top: auto; }
+.plans-two { max-width: 820px; }
+@media (min-width: 900px) { .plans-two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.plans-two .plan { min-height: 0; gap: var(--hq-s-4); }
+.plans-two .plan-price { gap: var(--hq-s-2); margin-top: 0; }
+.plans-two .plan-price > * { grid-area: auto; }
+.plan-from {
+  font-family: var(--hq-font-mono);
+  font-size: var(--hq-t-site-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--hq-ink-3);
+}
+.price-custom { margin-top: var(--rh-sm); max-width: 60ch; font-size: var(--hq-t-site-body); color: var(--hq-ink-2); }
+.price-act { margin-top: var(--rh-sm); }
 .promises {
   display: grid;
   gap: 24px;
