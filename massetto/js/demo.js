@@ -30,8 +30,7 @@
 
   var st = load(), me = null, bk = null, cur = null, holdMs = null, live = [], pending = null, segsOn = null;
   if (/[?&]from=ad\b/.test(location.search)) st.from = 'ad'; else if (!st.from) st.from = 'site';
-  // The advert's five utm tags (row J), kept for the tab; nothing else of
-  // the address.
+  // The advert's utm tags (row J), kept for the tab.
   var q = new URLSearchParams(location.search), u = [];
   ['source', 'medium', 'campaign', 'content', 'term'].forEach(function (k) { var v = q.get('utm_' + k); if (v) u.push(k + ' ' + v.slice(0, 60)); });
   if (u.length) st.u = 'Ad: ' + u.join(', ') + '.';
@@ -135,11 +134,8 @@
   });
 
   /* Counting (row J): S.COUNT false requests nothing. Else Vercel Web
-     Analytics from this host, no cookie: the page's own view, then a step
-     once a tab, never a name, number, email or answer's words. 'events':
-     its events (Pro plan); 'views': a made-up page each,
-     /massetto/demo/step/<name>[-<value>] (any plan). Its own tracking is
-     off: it would count each step's # as a page. */
+     Analytics, no cookie: a step once a tab, never a person's words.
+     'events' (Pro plan) or 'views', /massetto/demo/step/<name>[-<value>]. */
   var C = S.COUNT;
   if (C) {
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -180,6 +176,7 @@
       $('[data-route-open]', s).hidden = done;
       $('[data-route-done]', s).hidden = !done;
     }
+    if (to === 'you' && S.CAL_LINK && !st.booked && !window.Cal) calUp()('preload', { calLink: S.CAL_LINK });
     if (to === 'list') { $('[data-list-open]', s).hidden = !!st.took; $('[data-list-done]', s).hidden = !st.took; }
     if (to === 'time') {
       // the sales video's place stays hidden while it holds no video
@@ -205,42 +202,47 @@
     $('[data-foot="messages"]').hidden = to !== 'booked';
   }
 
-  /* The calendar (row D2): Cal.com's inline embed, fetched only for a
-     visitor who sent the details, which go in by its own config. It fades
-     in on linkReady; not ready in 12 s, "Try again"; after a second
-     failure, FALLBACK_EMAIL. No CAL_LINK: the lines stand at once.
-     bookingSuccessfulV2 opens #booked. */
-  var calK, calT = 0, calN = 0, calW;
+  /* The calendar (row D2): Cal.com's inline embed, warmed by 'preload' at
+     the details step. Not ready in 12 s: the notice over it while it keeps
+     loading; only linkFailed takes it away. */
+  var calK, calT = 0, calN = 0, calW, calX;
   function calOut() {
-    var s = sec('time'), f = !calN || !!calT, m = S.FALLBACK_EMAIL, a = $('[data-mail]', s);
+    var s = sec('time'), m = S.FALLBACK_EMAIL, a = $('[data-mail]', s);
     if (m) { a.textContent = m; a.href = 'mailto:' + m; }
-    $('[data-cal-fail]', s).hidden = !!st.booked || f;
+    $('[data-cal-fail]', s).hidden = !!st.booked || !calN || !!calT;
     $('[data-cal-mail]', s).hidden = !m || calN < 2;
     $('[data-cal-retry]', s).hidden = !S.CAL_LINK;
-    $('[data-cal]', s).hidden = !!st.booked || !f;
+    $('[data-cal]', s).hidden = !!st.booked || !S.CAL_LINK || !!calX;
+  }
+  function calUp() {
+    var C = window.Cal, e;
+    if (!C || C.bad) {
+      C = window.Cal = function () { C.q.push(arguments); };
+      C.q = []; C.ns = {};
+      e = document.head.appendChild(document.createElement('script'));
+      e.onerror = function () { C.bad = 1; };
+      e.src = S.CAL_EMBED;
+      C('on', { action: 'linkReady', callback: calOk });
+      C('on', { action: 'linkFailed', callback: function () { calX = 1; calT ? calBad() : calOut(); } });
+      C('on', { action: 'bookingSuccessfulV2', callback: function (e) { MassettoDemo.booked({ start: e.detail.data.startTime, email: me && me.email }); } });
+    }
+    return C;
   }
   function calGo(again) {
-    var A = $('[data-cal]'), k = JSON.stringify(me), C = window.Cal, d = me;
+    var A = $('[data-cal]'), k = JSON.stringify(me), C, d = me;
     if (!again && k === calK) return calOut();
-    calK = k; if (!again) calN = 0;
+    calK = k; calX = 0; if (!again) calN = 0;
     clearTimeout(calT); calT = setTimeout(calBad, 12000);
     calOut();
     A.classList.remove('on'); A.replaceChildren(calW = calW || A.firstChild); // the loading line
-    if (!C || !C.instance) {
-      C = window.Cal = function () { C.q.push(arguments); };
-      C.q = []; C.ns = {};
-      document.head.appendChild(document.createElement('script')).src = S.CAL_EMBED;
-      C('on', { action: 'linkReady', callback: calOk });
-      C('on', { action: 'linkFailed', callback: calBad });
-      C('on', { action: 'bookingSuccessfulV2', callback: function (e) { MassettoDemo.booked({ start: e.detail.data.startTime, email: me && me.email }); } });
-    }
+    C = calUp();
     var c = { layout: 'month_view', theme: 'light', name: d.name, email: d.email, attendeePhoneNumber: d.tel.replace(/ /g, ''), firm: d.firm, answers: MassettoDemo.answers().line.slice(0, 1000) };
     if (d.city) c.city = d.city;
     if (d.remind) c.whatsapp_ok = 'true';
     C('inline', { elementOrSelector: A, calLink: S.CAL_LINK, config: c });
     C('ui', { theme: 'light', layout: 'month_view', hideEventTypeDetails: true, cssVarsPerTheme: { light: { 'cal-brand': '#0C6E95', 'cal-brand-text': '#FFFFFF', 'cal-border-booker-width': '0px' } } });
   }
-  function calOk() { clearTimeout(calT); calT = 0; calN = 0; calOut(); $('[data-cal]').classList.add('on'); }
+  function calOk() { clearTimeout(calT); calT = calN = calX = 0; calOut(); $('[data-cal]').classList.add('on'); }
   function calBad() { if (!calT) return; clearTimeout(calT); calT = 0; calN++; calOut(); }
 
   function place(to, from) {
@@ -381,8 +383,7 @@
       st.sent = true;
       forward('time');
     });
-    // #list: the entry sent, the done state in place of the form, and the
-    // download started inside the visitor's own tap; nothing waits.
+    // #list: the entry sent, the done state, the download in the tap.
     list.addEventListener('submit', function (e) {
       e.preventDefault();
       var r = check(list, ['name', 'phone']);
@@ -401,20 +402,28 @@
       lead(rf, r, { need: val(rf, 'need') });
       swap(sec('close'), 'route');
     });
-    // Phone test, 3 Dec 2026: the button comes up above the keyboard
-    var go = $('[type="submit"]', form), up;
-    fld(form, 'email').addEventListener('input', function () {
-      var ok = rules(form).email, v = window.visualViewport, d = v && Math.min(go.getBoundingClientRect().bottom + 16 - v.height, this.getBoundingClientRect().top - 72) - v.offsetTop;
-      if (ok && !up && d > 0) scrollBy({ top: d, behavior: reduce ? 'auto' : 'smooth' });
-      up = ok;
+    // Phone test: the box typed in (or the button, once the email reads
+    // right) 72 px clear of the keyboard's strip; Next (Enter) goes on.
+    var go = $('[type="submit"]', form), nx = { name: 'firm', firm: 'city', city: 'phone', code: 'phone', phone: 'email' };
+    function keep() {
+      var a = document.activeElement, v = window.visualViewport, d;
+      if (!v || !form.contains(a)) return;
+      d = Math.min((a.name === 'email' && rules(form).email ? go : a).getBoundingClientRect().bottom + 72 - v.height - v.offsetTop, a.getBoundingClientRect().top - Math.max(84, v.offsetTop + 8));
+      if (d > 0) scrollBy({ top: d, behavior: reduce ? 'auto' : 'smooth' });
+    }
+    if (window.visualViewport) visualViewport.addEventListener('resize', keep);
+    fld(form, 'email').addEventListener('input', keep);
+    form.addEventListener('keydown', function (e) {
+      var n = nx[e.target.name];
+      if (e.key === 'Enter' && n) { e.preventDefault(); fld(form, n).focus({ preventScroll: true }); keep(); setTimeout(keep, 400); }
     });
-    // An error clears as soon as its field is right; nothing moves. The
-    // number box refuses letters.
+    // An error clears once its field is right; a letter is taken out of
+    // the number, red only while the number is wrong.
     [form, list, rf].forEach(function (f) {
       f.addEventListener('input', function (e) {
-        var t = e.target, n = t.name === 'code' ? 'phone' : t.name, w = t.value.replace(/[^\d\s+()-]/g, '');
-        if (t.name === 'phone' && w !== t.value) { t.value = w; return mark(f, n, false); }
-        if (fld(f, n) && fld(f, n).getAttribute('aria-invalid') && rules(f)[n]) mark(f, n, true);
+        var t = e.target, n = t.name === 'code' ? 'phone' : t.name, w = t.value.replace(/[^\d\s+()-]/g, ''), x = t.name === 'phone' && w !== t.value;
+        if (x) t.value = w;
+        if (x || fld(f, n) && fld(f, n).getAttribute('aria-invalid')) mark(f, n, !!rules(f)[n]);
       });
     });
   }
@@ -474,9 +483,8 @@
 
   // Question 4: Next waits for a row to be ticked.
   function many(s) { var b = $('[data-next]', s); if (b) b.disabled = !$$('.q-many input:checked', s).length; }
-  // Question 5's "Type it yourself": its box and Next stand while that row
-  // is marked; choosing it moves the focus into the box (a fade only, and
-  // none under reduced motion). Something must be typed; then it passes.
+  // Question 5's "Type it yourself": its box and Next while that row is
+  // marked; something must be typed.
   function own(focus) {
     var s = sec('q5'), on = $('[name="q5"][value="own"]').checked, box = $('#f-turnover');
     $$('[data-own]', s).forEach(function (e) {
@@ -528,9 +536,8 @@
     l.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
     l.focus({ preventScroll: true });
   }
-  // The sales video's chapters (video one's, ruled 19 Nov): a real button
-  // each, its start time and title; a tap moves the video there and plays;
-  // the chapter playing is marked.
+  // The sales video's chapters (ruled 19 Nov): a button each; a tap plays
+  // from there; the one playing is marked.
   function clock(s) { s = Math.floor(s); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
   function chapters(box, el, list) {
     box.classList.add('has-chapters');

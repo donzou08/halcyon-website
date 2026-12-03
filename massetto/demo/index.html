@@ -400,20 +400,21 @@
       <div class="demo-video" data-video="sales" data-part data-time-open hidden></div>
       <p class="t-lead" id="time-line" data-part data-time-open data-time-line>You can book up to two working days ahead. All times are India time.</p>
       <p class="t-lead" data-part data-time-done hidden>You are already booked. The time is in your email.</p>
+      <!-- When the calendar is slow (ruled 23 Nov: the address is
+           FALLBACK_EMAIL). Row D2: after 12 seconds the first line and "Try
+           again"; after a second time, the address too. A slow load on his
+           phone (3 Dec 2026): it stands ABOVE the calendar, which keeps
+           loading under it. With no CAL_LINK the lines stand at once, with
+           no button. -->
+      <div class="cal-fail" data-cal-fail data-part hidden>
+        <p class="t-p">The calendar is taking longer than usual. Please wait a little more, or try again.</p>
+        <p class="t-p" data-cal-mail hidden>If it still does not load, write to <a data-mail href="#time"></a> with your name and number, and we will send you two times.</p>
+        <div class="actions"><button class="btn btn-line btn-lg" type="button" data-cal-retry hidden>Try again</button> <a class="btn btn-line btn-lg" data-cal-page href="https://app.cal.com/massetto/massetto-demo" target="_blank" rel="noopener">Open the calendar in a new tab</a></div>
+      </div>
       <!-- Phone test of 3 Dec 2026: until the calendar says it is ready
            (Cal.com's linkReady), its place says so, the same size as the
            calendar, so nothing moves when it comes. -->
       <div class="cal-area" data-cal data-part data-time-open><p class="cal-wait" data-cal-wait role="status"><span class="cal-spin" aria-hidden="true"></span>Loading the times...</p></div>
-      <!-- When the calendar will not load (note-10's words for it; ruled
-           23 Nov: the address is FALLBACK_EMAIL). Row D2: after 12 seconds
-           the first line and "Try again"; after a second failure, the
-           address too. With no CAL_LINK the lines stand at once, with no
-           button. -->
-      <div class="cal-fail" data-cal-fail data-part hidden>
-        <p class="t-p">The calendar did not load. Check the connection and try again.</p>
-        <p class="t-p" data-cal-mail hidden>If it still does not load, write to <a data-mail href="#time"></a> with your name and number, and we will send you two times.</p>
-        <div class="actions"><button class="btn btn-line btn-lg" type="button" data-cal-retry hidden>Try again</button> <a class="btn btn-line btn-lg" data-cal-page href="https://app.cal.com/massetto/massetto-demo" target="_blank" rel="noopener">Open the calendar in a new tab</a></div>
-      </div>
       <!-- The supervisor's checklist, under the calendar and quiet (ruled
            27 Nov 2026): shown while the offer is on, once the details were
            sent in this tab. -->

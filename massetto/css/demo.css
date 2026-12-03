@@ -356,6 +356,10 @@ html:not(.js) .js-only { display: none; }
 html.reduce .cal-area { animation: none; }
 .cal-area > * { opacity: 0; transition: opacity 200ms ease; }
 .cal-area.on > * { opacity: 1; }
+/* Cal.com's frame at the card's top from the start, so nothing jumps when
+   it fills (his phone, 3 Dec 2026: its wrapping box shared the card's spare
+   height with its skeleton line, so the frame sat low, then rose). */
+.cal-area cal-inline { align-content: flex-start; }
 /* Phone test of 3 Dec 2026: "Loading the times..." and a quiet turning
    ring in the card until Cal.com says linkReady; laid over the card, so
    the calendar comes in under it without a jump, and gone once it has. */
@@ -374,7 +378,7 @@ html.reduce .cal-area { animation: none; }
 @keyframes cal-spin { to { transform: rotate(360deg); } }
 html.reduce .cal-spin { animation: none; border-top-color: var(--line-2); }
 .cal-fail .actions { margin-top: 22px; }
-/* When the calendar will not load: its lines in the calendar's place. */
+/* When the calendar is slow: its notice, above the calendar still loading. */
 .cal-fail {
   margin-top: 24px; padding: clamp(20px, 3vw, 32px); border-radius: 16px;
   background: var(--white); box-shadow: inset 0 0 0 1px var(--line-2);
