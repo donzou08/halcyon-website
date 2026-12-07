@@ -1,0 +1,126 @@
+/* The home page's top: the words, the Massetto laptop with the
+   supervisor's phone in front of it, and the clients strip. */
+
+.hero { padding: clamp(28px, 3.4vw, 48px) 0 0; overflow-x: clip; }
+.hero-in {
+  display: grid;
+  grid-template-columns: minmax(0, 540px) minmax(0, 1fr);
+  gap: clamp(40px, 4.4vw, 64px);
+  align-items: center;
+}
+.hero-words { max-width: 560px; padding-bottom: 40px; }
+.hero-h {
+  margin-top: 22px;
+  font-size: clamp(38px, 1.2rem + 3vw, 56px);
+  line-height: 1.02;
+  font-weight: 680;
+  font-stretch: 104%;
+  letter-spacing: -0.034em;
+  text-wrap: balance;
+}
+.hero-sub {
+  margin-top: 24px;
+  font-size: clamp(17px, 15px + 0.35vw, 19.5px);
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 33em;
+  text-wrap: pretty;
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+
+/* The picture: a laptop window, the phone standing in front of its lower
+   left corner, on a soft band that runs off the right edge. */
+.hero-pic { position: relative; margin: 0; padding: 0 0 0 44px; }
+.stage { position: relative; padding-bottom: 46px; }
+.window {
+  position: relative; overflow: hidden;
+  border-radius: 14px; background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-window);
+}
+.window-bar {
+  display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px;
+  background: #FBFBFC; border-bottom: 1px solid var(--line);
+}
+.window-bar i { width: 10px; height: 10px; border-radius: 50%; background: #DCDFE4; }
+.window-bar span { margin-left: 12px; font-size: 12.5px; font-weight: 600; color: var(--muted); letter-spacing: 0.01em; }
+.window-shot { width: 100%; height: auto; }
+
+.phone {
+  position: absolute; left: -44px; bottom: 0; width: 27%; max-width: 210px;
+  filter: drop-shadow(0 2px 3px rgba(11, 18, 32, 0.18)) drop-shadow(0 28px 40px rgba(11, 18, 32, 0.28));
+}
+.hero-cap { margin-top: 18px; padding-left: 0; font-size: 14px; color: var(--muted); text-align: right; }
+
+/* The phone frame, drawn in CSS around the exact capture (the same drawing
+   as the Massetto site's phone, kept to the parts this page uses). */
+.kphone {
+  --ti-1: #d9dbdd; --ti-2: #9a9ea3; --ti-3: #eef0f1; --ti-4: #7f8388;
+  position: relative; display: block; width: 100%; aspect-ratio: 100 / 207.42;
+  line-height: 0; border-radius: 15.65% / 7.545%;
+  background: linear-gradient(160deg, var(--ti-3) 0%, var(--ti-2) 18%, var(--ti-1) 34%, var(--ti-4) 58%, var(--ti-1) 80%, var(--ti-3) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6), inset 0 0 0 2px rgba(60, 63, 67, 0.16);
+  isolation: isolate;
+}
+.kphone::before {
+  content: ""; position: absolute; z-index: 0;
+  left: 1.3%; right: 1.3%; top: 0.6267%; bottom: 0.6267%;
+  border-radius: 14.733% / 7.006%; background: #050506;
+}
+.kphone > picture { display: contents; }
+.kphone-screen {
+  position: absolute; z-index: 1; left: 4.2%; top: 2.0249%;
+  width: 91.6%; height: 95.9502%; max-width: none;
+  border-radius: 12.5% / 5.7532%; object-fit: fill; background: #050506;
+}
+.kphone::after {
+  content: ""; position: absolute; z-index: 2;
+  left: 37%; top: 3.1289%; width: 26%; height: 3.7123%;
+  border-radius: 14.808% / 50%; background: #000;
+}
+
+/* Our clients: a calm row, the two logos only. */
+.clients { padding: clamp(32px, 3vw, 40px) 0 clamp(48px, 7vw, 88px); }
+.clients-in {
+  display: flex; align-items: center; gap: clamp(24px, 5vw, 72px);
+  padding-top: clamp(24px, 2.4vw, 32px);
+  /* the rule spans the content, not the page's side margins */
+  background: linear-gradient(var(--line), var(--line)) top center / calc(100% - 2 * var(--gutter)) 1px no-repeat;
+}
+.clients-h { font-size: 15px; font-weight: 600; color: var(--muted); letter-spacing: 0.01em; white-space: nowrap; }
+.clients-logos { display: flex; align-items: center; gap: clamp(36px, 6vw, 88px); margin: 0; padding: 0; list-style: none; }
+.clients-logos img { width: auto; filter: grayscale(1) contrast(1.15); opacity: 0.78; }
+.logo-icm { height: 34px; }
+.logo-sea { height: 50px; }
+
+/* Laptop widths below a wide screen: the picture keeps its share. */
+@media (max-width: 1180px) and (min-width: 1024px) {
+  .hero-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+}
+
+/* Tablets and phones: one column, the words first, then the picture. */
+@media (max-width: 1023px) {
+  .hero-in { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .hero-words { max-width: 640px; padding-bottom: 0; }
+  .hero-pic { padding: 0 0 0 0; }
+  .stage { padding-bottom: 28px; margin-left: 22%; }
+  .phone { left: -27%; width: 28%; }
+  .hero-cap { text-align: left; }
+}
+@media (max-width: 599px) {
+  .hero-h { margin-top: 16px; font-size: clamp(34px, 9.6vw, 40px); line-height: 1.04; }
+  .hero-sub { margin-top: 16px; font-size: 16.5px; line-height: 1.5; }
+  .hero-actions { margin-top: 24px; flex-direction: column; gap: 10px; }
+  .hero-actions .btn { width: 100%; }
+  .hero-in { gap: 28px; }
+  .stage { margin-left: 18%; padding-bottom: 22px; }
+  .phone { left: -22%; width: 30%; }
+  .window { border-radius: 10px; }
+  .window-bar { height: 22px; gap: 5px; padding: 0 9px; }
+  .window-bar i { width: 7px; height: 7px; }
+  .window-bar span { display: none; }
+  .hero-cap { margin-top: 14px; font-size: 13px; }
+  .clients-in { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .logo-icm { height: 28px; }
+  .logo-sea { height: 42px; }
+}

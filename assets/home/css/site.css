@@ -1,0 +1,148 @@
+/*
+ * halcyon.uno, the shared look (step 1, 7 Dec 2026).
+ * A white page, one soft band, ink type, one blue for links, black buttons,
+ * Archivo only. No dark ground, no gold, no serif.
+ */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 100% 125%;
+  font-display: swap;
+}
+
+:root {
+  --white: #FFFFFF;
+  --band: #F5F6F8;
+  --line: #E6E8EC;
+  --line-2: #D0D5DD;
+  --ink: #0B1220;
+  --ink-2: #475467;
+  --muted: #667085;
+  --blue: #1652C8;
+  --blue-hover: #1043A6;
+  --blue-tint: #EEF3FD;
+  --ad-orange: #C2410C;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --wrap: 1280px;
+  --gutter: clamp(20px, 4vw, 56px);
+  --bar-h: 72px;
+  --radius: 12px;
+  --shadow-window:
+    0 1px 2px rgba(11, 18, 32, 0.06),
+    0 12px 24px -8px rgba(11, 18, 32, 0.10),
+    0 48px 96px -32px rgba(11, 18, 32, 0.22);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  font-stretch: 100%;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img, picture, svg { display: block; max-width: 100%; }
+a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--blue-hover); }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3, p { margin: 0; }
+button { font: inherit; color: inherit; }
+
+.skip {
+  position: absolute; left: 12px; top: -60px; z-index: 50;
+  padding: 10px 14px; border-radius: 8px; background: var(--ink); color: #fff;
+}
+.skip:focus { top: 12px; }
+
+.wrap { width: 100%; max-width: calc(var(--wrap) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* ---- the mark and the name ---------------------------------------------- */
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
+.brand:hover { color: var(--ink); }
+.brand-mark { width: 30px; height: 30px; flex: none; }
+.brand-name { font-size: 20px; font-weight: 680; letter-spacing: -0.02em; font-stretch: 108%; line-height: 1; }
+
+/* ---- buttons ------------------------------------------------------------ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 24px; border-radius: var(--radius);
+  font-size: 16.5px; font-weight: 600; letter-spacing: -0.005em; line-height: 1.2;
+  text-decoration: none; white-space: nowrap; cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 160ms var(--ease), border-color 160ms var(--ease), transform 160ms var(--ease);
+}
+.btn:active { transform: translateY(1px); }
+.btn-ink { background: var(--ink); color: #fff; }
+.btn-ink:hover { background: #1D2939; color: #fff; }
+.btn-line { background: #fff; color: var(--ink); border-color: var(--line-2); }
+.btn-line:hover { background: var(--band); color: var(--ink); border-color: #98A2B3; }
+.btn-sm { min-height: 42px; padding: 0 16px; font-size: 15px; border-radius: 10px; }
+.btn .arrow { width: 18px; height: 18px; flex: none; transition: transform 200ms var(--ease); }
+.btn:hover .arrow { transform: translateX(3px); }
+
+/* ---- the top bar -------------------------------------------------------- */
+.bar {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  backdrop-filter: saturate(160%) blur(12px);
+  border-bottom: 1px solid transparent;
+}
+.bar.is-scrolled { border-bottom-color: var(--line); }
+.bar-in { display: flex; align-items: center; gap: 40px; height: var(--bar-h); }
+.bar-links { display: flex; align-items: center; gap: 30px; margin-right: auto; }
+.bar-links a { color: var(--ink-2); text-decoration: none; font-size: 15.5px; font-weight: 500; }
+.bar-links a:hover { color: var(--ink); }
+.bar-end { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.menu-btn {
+  display: none; min-height: 42px; padding: 0 14px; border-radius: 10px;
+  border: 1px solid var(--line-2); background: #fff; font-size: 15px; font-weight: 600; cursor: pointer;
+}
+.menu { display: none; }
+
+@media (max-width: 899px) {
+  :root { --bar-h: 64px; }
+  .bar-in { gap: 12px; }
+  .bar-links { display: none; }
+  .menu-btn { display: inline-flex; align-items: center; }
+  .menu:not([hidden]) {
+    display: grid; gap: 2px; padding: 8px var(--gutter) 16px;
+    border-top: 1px solid var(--line); background: #fff;
+  }
+  .menu a { padding: 14px 0; font-size: 18px; font-weight: 600; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 380px) {
+  .brand-name { font-size: 18px; }
+  .bar-end .btn-sm { padding: 0 12px; }
+}
+
+/* ---- the eyebrow -------------------------------------------------------- */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 14.5px; font-weight: 600; letter-spacing: 0.01em; color: var(--ink-2);
+}
+.eyebrow::before {
+  content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--blue);
+  transform: rotate(45deg);
+}
+
+/* ---- arriving once ------------------------------------------------------ */
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.js .arrive { animation: rise 700ms var(--ease) both; }
+.js .arrive-2 { animation-delay: 80ms; }
+.js .arrive-3 { animation-delay: 160ms; }
+.js .arrive-4 { animation-delay: 260ms; }
+@media (prefers-reduced-motion: reduce) {
+  .js .arrive { animation: none; }
+  .btn, .btn .arrow { transition: none; }
+}
