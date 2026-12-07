@@ -7,7 +7,9 @@
  * demo page, that the questions were finished and the details sent (Lead)
  * or that Cal.com said a time was booked (Schedule), so we can see which
  * adverts bring firms to a demo. autoConfig is off, so Meta's script does
- * not send buttons' words or the page's own data on its own.
+ * not send buttons' words or the page's own data on its own, and
+ * disablePushState is on, so it sends one PageView a page load and none
+ * at the demo page's steps.
  *
  * Microsoft Clarity, the project the owner made. It shows us how visitors
  * use these pages, with plain named events: "Book a demo" pressed, the
@@ -66,6 +68,9 @@
     n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
   }
   if (ID) {
+    // one PageView a page load: without this Meta's script sends one more at
+    // each change of the address's history (the demo page's #q2 ... #booked)
+    window.fbq.disablePushState = true;
     window.fbq('set', 'autoConfig', false, ID);
     window.fbq('init', ID);
     track('PageView');

@@ -37,8 +37,13 @@
 <main id="main">
 
   <!-- 1. The first screen: the context, the promise, what it is, the one
-       action and what it gets you, and the picture that proves the promise
-       (the owner's Map on a phone, one supervisor's card open). -->
+       action and what it gets you, and the picture that proves the promise.
+       Since 7 Dec 2026 the picture is the sample company's day as the
+       office sees it, every supervisor with the site he is on and since
+       when, and, over its corner, the supervisor's phone that put him there
+       (tools/ad-look-capture.mjs: one browser, his check-in at 10:40, then
+       the office's screen). On a phone, the same list as the owner's phone
+       shows it. -->
   <section class="ad-first" aria-labelledby="ad-h">
     <div class="ad-words">
       <p class="ad-context">For industrial flooring contractors</p>
@@ -51,14 +56,24 @@
       </div>
     </div>
     <figure class="ad-hero">
-      <picture>
-        <source media="(max-width: 999px)" type="image/avif" srcset="/massetto/assets/img/map-card-pins-480.avif 480w, /massetto/assets/img/map-card-pins-720.avif 720w, /massetto/assets/img/map-card-pins-1080.avif 1080w" sizes="min(440px, 100vw - 32px)">
-        <source media="(max-width: 999px)" type="image/webp" srcset="/massetto/assets/img/map-card-pins-480.webp 480w, /massetto/assets/img/map-card-pins-720.webp 720w, /massetto/assets/img/map-card-pins-1080.webp 1080w" sizes="min(440px, 100vw - 32px)">
-        <source type="image/avif" srcset="/massetto/assets/img/map-card-phone-480.avif 480w, /massetto/assets/img/map-card-phone-720.avif 720w, /massetto/assets/img/map-card-phone-1080.avif 1080w" sizes="(min-width: 1000px) 400px, min(440px, 100vw - 32px)">
-        <img class="ad-shot" src="/massetto/assets/img/map-card-phone-720.webp" srcset="/massetto/assets/img/map-card-phone-480.webp 480w, /massetto/assets/img/map-card-phone-720.webp 720w, /massetto/assets/img/map-card-phone-1080.webp 1080w" sizes="(min-width: 1000px) 400px, min(440px, 100vw - 32px)" width="1080" height="1404" alt="The owner's map on a phone: the sites and supervisors across India, and one supervisor's card: Ravi Teja Varma, last seen today 11:15 am at Baravel Warehouse 3, checked in" fetchpriority="high" decoding="async">
-      </picture>
+      <div class="ad-stage">
+        <div class="ad-win">
+          <div class="ad-win-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <picture>
+            <source media="(max-width: 599px)" type="image/avif" srcset="/massetto/assets/img/attendance-phone-480.avif 480w, /massetto/assets/img/attendance-phone-720.avif 720w, /massetto/assets/img/attendance-phone-1080.avif 1080w" sizes="calc(100vw - 32px)">
+            <source media="(max-width: 599px)" type="image/webp" srcset="/massetto/assets/img/attendance-phone-480.webp 480w, /massetto/assets/img/attendance-phone-720.webp 720w, /massetto/assets/img/attendance-phone-1080.webp 1080w" sizes="calc(100vw - 32px)">
+            <source type="image/avif" srcset="/massetto/assets/img/attendance-office-720.avif 720w, /massetto/assets/img/attendance-office-1080.avif 1080w, /massetto/assets/img/attendance-office-1600.avif 1600w" sizes="(min-width: 1000px) min(600px, 44vw), min(528px, 88vw)">
+            <img class="ad-shot" src="/massetto/assets/img/attendance-office-1080.webp" srcset="/massetto/assets/img/attendance-office-720.webp 720w, /massetto/assets/img/attendance-office-1080.webp 1080w, /massetto/assets/img/attendance-office-1600.webp 1600w" sizes="(min-width: 1000px) min(600px, 44vw), min(528px, 88vw)" width="1600" height="1553" alt="The office's screen of the day in the sample company: 14 of 15 supervisors started and 13 on site now, each one with the site he is at and the time he got there, among them Fahad Rehman, on site at Brevora Clean Room since 10:40 am" fetchpriority="high" decoding="async">
+          </picture>
+        </div>
+        <div class="ad-phone">
+          <picture>
+            <source type="image/avif" srcset="/massetto/assets/img/field-checked-in-360.avif 360w, /massetto/assets/img/field-checked-in-540.avif 540w, /massetto/assets/img/field-checked-in-720.avif 720w" sizes="(min-width: 1000px) min(204px, 15vw), min(180px, 30vw)">
+            <img class="ad-phone-screen" src="/massetto/assets/img/field-checked-in-540.webp" srcset="/massetto/assets/img/field-checked-in-360.webp 360w, /massetto/assets/img/field-checked-in-540.webp 540w, /massetto/assets/img/field-checked-in-720.webp 720w" sizes="(min-width: 1000px) min(204px, 15vw), min(180px, 30vw)" width="720" height="1564" alt="The supervisor's phone on site: at Brevora Clean Room since 10:40, checked in at 10:40, with Check out under it" loading="lazy" decoding="async">
+          </picture>
+        </div>
+      </div>
       <p class="ad-fit">Made for flooring firms running three or more sites at a time.</p>
-      <figcaption class="ad-credit">Map tiles: OpenFreeMap, OpenMapTiles, data from OpenStreetMap.</figcaption>
     </figure>
   </section>
 

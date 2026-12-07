@@ -1,15 +1,19 @@
 /* The ad page (row F5, 27 Nov 2026; rebuilt by row H1, 3 Dec 2026, to the
-   landing page rules): the product page's ground, type and buttons, nothing
-   else. Phone first: on a 390 by 844 screen the context, the headline, the
-   line under it, the button and its line and the top of the picture stand in
-   the first screen. From 1000 px the words and the picture sit side by side.
-   No script: nothing moves but a press. */
+   landing page rules; its picture and look lifted 7 Dec 2026): the product
+   page's ground, type, buttons, window, phone frame, lit card and pool of
+   light, nothing else. Phone first: on a 390 by 844 screen the context, the
+   headline, the line under it, the button and its lines and the top of the
+   picture stand in the first screen. From 1000 px the words and the
+   picture sit side by side. Nothing moves but a press. */
 
 .ad-col { width: min(720px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+/* the pool of light behind the picture reaches past the column; the page
+   never scrolls sideways for it */
+#main { overflow-x: clip; }
 
 /* The top: the mark and the name, nothing else */
 .ad-top {
-  width: min(1120px, 100% - 2 * var(--gutter)); margin-inline: auto;
+  width: min(var(--max), 100% - 2 * var(--gutter)); margin-inline: auto;
   height: 60px; display: flex; align-items: center;
 }
 .ad-brand { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; text-decoration: none; white-space: nowrap; }
@@ -18,52 +22,108 @@
 
 /* 1. The first screen */
 .ad-first {
-  width: min(1120px, 100% - 2 * var(--gutter)); margin-inline: auto;
+  position: relative; isolation: isolate;
+  width: min(var(--max), 100% - 2 * var(--gutter)); margin-inline: auto;
   padding-top: 8px;
 }
-.ad-context { font-size: 14.5px; line-height: 1.3; font-weight: 600; color: var(--ocean); letter-spacing: -0.005em; }
+.ad-context { font-size: 15px; line-height: 1.3; font-weight: 600; color: var(--ocean); letter-spacing: -0.005em; }
 .ad-h {
   margin-top: 10px;
-  font-size: calc(21px + 3vw); line-height: 1.06;
-  letter-spacing: -0.03em; font-stretch: 104%;
+  font-size: calc(21px + 3vw); line-height: 1.05;
+  letter-spacing: -0.032em; font-stretch: 104%;
 }
 .ad-h .key { color: var(--ocean); }
 .ad-sub {
   margin-top: 14px; max-width: 34em;
-  font-size: 16.5px; line-height: 1.5; color: var(--ink-2); letter-spacing: -0.008em;
+  font-size: 17px; line-height: 1.5; color: var(--ink-2); letter-spacing: -0.008em;
 }
-.ad-act { margin-top: 20px; display: flex; flex-direction: column; align-items: stretch; }
-.btn-lg { min-height: 52px; padding: 0 30px; font-size: 16.5px; }
-.ad-cap { margin-top: 10px; font-size: 14.5px; line-height: 1.45; color: var(--ink-2); letter-spacing: -0.004em; }
-.ad-steps, .ad-fit { font-size: 13.5px; line-height: 1.45; color: var(--ink-3); }
-/* "Five quick questions" sits right with the line under the button, no rule */
-.ad-steps { margin-top: 4px; }
-/* "Made for flooring firms..." sits just under the picture */
-.ad-fit { margin-top: 14px; text-align: center; color: var(--ink-2); }
+.ad-act { margin-top: 22px; display: flex; flex-direction: column; align-items: stretch; }
+.btn-lg { min-height: 54px; padding: 0 34px; font-size: 17px; }
+/* The two lines under the button: what the meeting is and gets you, then
+   what comes first. Both in ink-2, the second a step smaller. */
+.ad-cap { margin-top: 12px; font-size: 15px; line-height: 1.45; color: var(--ink-2); letter-spacing: -0.004em; text-wrap: balance; }
+.ad-steps { margin-top: 3px; font-size: 14px; line-height: 1.45; color: var(--ink-2); letter-spacing: -0.002em; }
 
-.ad-hero { margin: 26px auto 0; width: min(440px, 100%); }
-.ad-shot {
-  width: 100%; height: auto; border-radius: 20px; background: var(--white);
+/* The picture. On a phone: the owner's phone's list of the day, whole
+   cards, in a rounded frame. From 600 px: the office's screen in the
+   product page's window (its bar of three dots), and the supervisor's
+   phone in the house phone frame over its lower right corner, standing a
+   little past it, so the eye goes from the phone that checked in to the
+   office's line that shows it. */
+.ad-hero { margin: 28px auto 0; width: min(440px, 100%); }
+.ad-stage { position: relative; }
+.ad-win {
+  position: relative; background: var(--white); overflow: hidden;
+  border-radius: 18px;
   box-shadow: 0 0 0 1px rgba(23, 24, 26, 0.10), var(--shadow-contact), 0 36px 70px -34px rgba(23, 24, 26, 0.38);
 }
-.ad-credit { margin-top: 6px; font-size: 12.5px; line-height: 1.45; color: var(--ink-3); text-align: center; }
-/* Phones and tablets show the lower crop (map-card-pins, 1320 by 1222): the
-   pins and the supervisor's card first, no app title, no switches */
-@media (max-width: 999px) { .ad-shot { aspect-ratio: 1320 / 1222; } }
+.ad-win-bar { display: none; }
+.ad-shot { width: 100%; height: auto; aspect-ratio: 1320 / 1800; }
+.ad-phone { display: none; }
+.ad-fit { margin-top: 16px; font-size: 14px; line-height: 1.45; color: var(--ink-2); text-align: center; text-wrap: balance; }
 
-/* 2. The three questions */
-.ad-part { padding-top: clamp(64px, 9vw, 112px); }
+/* The house phone frame (assets/shared/phone.css, row 2 of 19 Nov 2026),
+   its rules copied for this one phone so the page loads no other sheet:
+   the titanium edge, the black glass, the screen at 440 by 956, the island,
+   and the two-layer floor shadow. */
+.ad-phone {
+  --pw: 180px;
+  position: relative; box-sizing: border-box;
+  width: var(--pw); max-width: 100%; aspect-ratio: 100 / 207.42;
+  line-height: 0; border-radius: 15.65% / 7.545%;
+  background: linear-gradient(160deg, #eef0f1 0%, #9a9ea3 18%, #d9dbdd 34%, #7f8388 58%, #d9dbdd 80%, #eef0f1 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6), inset 0 0 0 2px rgba(60, 63, 67, 0.16);
+  isolation: isolate;
+  filter: drop-shadow(0 1px 2px rgba(22, 26, 32, 0.16)) drop-shadow(0 calc(var(--pw) * 0.06) calc(var(--pw) * 0.09) rgba(22, 26, 32, 0.18));
+}
+.ad-phone::before {
+  content: ""; position: absolute; z-index: 0;
+  left: 1.3%; right: 1.3%; top: 0.6267%; bottom: 0.6267%;
+  border-radius: 14.733% / 7.006%; background: #050506;
+}
+.ad-phone-screen {
+  position: absolute; z-index: 1;
+  left: 4.2%; top: 2.0249%; width: 91.6%; height: 95.9502%;
+  max-width: none; margin: 0; border-radius: 12.5% / 5.7532%;
+  object-fit: fill; background: #050506;
+}
+.ad-phone::after {
+  content: ""; position: absolute; z-index: 2;
+  left: 37%; top: 3.1289%; width: 26%; height: 3.7123%;
+  border-radius: 14.808% / 50%; background: #000;
+}
+
+/* 2. The three questions: one of the product page's lit cards (08a-data.css
+   .lit), the heading at the left and the questions at the right on a
+   laptop, hairlines between them, as its "Questions, answered." */
+.ad-part { padding-top: clamp(72px, 10vw, 128px); }
+.ad-part .ad-col {
+  position: relative; isolation: isolate;
+  background: var(--card); border-radius: var(--r-card);
+  box-shadow: 0 0 0 1px var(--line), var(--shadow-contact), var(--shadow-long);
+  padding: clamp(28px, 4.4vw, 56px) clamp(22px, 4.4vw, 56px) clamp(14px, 2.6vw, 30px);
+}
+.ad-part .ad-col::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  right: 4%; top: 4%; width: 62%; height: 70%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0));
+}
 .ad-h2 {
-  font-size: clamp(27px, 18px + 1.6vw, 38px); line-height: 1.08;
+  font-size: clamp(28px, 18px + 1.8vw, 42px); line-height: 1.06;
   letter-spacing: -0.026em; font-stretch: 104%;
 }
-.ad-qs { margin-top: 22px; border-top: 1px solid var(--line-2); }
-.ad-qs li { padding-block: 20px 22px; border-bottom: 1px solid var(--line-2); }
-.ad-qs h3 { font-size: 18.5px; line-height: 1.3; letter-spacing: -0.016em; font-stretch: 104%; }
-.ad-qs p { margin-top: 8px; max-width: 60ch; font-size: 16.5px; line-height: 1.55; color: var(--ink-2); letter-spacing: -0.006em; }
+.ad-qs { margin-top: 18px; }
+.ad-qs li { padding-block: 20px 22px; border-top: 1px solid var(--line-2); }
+.ad-qs h3 { font-size: 19px; line-height: 1.3; letter-spacing: -0.016em; font-stretch: 104%; }
+.ad-qs p { margin-top: 8px; max-width: 60ch; font-size: 17px; line-height: 1.55; color: var(--ink-2); letter-spacing: -0.006em; }
 
-/* 3. The action again */
-.ad-end { padding: clamp(56px, 8vw, 96px) 0 clamp(56px, 8vw, 96px); }
+/* 3. The action again, in one white pool of light, as the product page's
+   close (09-close.css) */
+.ad-end { position: relative; isolation: isolate; padding: clamp(72px, 10vw, 128px) 0 clamp(64px, 9vw, 112px); }
+.ad-end::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side at 50% 50%, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.8) 38%, rgba(255, 255, 255, 0) 100%) 50% 0 / min(1100px, 130%) 100% no-repeat;
+}
 .ad-end .ad-act { margin-top: 0; align-items: center; text-align: center; }
 .ad-end .ad-cap { max-width: 44em; text-wrap: balance; }
 
@@ -71,7 +131,7 @@
 .ad-foot { padding: 18px 0 32px; border-top: 1px solid var(--line); text-align: center; }
 .ad-foot-links { display: flex; justify-content: center; align-items: center; gap: 8px 28px; flex-wrap: wrap; font-size: 14.5px; }
 .ad-foot-links a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--ink-2); text-decoration: none; }
-.ad-foot-line { margin-top: 4px; font-size: 13px; line-height: 1.5; color: var(--ink-3); }
+.ad-foot-line { margin-top: 4px; font-size: 13.5px; line-height: 1.5; color: var(--ink-3); text-wrap: balance; }
 @media (hover: hover) and (pointer: fine) {
   .ad-foot-links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 }
@@ -91,41 +151,60 @@
 .pv-mail { color: var(--ink); font-weight: 600; white-space: nowrap; }
 .pv-date { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line-2); font-size: 14px !important; color: var(--ink-3) !important; }
 
-/* A tablet: one column, the words centred over the picture */
+/* A tablet: one column, the words centred over the picture; from here the
+   office's screen in its window with the phone over its corner */
 @media (min-width: 600px) {
   .ad-first { padding-top: 28px; }
   .ad-words { max-width: 640px; margin-inline: auto; text-align: center; }
-  .ad-h { font-size: 46px; }
-  .ad-sub { margin-inline: auto; font-size: 18.5px; }
+  .ad-h { font-size: 48px; }
+  .ad-sub { margin-inline: auto; font-size: 19px; }
   .ad-act { align-items: center; }
-  .ad-hero { margin-top: 40px; }
+  .ad-hero { margin-top: 44px; width: min(600px, 100%); }
+  /* the window takes 88 percent of the stage, the phone 30 percent at its
+     lower right, standing 12 percent of the stage below the window */
+  .ad-stage { padding: 0 12% 12% 0; }
+  .ad-win { border-radius: var(--r-window); }
+  .ad-win-bar { display: flex; gap: 6px; align-items: center; height: 26px; padding: 0 12px; border-bottom: 1px solid var(--line); background: #FBFBFA; }
+  .ad-win-bar i { width: 7px; height: 7px; border-radius: 50%; background: rgba(23, 24, 26, 0.14); }
+  .ad-shot { aspect-ratio: 1600 / 1553; }
+  .ad-phone { display: block; position: absolute; right: 0; bottom: 0; width: 30%; --pw: 180px; }
+  /* one white pool of light behind the picture, the product page's own */
+  .ad-hero { position: relative; }
+  .ad-hero::before {
+    content: ""; position: absolute; z-index: -1; pointer-events: none;
+    left: 50%; top: 46%; width: 150%; height: 120%; translate: -50% -50%; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.55) 45%, rgba(255, 255, 255, 0) 100%);
+  }
 }
 
-/* A laptop: the words on the left, the picture on the right */
+/* A laptop: the words on the left, the picture on the right, about half
+   the page each */
 @media (min-width: 1000px) {
   .ad-top { height: 68px; }
   .ad-first {
-    display: grid; grid-template-columns: minmax(0, 1fr) 400px; column-gap: clamp(48px, 6vw, 96px);
-    align-items: center; padding-top: 20px;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); column-gap: clamp(40px, 4vw, 72px);
+    align-items: center; padding-top: 12px;
   }
-  .ad-words { max-width: 600px; margin: 0; text-align: left; }
-  .ad-h { font-size: clamp(46px, 3.7vw, 56px); line-height: 1.04; }
-  .ad-sub { margin-inline: 0; margin-top: 18px; font-size: 19px; }
-  .ad-act { align-items: flex-start; margin-top: 28px; }
-  .ad-hero { margin: 0; width: 400px; }
+  .ad-words { max-width: 560px; margin: 0; text-align: left; }
+  .ad-h { font-size: clamp(44px, 1.2rem + 2.6vw, 60px); line-height: 1.03; }
+  .ad-sub { margin-inline: 0; margin-top: 20px; font-size: 19.5px; line-height: 1.48; }
+  .ad-act { align-items: flex-start; margin-top: 30px; }
+  .ad-hero { margin: 0; width: 100%; max-width: 680px; justify-self: end; }
+  .ad-fit { padding-right: 12%; }
   .ad-part .ad-col {
-    width: min(1120px, 100% - 2 * var(--gutter));
+    width: min(var(--max), 100% - 2 * var(--gutter));
     display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
     column-gap: clamp(40px, 5vw, 72px); align-items: start;
   }
-  .ad-part .ad-h2 { padding-top: 18px; }
+  .ad-part .ad-h2 { padding-top: 18px; max-width: 7em; }
   .ad-qs { margin-top: 0; }
+  .ad-qs li:first-child { border-top: 0; }
 }
 
 @media (max-width: 599px) {
   .ad-col { width: calc(100% - 32px); }
   .ad-top, .ad-first { width: calc(100% - 32px); }
   .ad-act .btn { width: 100%; }
-  .ad-qs h3 { font-size: 17.5px; }
-  .ad-qs p { font-size: 16px; }
+  .ad-qs h3 { font-size: 18px; }
+  .ad-qs p { font-size: 16.5px; }
 }
