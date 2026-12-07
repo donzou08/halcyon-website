@@ -33,6 +33,11 @@
 <script src="/massetto/js/demo.js"></script>
 <script defer src="/massetto/vendor/gsap.min.js"></script>
 <script defer src="/massetto/assets/shared/mark.js"></script>
+<!-- Meta's pixel and Microsoft Clarity (7 Dec 2026): js/pixel.js says what
+     each sends; demo.js tells it each step and each thing it counts. Every
+     form, answer row and place that shows back what a visitor typed carries
+     data-clarity-mask="true", so Clarity never records it. -->
+<script defer src="/massetto/js/pixel.js"></script>
 </head>
 <body>
 
@@ -107,10 +112,10 @@
         <div class="q-segs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         <h1 class="q-h" id="q1-h" tabindex="-1" data-part>What does your firm lay?</h1>
         <fieldset class="q-rows" aria-labelledby="q1-h">
-          <label class="q-row" data-part><input type="radio" name="q1" value="resin"><span>Resin floors: epoxy, PU, PU concrete or ESD</span></label>
-          <label class="q-row" data-part><input type="radio" name="q1" value="resin-vdf"><span>Resin floors, and VDF or densifier too</span></label>
-          <label class="q-row" data-part><input type="radio" name="q1" value="vdf"><span>VDF or densifier only</span></label>
-          <label class="q-row" data-part><input type="radio" name="q1" value="other"><span>Other work: paint, waterproofing, civil</span></label>
+          <label class="q-row" data-part data-clarity-mask="true"><input type="radio" name="q1" value="resin"><span>Resin floors: epoxy, PU, PU concrete or ESD</span></label>
+          <label class="q-row" data-part data-clarity-mask="true"><input type="radio" name="q1" value="resin-vdf"><span>Resin floors, and VDF or densifier too</span></label>
+          <label class="q-row" data-part data-clarity-mask="true"><input type="radio" name="q1" value="vdf"><span>VDF or densifier only</span></label>
+          <label class="q-row" data-part data-clarity-mask="true"><input type="radio" name="q1" value="other"><span>Other work: paint, waterproofing, civil</span></label>
         </fieldset>
       </div>
     </div>
@@ -124,10 +129,10 @@
         <h1 class="q-h" id="q2-h" tabindex="-1" data-part>How many sites are running right now?</h1>
         <p class="q-help" id="q2-help" data-part>Count every site with work going on this month.</p>
         <fieldset class="q-rows" aria-labelledby="q2-h" aria-describedby="q2-help">
-          <label class="q-row" data-part><input type="radio" name="q2" value="1"><span>1 or 2</span></label>
-          <label class="q-row" data-part><input type="radio" name="q2" value="3"><span>3 to 5</span></label>
-          <label class="q-row" data-part><input type="radio" name="q2" value="6"><span>6 to 15</span></label>
-          <label class="q-row" data-part><input type="radio" name="q2" value="16"><span>More than 15</span></label>
+          <label class="q-row" data-part data-clarity-mask="true"><input type="radio" name="q2" value="1"><span>1 or 2</span></label>
+          <label class="q-row" data-part data-clarity-mask="true"><input type="radio" name="q2" value="3"><span>3 to 5</span></label>
+          <label class="q-row" data-part data-clarity-mask="true"><input type="radio" name="q2" value="6"><span>6 to 15</span></label>
+          <label class="q-row" data-part data-clarity-mask="true"><input type="radio" name="q2" value="16"><span>More than 15</span></label>
         </fieldset>
       </div>
     </div>
@@ -141,11 +146,11 @@
         <h1 class="q-h" id="q3-h" tabindex="-1" data-part>How many people work in your firm?</h1>
         <p class="q-help" id="q3-help" data-part>Office and site together. Do not count applicator crews.</p>
         <fieldset class="q-rows" aria-labelledby="q3-h" aria-describedby="q3-help">
-          <label class="q-row" data-part><input type="radio" name="q3" value="1"><span>Fewer than 5</span></label>
-          <label class="q-row" data-part><input type="radio" name="q3" value="5"><span>5 to 10</span></label>
-          <label class="q-row" data-part><input type="radio" name="q3" value="11"><span>11 to 25</span></label>
-          <label class="q-row" data-part><input type="radio" name="q3" value="26"><span>26 to 50</span></label>
-          <label class="q-row" data-part><input type="radio" name="q3" value="51"><span>More than 50</span></label>
+          <label class="q-row" data-part data-clarity-mask="true"><input type="radio" name="q3" value="1"><span>Fewer than 5</span></label>
+          <label class="q-row" data-part data-clarity-mask="true"><input type="radio" name="q3" value="5"><span>5 to 10</span></label>
+          <label class="q-row" data-part data-clarity-mask="true"><input type="radio" name="q3" value="11"><span>11 to 25</span></label>
+          <label class="q-row" data-part data-clarity-mask="true"><input type="radio" name="q3" value="26"><span>26 to 50</span></label>
+          <label class="q-row" data-part data-clarity-mask="true"><input type="radio" name="q3" value="51"><span>More than 50</span></label>
         </fieldset>
       </div>
     </div>
@@ -162,12 +167,12 @@
         <h1 class="q-h" id="q4-h" tabindex="-1" data-part>Which of these happen in your firm?</h1>
         <p class="q-help" id="q4-help" data-part>Tap every one that does.</p>
         <fieldset class="q-rows q-many" aria-labelledby="q4-h" aria-describedby="q4-help">
-          <label class="q-row" data-part><input type="checkbox" name="q4" value="machine"><span>We cannot always say where a machine is.</span></label>
-          <label class="q-row" data-part><input type="checkbox" name="q4" value="material"><span>Material goes to a site and we cannot say how much was used.</span></label>
-          <label class="q-row" data-part><input type="checkbox" name="q4" value="reach"><span>I call supervisors to know whether they have reached the site.</span></label>
-          <label class="q-row" data-part><input type="checkbox" name="q4" value="quotes"><span>Quotations take too long to make.</span></label>
-          <label class="q-row" data-part><input type="checkbox" name="q4" value="late"><span>I hear of a problem on site days later.</span></label>
-          <label class="q-row" data-part><input type="checkbox" name="q4" value="none"><span>None of these.</span></label>
+          <label class="q-row" data-part data-clarity-mask="true"><input type="checkbox" name="q4" value="machine"><span>We cannot always say where a machine is.</span></label>
+          <label class="q-row" data-part data-clarity-mask="true"><input type="checkbox" name="q4" value="material"><span>Material goes to a site and we cannot say how much was used.</span></label>
+          <label class="q-row" data-part data-clarity-mask="true"><input type="checkbox" name="q4" value="reach"><span>I call supervisors to know whether they have reached the site.</span></label>
+          <label class="q-row" data-part data-clarity-mask="true"><input type="checkbox" name="q4" value="quotes"><span>Quotations take too long to make.</span></label>
+          <label class="q-row" data-part data-clarity-mask="true"><input type="checkbox" name="q4" value="late"><span>I hear of a problem on site days later.</span></label>
+          <label class="q-row" data-part data-clarity-mask="true"><input type="checkbox" name="q4" value="none"><span>None of these.</span></label>
         </fieldset>
         <div class="q-next" data-part><button class="btn btn-primary btn-lg" type="button" data-next disabled>Next</button></div>
       </div>
@@ -188,14 +193,14 @@
         <h1 class="q-h" id="q5-h" tabindex="-1" data-part>Roughly, what is your firm's yearly turnover?</h1>
         <p class="q-help" id="q5-help" data-part>A rough range is enough.</p>
         <fieldset class="q-rows" aria-labelledby="q5-h" aria-describedby="q5-help">
-          <label class="q-row" data-part><input type="radio" name="q5" value="u1"><span>Under Rs 1 crore</span></label>
-          <label class="q-row" data-part><input type="radio" name="q5" value="1"><span>Rs 1 crore to Rs 5 crore</span></label>
-          <label class="q-row" data-part><input type="radio" name="q5" value="5"><span>Rs 5 crore to Rs 25 crore</span></label>
-          <label class="q-row" data-part><input type="radio" name="q5" value="25"><span>More than Rs 25 crore</span></label>
-          <label class="q-row" data-part><input type="radio" name="q5" value="own"><span>Type it yourself</span></label>
+          <label class="q-row" data-part data-clarity-mask="true"><input type="radio" name="q5" value="u1"><span>Under Rs 1 crore</span></label>
+          <label class="q-row" data-part data-clarity-mask="true"><input type="radio" name="q5" value="1"><span>Rs 1 crore to Rs 5 crore</span></label>
+          <label class="q-row" data-part data-clarity-mask="true"><input type="radio" name="q5" value="5"><span>Rs 5 crore to Rs 25 crore</span></label>
+          <label class="q-row" data-part data-clarity-mask="true"><input type="radio" name="q5" value="25"><span>More than Rs 25 crore</span></label>
+          <label class="q-row" data-part data-clarity-mask="true"><input type="radio" name="q5" value="own"><span>Type it yourself</span></label>
           <div class="q-own field" data-own data-part hidden>
             <label for="f-turnover">Your firm's yearly turnover, in your own words</label>
-            <input id="f-turnover" type="text" maxlength="40" placeholder="Such as: about Rs 3 crore" autocomplete="off" enterkeyhint="next" aria-describedby="e-turnover">
+            <input id="f-turnover" data-clarity-mask="true" type="text" maxlength="40" placeholder="Such as: about Rs 3 crore" autocomplete="off" enterkeyhint="next" aria-describedby="e-turnover">
             <p class="err" id="e-turnover" hidden>Type your turnover, or pick a range above.</p>
           </div>
         </fieldset>
@@ -223,7 +228,7 @@
         <p class="t-lead" data-part>For other work it would not fit, and we would rather say so now than take your time. Halcyon also builds software to order for contractors. Tell us what you need and we will write back.</p>
       </div>
       <div data-route-open>
-        <form class="you-form route-form" novalidate data-route data-e="er-">
+        <form class="you-form route-form" novalidate data-route data-e="er-" data-clarity-mask="true">
           <div class="field" data-part>
             <label for="r-name">Your name</label>
             <input id="r-name" name="name" type="text" autocomplete="name" maxlength="80" aria-describedby="er-name">
@@ -292,7 +297,7 @@
     <div class="col col-form">
       <h1 class="t-h" id="you-h" tabindex="-1" data-part>Where should we send the invite?</h1>
       <p class="t-lead" data-part>The meeting link goes to your email.</p>
-      <form class="you-form" novalidate data-you data-e="e-">
+      <form class="you-form" novalidate data-you data-e="e-" data-clarity-mask="true">
         <fieldset class="decide wide" data-part>
           <legend>Do you decide this for the firm?</legend>
           <div class="decide-opts">
@@ -353,7 +358,7 @@
       <div data-list-open>
         <p class="t-lead" data-part>One A4 page, to print for each supervisor. Leave your name and number, and it is yours to download.</p>
         <p class="t-p" data-part>Built from the daily site routine of one of India's leading industrial flooring companies.</p>
-        <form class="you-form list-form" novalidate data-list data-e="el-">
+        <form class="you-form list-form" novalidate data-list data-e="el-" data-clarity-mask="true">
           <div class="field" data-part>
             <label for="l-name">Your name</label>
             <input id="l-name" name="name" type="text" autocomplete="name" maxlength="80" aria-describedby="el-name">
@@ -433,9 +438,9 @@
       <h1 class="t-h" id="booked-h" tabindex="-1" data-part>You are booked.</h1>
       <!-- The words about the call, as in step 1: each once, here. -->
       <div data-booked-full>
-        <p class="t-lead" data-part>Your call is on <span data-b="when"></span>, India time. It is a quick meeting, on Google Meet.</p>
-        <p class="t-p" data-part>The invite and the meeting link are on their way to <span data-b="email"></span>.</p>
-        <p class="t-p" data-part data-b-remind hidden>We will also remind you on WhatsApp, at <span data-b="phone"></span>.</p>
+        <p class="t-lead" data-part>Your call is on <span data-b="when" data-clarity-mask="true"></span>, India time. It is a quick meeting, on Google Meet.</p>
+        <p class="t-p" data-part>The invite and the meeting link are on their way to <span data-b="email" data-clarity-mask="true"></span>.</p>
+        <p class="t-p" data-part data-b-remind hidden>We will also remind you on WhatsApp, at <span data-b="phone" data-clarity-mask="true"></span>.</p>
       </div>
       <p class="t-lead" data-part data-booked-again hidden>The time and the meeting link are in your email.</p>
 

@@ -55,6 +55,9 @@
 <script defer src="/massetto/vendor/gsap.min.js" fetchpriority="high"></script>
 <script defer src="/massetto/vendor/SplitText.min.js" fetchpriority="high"></script>
 <script defer src="/massetto/vendor/CustomEase.min.js" fetchpriority="high"></script>
+<!-- Meta's pixel and Microsoft Clarity (7 Dec 2026): js/pixel.js says what
+     each sends; their own scripts wait for the page's load event. -->
+<script defer src="/massetto/js/pixel.js"></script>
 <!-- Rows 6 and 6b: the Map's pins arriving, on a laptop only (data-pins
      below), are built and SWITCHED OFF. Row 7's checker found that the
      motion can read as a page still loading. To switch it on again, load
@@ -881,9 +884,9 @@
         <div class="plans-pay">
           <fieldset class="plans-switch">
             <legend class="visually-hidden">Show the price</legend>
-            <input class="visually-hidden" type="radio" name="plans-pay" id="pay-month" value="month" checked>
+            <input class="visually-hidden" type="radio" name="plans-pay" id="pay-month" value="month" checked data-clarity-mask="true">
             <label for="pay-month">Monthly</label>
-            <input class="visually-hidden" type="radio" name="plans-pay" id="pay-year" value="year">
+            <input class="visually-hidden" type="radio" name="plans-pay" id="pay-year" value="year" data-clarity-mask="true">
             <label for="pay-year">Yearly <span class="plans-off">2 months off</span></label>
           </fieldset>
           <p class="plans-ahead">Pay a year ahead: 12 months for the price of&nbsp;10.</p>

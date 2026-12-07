@@ -144,8 +144,10 @@
     vs.src = '/_vercel/insights/script.js'; vs.defer = true; vs.setAttribute('data-disable-auto-track', '1');
     document.head.appendChild(vs);
   }
+  function px(a, b) { if (window.MassettoPixel) MassettoPixel.step(a, b); }
   function count(n, k, v) {
     var d = {}, i = n + (v || '');
+    px(n, v);
     if (!C || st.c[i]) return;
     st.c[i] = 1; d[k] = v; save();
     if (C === 'views') va('pageview', { path: '/massetto/demo/step/' + n.toLowerCase().replace(/ /g, '-') + (v ? '-' + v : '') });
@@ -254,6 +256,7 @@
     $('[data-live]').textContent = to[0] === 'q' ? 'Question ' + to[1] + ' of ' + NQ : '';
     var h = $$('[tabindex="-1"]', sec(to)).filter(shown)[0];
     if (h && from) h.focus({ preventScroll: true });
+    px(to);
     if (to === 'q1') count('Questions started');
     if (to === 'close') count('Ending reached', 'ending', verdict() === 'small' ? small() : verdict());
   }
@@ -379,6 +382,7 @@
       var d = form.querySelector('[name="decide"]:checked');
       me = { decide: d ? d.value : '', name: val(form, 'name'), firm: val(form, 'firm'), city: val(form, 'city'), tel: r.tel, email: val(form, 'email'), remind: fld(form, 'remind').checked };
       send('details', { hp: fld(form, 'website').value });
+      if (STORE && !fld(form, 'website').value) px('Lead');
       count('Details sent');
       st.sent = true;
       forward('time');
