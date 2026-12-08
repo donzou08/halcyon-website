@@ -109,6 +109,9 @@
     var box = $(ok ? '[data-done]' : '[data-fail]');
     $$('[data-name]', box).forEach(function (s) { s.textContent = name; });
     $('a.btn-wa', box).href = href;
+    // the message shown as it stands typed in WhatsApp
+    var m = $('[data-msg]', box);
+    if (m) { try { m.textContent = decodeURIComponent(href.slice(WA.length)); m.parentNode.hidden = false; } catch (x) { /* no preview */ } }
     $('.q-head').hidden = true;
     f.hidden = true;
     box.hidden = false;

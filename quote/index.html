@@ -153,7 +153,7 @@
               <p class="q-price">The price: Rs&nbsp;15,000 to set up, once. Then Rs&nbsp;5,000 a month.</p>
               <p class="q-notice">We keep your answers so we can reply to you. We will call you or write to you on WhatsApp about your quotation app. If you would rather we did not, reply "stop". <a href="/privacy">Privacy</a></p>
               <button class="btn btn-ink q-send" type="submit" aria-describedby="send-note">Get my quotation app</button>
-              <p class="q-send-note" id="send-note">This saves your answers and opens WhatsApp, so that we can talk right away.</p>
+              <p class="q-send-note" id="send-note">This saves your answers. Then WhatsApp opens with your message already typed. Press Send there, and we will call you.</p>
             </fieldset>
 
             <div class="q-foot" data-foot hidden>
@@ -161,13 +161,17 @@
             </div>
           </form>
 
-          <!-- After the store answers ok. -->
+          <!-- After the store answers ok: one step is left, the WhatsApp message. -->
           <div class="q-end" data-done hidden>
-            <span class="q-end-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <h3 class="q-end-h" tabindex="-1">Thank you, <span data-name></span>. We have your answers.</h3>
-            <p class="q-end-p">The next step is a short call. Message us on WhatsApp and we will call you.</p>
-            <a class="btn btn-ink btn-wa" href="https://wa.me/919176888661" target="_blank" rel="noopener" data-px="whatsapp"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 5.5h15v10h-9l-4.5 4v-4h-1.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Message us on WhatsApp</a>
-            <p class="q-end-small">This opens WhatsApp with the message ready.</p>
+            <h3 class="q-end-h" tabindex="-1">Thank you, <span data-name></span>. One step is left.</h3>
+            <ol class="q-end-steps">
+              <li class="is-done"><span class="q-end-n" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Your answers are saved.</span></li>
+              <li class="is-now"><span class="q-end-n" aria-hidden="true">2</span><span><strong>Send us the message on WhatsApp.</strong> It is already typed. You only have to press Send.</span></li>
+              <li><span class="q-end-n" aria-hidden="true">3</span><span>Then we call you.</span></li>
+            </ol>
+            <p class="q-end-bubble" hidden><span class="q-end-bubble-k">Your message, ready to send</span><span data-msg></span></p>
+            <a class="btn btn-wa btn-wa-go" href="https://wa.me/919176888661" target="_blank" rel="noopener" data-px="whatsapp"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 5.5h15v10h-9l-4.5 4v-4h-1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Send on WhatsApp</a>
+            <p class="q-end-small">Already sent it? Then you are done, and we will call you.</p>
             <a class="built-sample q-end-sample" href="/flooring/demo/quote" target="_blank" rel="noopener" data-px="sample">Try the app on sample data<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 5h8v8M15 5 5.5 14.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
 
@@ -175,7 +179,7 @@
           <div class="q-end" data-fail hidden>
             <h3 class="q-end-h" tabindex="-1">We could not save your answers just now.</h3>
             <p class="q-end-p">You can send them to us on WhatsApp instead.</p>
-            <a class="btn btn-ink btn-wa" href="https://wa.me/919176888661" target="_blank" rel="noopener" data-px="whatsapp"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 5.5h15v10h-9l-4.5 4v-4h-1.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Send my answers on WhatsApp</a>
+            <a class="btn btn-wa btn-wa-go" href="https://wa.me/919176888661" target="_blank" rel="noopener" data-px="whatsapp"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 5.5h15v10h-9l-4.5 4v-4h-1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Send my answers on WhatsApp</a>
             <p class="q-end-small">This opens WhatsApp with your answers in the message.</p>
           </div>
         </div>

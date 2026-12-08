@@ -145,9 +145,40 @@ html:not(.js) .q-live { display: none; }
 .q-end-tick svg { width: 24px; height: 24px; }
 .q-end-h { font-size: clamp(22px, 18px + 0.8vw, 28px); line-height: 1.2; font-weight: 680; letter-spacing: -0.022em; outline: none; }
 .q-end-p { margin-top: 12px; font-size: 17px; line-height: 1.55; color: var(--ink-2); max-width: 34em; }
+/* One step is left after the form, and it is the WhatsApp message: three
+   plain steps, the message shown as typed, and the one green button. */
+.q-end-steps { list-style: none; display: grid; gap: 10px; max-width: 34em; margin: 18px 0 0; padding: 0; }
+.q-end-steps li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; align-items: start; font-size: 17px; line-height: 1.5; color: var(--muted); }
+.q-end-steps li > span:last-child { padding-top: 3px; }
+.q-end-n {
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  border: 1.5px solid var(--line-2); background: #fff; color: var(--muted); font-size: 15px; font-weight: 700; line-height: 1;
+}
+.q-end-n svg { width: 18px; height: 18px; }
+.q-end-steps .is-done { color: var(--ink-2); }
+.q-end-steps .is-done .q-end-n { border-color: transparent; background: #E7F6EE; color: #127A43; }
+.q-end-steps .is-now { color: var(--ink); }
+.q-end-steps .is-now .q-end-n { border-color: transparent; background: var(--ink); color: #fff; }
+.q-end-steps strong { font-weight: 680; }
+.q-end-bubble {
+  max-width: 30em; margin: 18px 0 0; padding: 12px 14px 13px; border: 1px solid #CDEBD9; border-radius: 14px 14px 4px 14px;
+  background: #E7F6EE; color: var(--ink); font-size: 15.5px; line-height: 1.5; overflow-wrap: anywhere;
+}
+.q-end-bubble-k { display: block; margin-bottom: 3px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.01em; color: #127A43; }
 .btn-wa { margin-top: 22px; }
 .btn-wa .wa { width: 20px; height: 20px; flex: none; }
-.q-end-small { margin-top: 10px; font-size: 14px; color: var(--muted); }
+.btn-wa-go {
+  min-height: 60px; padding: 0 28px; background: #25D366; color: var(--ink); font-size: 18px; font-weight: 700;
+  box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); animation: wa-ring 2.2s var(--ease) infinite;
+}
+.btn-wa-go:hover { background: #1FC15C; color: var(--ink); }
+.btn-wa-go .wa { width: 22px; height: 22px; }
+@keyframes wa-ring {
+  0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+  70%, 100% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .btn-wa-go { animation: none; } }
+.q-end-small { margin-top: 12px; font-size: 14px; color: var(--muted); }
 .q-end .q-end-sample { margin-top: 10px; font-size: 15.5px; color: var(--ink-2); }
 
 /* ---- sections below ------------------------------------------------------ */
