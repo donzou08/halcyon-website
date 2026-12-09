@@ -82,13 +82,23 @@
           <div class="q-head">
             <div class="q-form-head">
               <h2 class="q-form-h" id="form-h">Tell us about your firm.</h2>
-              <p class="q-count" aria-live="polite">Step <span data-step-n>1</span> of 4</p>
+              <p class="q-count" aria-live="polite">Step <span data-step-n>1</span> of 5</p>
             </div>
-            <div class="q-progress" aria-hidden="true"><i data-progress style="width:25%"></i></div>
+            <div class="q-progress" aria-hidden="true"><i data-progress style="width:20%"></i></div>
           </div>
 
           <form id="qform" novalidate aria-labelledby="form-h">
+            <!-- Who they are, first. "No" comes first on purpose: a tap on the
+                 first thing seen ends here, and nothing is sent. -->
             <fieldset class="q-step" data-step="1">
+              <legend class="q-q">Does your firm send quotations to its customers?</legend>
+              <div class="choices">
+                <button class="choice" type="button" value="No" data-sends="no"><span class="dot" aria-hidden="true"></span>No, we do not send quotations</button>
+                <button class="choice" type="button" value="Yes" data-sends="yes"><span class="dot" aria-hidden="true"></span>Yes, we send quotations</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="q-step" data-step="2" hidden>
               <legend class="q-q">What does your firm do?</legend>
               <div class="choices">
                 <button class="choice" type="button" value="Flooring, coating or waterproofing"><span class="dot" aria-hidden="true"></span>Flooring, coating or waterproofing</button>
@@ -104,7 +114,7 @@
               </div>
             </fieldset>
 
-            <fieldset class="q-step" data-step="2" hidden>
+            <fieldset class="q-step" data-step="3" hidden>
               <legend class="q-q">How many quotations does your firm send in a month?</legend>
               <div class="choices">
                 <button class="choice" type="button" value="Fewer than 20"><span class="dot" aria-hidden="true"></span>Fewer than 20</button>
@@ -114,7 +124,7 @@
               </div>
             </fieldset>
 
-            <fieldset class="q-step" data-step="3" hidden>
+            <fieldset class="q-step" data-step="4" hidden>
               <legend class="q-q">How are your quotations made today?</legend>
               <div class="choices">
                 <button class="choice" type="button" value="In Excel"><span class="dot" aria-hidden="true"></span>In Excel</button>
@@ -125,18 +135,19 @@
               </div>
             </fieldset>
 
-            <fieldset class="q-step" data-step="4" hidden>
+            <fieldset class="q-step" data-step="5" hidden>
               <legend class="q-q">Where can we reach you?</legend>
               <div class="fields">
-                <div class="fld">
+                <div class="fld fld-wide">
                   <label class="field-label" for="f-name">Your name</label>
                   <input class="field" id="f-name" name="name" type="text" maxlength="80" autocomplete="name" enterkeyhint="next" aria-describedby="e-name">
-                  <p class="err" id="e-name" hidden>Please write your name.</p>
+                  <p class="err" id="e-name" hidden>Please type your name.</p>
                 </div>
-                <div class="fld">
+                <div class="fld fld-wide">
                   <label class="field-label" for="f-firm">Firm name</label>
-                  <input class="field" id="f-firm" name="firm" type="text" maxlength="120" autocomplete="organization" enterkeyhint="next" aria-describedby="e-firm">
-                  <p class="err" id="e-firm" hidden>Please write your firm's name.</p>
+                  <p class="hint" id="h-firm">As it stands on your quotation or bill.</p>
+                  <input class="field" id="f-firm" name="firm" type="text" maxlength="120" autocomplete="organization" enterkeyhint="next" aria-describedby="h-firm e-firm">
+                  <p class="err" id="e-firm" hidden>Please type your firm's name.</p>
                 </div>
                 <div class="fld">
                   <label class="field-label" for="f-phone">WhatsApp number</label>
@@ -144,8 +155,9 @@
                   <p class="err" id="e-phone" hidden>Please write a 10 digit mobile number. It starts with 6, 7, 8 or 9.</p>
                 </div>
                 <div class="fld">
-                  <label class="field-label" for="f-city">City <span class="opt">(if you like)</span></label>
-                  <input class="field" id="f-city" name="city" type="text" maxlength="60" autocomplete="address-level2" enterkeyhint="done">
+                  <label class="field-label" for="f-city">City or town</label>
+                  <input class="field" id="f-city" name="city" type="text" maxlength="60" autocomplete="address-level2" enterkeyhint="done" aria-describedby="e-city">
+                  <p class="err" id="e-city" hidden>Please type your city or town.</p>
                 </div>
               </div>
               <!-- The field no person sees: off the screen, never display none. -->
@@ -181,6 +193,13 @@
             <p class="q-end-p">You can send them to us on WhatsApp instead.</p>
             <a class="btn btn-wa btn-wa-go" href="https://wa.me/919176888661" target="_blank" rel="noopener" data-px="whatsapp"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 5.5h15v10h-9l-4.5 4v-4h-1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Send my answers on WhatsApp</a>
             <p class="q-end-small">This opens WhatsApp with your answers in the message.</p>
+          </div>
+
+          <!-- After "No" on the first question: nothing is saved or sent. -->
+          <div class="q-end" data-no hidden>
+            <h3 class="q-end-h" tabindex="-1">Thank you for telling us.</h3>
+            <p class="q-end-p">Halcyon Quote is for firms that send quotations to their customers.</p>
+            <button class="q-back q-undo" type="button" data-undo><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M16 10H5M9 5.5 4.5 10 9 14.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>I tapped No by mistake</button>
           </div>
         </div>
       </div>

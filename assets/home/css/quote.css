@@ -100,7 +100,10 @@ html:not(.js) .q-live { display: none; }
 
 .other { margin-top: 16px; display: grid; gap: 10px; }
 .field-label { font-size: 14.5px; font-weight: 600; color: var(--ink-2); }
-.opt { font-weight: 400; color: var(--muted); }
+/* the small hint under a label; it sits above its box, so the box with a
+   hint takes the whole row and no two boxes side by side are out of line */
+.hint { margin-top: -2px; font-size: 14px; line-height: 1.4; color: var(--muted); }
+.fld-wide { grid-column: 1 / -1; }
 .field {
   width: 100%; min-height: 52px; padding: 0 16px;
   border: 1px solid var(--line-2); border-radius: 12px; background: #fff;
@@ -179,6 +182,7 @@ html:not(.js) .q-live { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .btn-wa-go { animation: none; } }
 .q-end-small { margin-top: 12px; font-size: 14px; color: var(--muted); }
+.q-undo { margin: 16px 0 0 -6px; }
 .q-end .q-end-sample { margin-top: 10px; font-size: 15.5px; color: var(--ink-2); }
 
 /* ---- sections below ------------------------------------------------------ */

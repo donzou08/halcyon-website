@@ -27,6 +27,8 @@
     step1: [['trackCustom', 'QuoteFormStep', { step: 1 }], 'quote_step_1'],
     step2: [['trackCustom', 'QuoteFormStep', { step: 2 }], 'quote_step_2'],
     step3: [['trackCustom', 'QuoteFormStep', { step: 3 }], 'quote_step_3'],
+    step4: [['trackCustom', 'QuoteFormStep', { step: 4 }], 'quote_step_4'],
+    no_quotes: [['trackCustom', 'QuoteNoQuotations'], 'quote_no_quotations'],
     lead: [['track', 'Lead', { content_name: 'Halcyon Quote' }], 'quote_lead'],
     whatsapp: [['track', 'Contact'], 'quote_whatsapp'],
     sample: [['trackCustom', 'QuoteSampleOpened'], 'quote_sample']
