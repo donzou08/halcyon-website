@@ -289,7 +289,7 @@
     </div>
   </section>
 
-  <!-- Their details (#you), for those who pass, with "Do you decide this for
+  <!-- Their details (#you), for those who pass, with "Are you the owner of
        the firm?" above the fields. Kept in memory only in the page; sent to
        the store once, on "See the times", when the store is set. The notice
        about their details stands above the button (ruled 27 Nov 2026). -->
@@ -299,11 +299,11 @@
       <p class="t-lead" data-part>The meeting link goes to your email.</p>
       <form class="you-form" novalidate data-you data-e="e-" data-clarity-mask="true">
         <fieldset class="decide wide" data-part>
-          <legend>Do you decide this for the firm?</legend>
+          <legend>Are you the owner of the firm?</legend>
           <div class="decide-opts">
             <label><input type="radio" name="decide" value="yes"><span>Yes</span></label>
-            <label><input type="radio" name="decide" value="with"><span>With a partner or family</span></label>
-            <label><input type="radio" name="decide" value="no"><span>No, someone else does</span></label>
+            <label><input type="radio" name="decide" value="with"><span>I am a partner or family member</span></label>
+            <label><input type="radio" name="decide" value="no"><span>No, I work for the owner</span></label>
           </div>
         </fieldset>
         <div class="field" data-part>
@@ -317,16 +317,18 @@
           <p class="err" id="e-firm" hidden>Please write your firm's name.</p>
         </div>
         <div class="field" data-part>
-          <label for="f-city">City <span class="opt">If you like</span></label>
-          <input id="f-city" name="city" type="text" autocomplete="address-level2" maxlength="60" enterkeyhint="next">
+          <label for="f-city">City</label>
+          <input id="f-city" name="city" type="text" autocomplete="address-level2" maxlength="60" enterkeyhint="next" aria-describedby="e-city">
+          <p class="err" id="e-city" hidden>Please write your city.</p>
         </div>
         <div class="field" data-part>
           <label for="f-phone">WhatsApp number</label>
           <div class="tel">
             <input class="tel-code" name="code" type="text" inputmode="tel" value="+91" aria-label="Country code" maxlength="5" autocomplete="tel-country-code">
-            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" enterkeyhint="next" aria-describedby="e-phone">
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" enterkeyhint="next" aria-describedby="e-phone e-mobile">
           </div>
           <p class="err" id="e-phone" hidden>Please write a 10 digit mobile number.</p>
+          <p class="err" id="e-mobile" hidden>Please check the number. It does not look like a real number.</p>
         </div>
         <div class="field wide" data-part>
           <label for="f-email">Email</label>

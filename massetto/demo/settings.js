@@ -20,10 +20,16 @@ window.MASSETTO_DEMO = Object.freeze({
   // three bands pass, and so does "Type it yourself": a typed answer is
   // never read as a number and always passes (ruled 19 Nov).
   TURNOVER_FAIL: ['u1'],
-  // The details step's "Do you decide this for the firm?": these give
-  // the booking a mark (the line that asked them to bring that person was
-  // removed on his word of 3 Dec 2026).
+  // The details step's "Are you the owner of the firm?" (reworded on his
+  // word of 11 Dec 2026): these give the booking a mark (the line that
+  // asked them to bring that person was removed on his word of 3 Dec 2026).
   DECIDE_LINE: ['with', 'no'],
+  // What is sent for each answer, to the store and into the calendar's
+  // note: the store's own words (DECIDE in tools/store/massetto-store.gs,
+  // which refuses any other), kept when the answers on the page were
+  // reworded on 11 Dec 2026. No answer sends ''. tools/demo-sweep fails
+  // when these differ from the store's list.
+  DECIDE_STORE: { yes: 'Yes', with: 'With a partner or family', no: 'No, someone else does' },
   // The prices, in rupees, shown on step 1 as information, without GST
   // words. At or above LARGE_SITES
   // sites the second price, and the booking is marked Large. The three

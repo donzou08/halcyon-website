@@ -1,9 +1,6 @@
-/* Massetto: the page behind "Book a demo" (note-10, note-13). Each step is
- * a # of /massetto/demo. The taps and the step live in sessionStorage (this
- * tab), #you's details in memory. The store (STORE_URL): the details on
- * "See the times", #list and a close's form on their buttons, a booking
- * before #booked; never waited on. ?store=test and ?video=test work on this
- * computer only; ?from=ad marks the ad page. */
+/* Massetto's demo page (note-10, note-13): each step a #. Taps and step in
+ * sessionStorage, #you's details in memory; sends to the store (STORE_URL).
+ * ?store=test, ?video=test: this computer only; ?from=ad: the ad page. */
 (function () {
   'use strict';
   var t0 = Date.now();
@@ -49,12 +46,9 @@
   }
 
   /* ------------------------------------------------------ the pass rule
-     q1 lays, q2 sites, q3 people in the firm, q4 which problems happen
-     (several, kept as "a,b"; it turns nobody away), q5 turnover (a band,
-     or "own" with the typed words in q5t: answered only once something is
-     typed, and it always passes). A close for: other work (at once), VDF
-     only, too small (by sites, people or turnover, the first that fails);
-     in that order. */
+     q1 lays, q2 sites, q3 people, q4 problems ("a,b", turns nobody away),
+     q5 turnover (a band, or "own" with q5t typed, which passes). Closes, in
+     order: other work, VDF only, too small (sites, people, turnover). */
   function has(q) { var v = st.a[q]; return !!v && !(v === 'own' && !st.a[q + 't']); }
   function small() {
     var a = st.a;
@@ -179,6 +173,7 @@
       $('[data-route-done]', s).hidden = !done;
     }
     if (to === 'you' && S.CAL_LINK && !st.booked && !window.Cal) calUp()('preload', { calLink: S.CAL_LINK });
+    if (to === 'you') checks();
     if (to === 'list') { $('[data-list-open]', s).hidden = !!st.took; $('[data-list-done]', s).hidden = !st.took; }
     if (to === 'time') {
       // the sales video's place stays hidden while it holds no video
@@ -262,10 +257,8 @@
   }
 
   /* ----------------------------------------------------------- motion
-     A step change: the old step's contents fade out in 200 ms, standing
-     still; the new step's parts rise 14 px, 650 ms, 60 ms apart; a newly
-     answered segment fills in 650 ms. Under reduced motion or Less motion a
-     300 ms crossfade only. */
+     Old step fades 200 ms; new parts rise 14 px, 650 ms, 60 ms apart; a new
+     segment fills in 650 ms. Reduced or Less motion: a 300 ms crossfade. */
   function anim(e, kf, dur, delay, pseudo) {
     var o = { duration: dur, delay: delay || 0, easing: EASE, fill: 'both' };
     if (pseudo) o.pseudoElement = pseudo;
@@ -338,38 +331,37 @@
   }
 
   /* ---------------------------------------------------------- details */
-  // The three forms: the details (#you), the short form (#list) and the
-  // closes' form (row H2), one rule for all.
+  // #you, #list and a close's form (row H2): one rule.
   var form = null, list = null, rf = null;
-  function fld(f, n) { return f.querySelector('[name="' + n + '"]'); }
+  function fld(f, n) { return f.querySelector('[name="' + (n === 'mobile' ? 'phone' : n) + '"]'); }
   function val(f, n) { var i = fld(f, n); return i ? i.value.trim() : ''; }
   function rules(f) {
     var code = val(f, 'code').replace(/\D/g, '') || '91';
-    var d = val(f, 'phone').replace(/\D/g, '');
+    var d = val(f, 'phone').replace(/\D/g, ''), C2 = window.MassettoLeadCheck;
     if (code === '91') { if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2); if (d.length === 11 && d[0] === '0') d = d.slice(1); }
     return {
       name: !!val(f, 'name'),
       firm: !!val(f, 'firm'),
-      // the country code 1 to 4 digits, as the store's script takes it
-      // (row F7), so no entry is refused there unseen
+      city: !!val(f, 'city'),
+      // the code 1 to 4 digits, as the store takes it (row F7)
       phone: code.length <= 4 && (code === '91' ? d.length === 10 : d.length >= 8 && d.length <= 15),
+      mobile: !(code === '91' && d.length === 10 && C2 && !C2.mobile(d)),
       email: /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(val(f, 'email')),
       want: !!$('[name="want"]:checked', f),
       tel: '+' + code + ' ' + (code === '91' ? d.slice(0, 5) + ' ' + d.slice(5) : d)
     };
   }
   function mark(f, n, ok) {
+    var i = fld(f, n), c = i.closest('.field');
     $('#' + f.getAttribute('data-e') + n).hidden = ok;
-    if (ok) fld(f, n).removeAttribute('aria-invalid'); else fld(f, n).setAttribute('aria-invalid', 'true');
+    if (c ? $$('.err', c).some(function (e) { return !e.hidden; }) : !ok) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid');
   }
-  // The fields named, checked; the first in error takes the focus. Gives
-  // the rules when every one is right.
+  // The fields named checked, the first wrong focused; the rules if all right.
   function check(f, names) {
     var r = rules(f), bad = names.filter(function (n) { mark(f, n, r[n]); return !r[n]; });
     if (!bad.length) return r;
     fld(f, bad[0]).focus();
-    // The name follows "Do you decide this for the firm?": its question
-    // comes into view with it, clear of the nav, if the focus hid it.
+    // the decide question in view with the name
     if (f === form && bad[0] === 'name') form.querySelector('.decide').scrollIntoView({ block: 'nearest' });
     return null;
   }
@@ -377,12 +369,16 @@
     form = $('[data-you]'); list = $('[data-list]');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var r = check(form, ['name', 'firm', 'phone', 'email']);
+      var r = check(form, ['name', 'firm', 'city', 'phone', 'mobile', 'email']);
       if (!r) return;
-      var d = form.querySelector('[name="decide"]:checked');
+      var d = form.querySelector('[name="decide"]:checked'), hp = fld(form, 'website').value;
       me = { decide: d ? d.value : '', name: val(form, 'name'), firm: val(form, 'firm'), city: val(form, 'city'), tel: r.tel, email: val(form, 'email'), remind: fld(form, 'remind').checked };
-      send('details', { hp: fld(form, 'website').value });
-      if (STORE && !fld(form, 'website').value) px('Lead');
+      var who = me;
+      Promise.race([checks(), new Promise(function (ok) { setTimeout(ok, 4000); })]).then(function () {
+        var C = window.MassettoLeadCheck;
+        who.note = C ? C.note(who) : 'Check first: the entry could not be checked.';
+        send('details', { hp: hp }).then(function (j) { if (!hp && C && C.lead(j, who)) px('Lead'); });
+      });
       count('Details sent');
       st.sent = true;
       forward('time');
@@ -406,8 +402,7 @@
       lead(rf, r, { need: val(rf, 'need') });
       swap(sec('close'), 'route');
     });
-    // Phone test: the box typed in (or the button, once the email reads
-    // right) 72 px clear of the keyboard's strip; Next (Enter) goes on.
+    // Phone test: the box (or the button) 72 px clear of the keyboard; Enter goes on.
     var go = $('[type="submit"]', form), nx = { name: 'firm', firm: 'city', city: 'phone', code: 'phone', phone: 'email' };
     function keep() {
       var a = document.activeElement, v = window.visualViewport, d;
@@ -421,21 +416,20 @@
       var n = nx[e.target.name];
       if (e.key === 'Enter' && n) { e.preventDefault(); fld(form, n).focus({ preventScroll: true }); keep(); setTimeout(keep, 400); }
     });
-    // An error clears once its field is right; a letter is taken out of
-    // the number, red only while the number is wrong.
+    // red only while wrong; a letter taken out of the number
     [form, list, rf].forEach(function (f) {
       f.addEventListener('input', function (e) {
         var t = e.target, n = t.name === 'code' ? 'phone' : t.name, w = t.value.replace(/[^\d\s+()-]/g, ''), x = t.name === 'phone' && w !== t.value;
         if (x) t.value = w;
         if (x || fld(f, n) && fld(f, n).getAttribute('aria-invalid')) mark(f, n, !!rules(f)[n]);
+        if (n === 'phone' && f === form && fld(f, n).getAttribute('aria-invalid')) mark(f, 'mobile', rules(f).mobile);
       });
     });
   }
 
   /* ------------------------------------------------------------ the store
-     One entry a send (note-13 4.2, held to tools/store/massetto-store.gs):
-     the answers in their own words, posted as plain text with no headers,
-     so no preflight; never waited on, its failure caught and unsaid. */
+     One entry a send (note-13 4.2, tools/store/massetto-store.gs), plain
+     text, no preflight; nothing waits on it, a failure is unsaid. */
   function say(q, x) { var i = $('[name="' + q + '"][value="' + x + '"]'); return i ? i.nextElementSibling.textContent.replace(/\.$/, '') : ''; }
   function label(q) { return String(st.a[q] || '').split(',').filter(Boolean).map(function (x) { return say(q, x); }).join('; '); }
   function id() {
@@ -449,20 +443,28 @@
     return st.id;
   }
   function send(kind, x) {
-    if (!STORE) return;
-    var d = me || {}, k, rt = route();
+    if (!STORE) return Promise.resolve();
+    var d = me || {}, k, s, rt = route(), c = [2, 3, 1, 0];
+    // the store's 400: the tags whole, cut needs, q4, route, note's end
+    var p = [d.note, rt && 'Route: ' + rt + '.', x.need && 'Needs: ' + x.need + '.', label('q4'), st.u];
+    while ((s = p.filter(Boolean).join(' ').length - 400) > 0 && c.length) if (p[k = c.shift()]) p[k] = s < p[k].length - 1 ? p[k].slice(0, -s - 1) + '…' : '';
     var o = {
       v: 1, kind: kind, id: id(), ms: Date.now() - t0, hp: '',
       name: d.name || '', firm: d.firm || '', city: d.city || '', phone: d.tel || '', email: d.email || '',
-      decide: d.decide ? say('decide', d.decide) : '', remind: me ? !!me.remind : null,
+      decide: S.DECIDE_STORE[d.decide] || '', remind: me ? !!me.remind : null,
       lays: label('q1'), sites: label('q2'), people: label('q3'),
-      // the advert's tags last, within the store's 400
-      happens: [rt && 'Route: ' + rt + '.', x.need && 'Needs: ' + x.need + '.', label('q4'), st.u].filter(Boolean).join(' ').slice(0, 400),
+      happens: p.filter(Boolean).join(' '),
       turnover: st.a.q5 === 'own' ? 'typed: ' + (st.a.q5t || '') : label('q5'),
       result: 'Fits', from: st.from === 'ad' ? 'Ad page' : 'Site', offered: offer
     };
     for (k in x) if (k !== 'need') o[k] = x[k];
-    try { fetch(STORE, { method: 'POST', body: JSON.stringify(o), keepalive: true, credentials: 'omit' }).catch(function () {}); } catch (e) { /* never in the way */ }
+    try {
+      return fetch(STORE, { method: 'POST', body: JSON.stringify(o), keepalive: true, credentials: 'omit' }).then(function (r) { return r.json(); }).catch(function () {});
+    } catch (e) { return Promise.resolve(); /* never in the way */ }
+  }
+  var ck;
+  function checks() {
+    return ck || (ck = new Promise(function (ok) { var s = document.createElement('script'); s.onload = s.onerror = ok; s.src = '/massetto/js/lead-check.js'; document.head.appendChild(s); }).then(function () { return window.MassettoLeadCheck && MassettoLeadCheck.ready; }));
   }
   // A short entry: #list, a close's form.
   function lead(f, r, x) {
@@ -517,8 +519,7 @@
       .formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
     return p.weekday + ' ' + p.day + ' ' + p.month + ' at ' + p.hour + ':' + p.minute + ' ' + String(p.dayPeriod || '').toLowerCase();
   }
-  // A video's player, never starting by itself; at #time "Skip to the
-  // times" above it (a button: a "#" link would be read as a step).
+  // A video's player, never playing by itself; "Skip to the times" a button.
   function video(slot, v) {
     var box = $('[data-video="' + slot + '"]');
     if (!box || !v) return;
@@ -532,16 +533,14 @@
     box.hidden = slot === 'sales' && !!st.booked;
     if (slot === 'sales' && v.chapters && v.chapters.length) chapters(box, el, v.chapters);
   }
-  // "Skip to the times": the line above the calendar comes into view under
-  // the nav, focused.
+  // "Skip to the times": the calendar's line in view, focused.
   function skip() {
     var l = $('[data-time-line]');
     l.setAttribute('tabindex', '-1');
     l.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
     l.focus({ preventScroll: true });
   }
-  // The sales video's chapters (ruled 19 Nov): a button each; a tap plays
-  // from there; the one playing is marked.
+  // The sales video's chapters (19 Nov): a button each, the one playing marked.
   function clock(s) { s = Math.floor(s); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
   function chapters(box, el, list) {
     box.classList.add('has-chapters');
@@ -579,8 +578,7 @@
     $$('[data-money]').forEach(function (e) { e.textContent = money(S[e.getAttribute('data-money')]); });
     $$('[data-large-above]').forEach(function (e) { e.textContent = S.LARGE_SITES - 1; });
     $$('[data-sample]').forEach(function (a) { if (S.SAMPLE_URL) a.href = S.SAMPLE_URL; });
-    // ?video=test, on this computer only: both places from a test file's
-    // settings, which only the proof tools serve.
+    // ?video=test, this computer only: a test file the proof tools serve.
     if (/^(127\.0\.0\.1|localhost)$/.test(location.hostname) && /[?&]video=test\b/.test(location.search)) {
       fetch('/massetto/demo/test-video/video.json').then(function (r) { return r.json(); }).then(function (j) { video('sales', j.sales); video('two', j.two); }, function () {});
     } else { video('sales', S.VIDEO_SALES); video('two', S.VIDEO_TWO); }
@@ -592,8 +590,7 @@
     addEventListener('pageshow', function () { if (!me) form.reset(); });
 
     var arrow = false;
-    // Arrow keys move the mark within a question; Space, Enter or a tap
-    // answers it and moves on. Question 4's ticks answer on Next.
+    // Arrows move the mark; Space, Enter or a tap answers (q4 on Next).
     var R = '.q-row [type="radio"]';
     document.addEventListener('pointerdown', function () { arrow = false; });
     document.addEventListener('keydown', function (e) {
@@ -682,7 +679,7 @@
       return {
         taps: st.a, verdict: verdict(), marks: m, details: me,
         line: 'Lays: ' + label('q1') + '. Sites: ' + label('q2') + '. People: ' + label('q3') + '. Happens: ' + label('q4') + '. Turnover: ' + (st.a.q5 === 'own' ? 'typed "' + (st.a.q5t || '') + '"' : label('q5')) + '.' +
-          (me && me.decide ? ' Decides: ' + say('decide', me.decide) + '.' : '') + (m.large ? ' Mark: Large.' : '') + (big() ? ' Route: large.' : '')
+          (me && me.decide ? ' Decides: ' + S.DECIDE_STORE[me.decide] + '.' : '') + (m.large ? ' Mark: Large.' : '') + (big() ? ' Route: large.' : '')
       };
     },
     state: function () { return { step: cur, taps: st.a, booked: !!st.booked, details: !!me, id: st.id || null, from: st.from, sent: !!st.sent, took: !!st.took, offer: offer }; }
