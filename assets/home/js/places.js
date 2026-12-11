@@ -1,10 +1,17 @@
-/* Indian places, for the /quote form's Lead rule (js/quote.js): districts of
- * every state and union territory, the larger cities and towns, and older or
- * shorter spellings. Lower case, a to z only, no state names. Asked for only
- * when the form's details step first opens. A place missing here only means
- * Meta is not told of that request; the request itself is still stored.
+/* Indian places, for the /quote form's Lead rule (js/lead-check.js, which
+ * asks for this file once the form's details step opens, never with the
+ * page). Since 10 Dec 2026 the Massetto site's wider list, taken whole from
+ * D:/Halcyon/massetto-site, site/js/places.js at commit 405ba8d (branch
+ * massetto); it holds every place this file held on 9 Dec 2026, and more:
+ * districts of every state and union territory, the larger cities and towns,
+ * older or shorter spellings, every state and union territory, the
+ * industrial areas and estates firms write, and the other spellings people
+ * type for the big cities. Lower case, a to z only, the words of a name run
+ * together ("electroniccity"). A place missing here only means Meta is not
+ * told of that request; the request itself is still stored.
  * The owner, 9 Dec 2026: firms in Chennai can use the product too, so that
- * name is on the list; the sweep lets it stand in this file alone.
+ * name is on the list; the sweep (tools/sweep.mjs) lets it stand in this
+ * file alone.
  */
 window.HALCYON_PLACES = new Set([
   // Andhra Pradesh
@@ -66,5 +73,19 @@ window.HALCYON_PLACES = new Set([
   // Andaman and Nicobar, Chandigarh, Delhi, Ladakh, Lakshadweep, Puducherry
   'portblair southandaman northandmiddleandaman nicobar nicobars chandigarh delhi newdelhi dilli northdelhi southdelhi eastdelhi westdelhi centraldelhi northeastdelhi northwestdelhi southwestdelhi southeastdelhi shahdara rohini janakpuri okhla saket leh kargil kavaratti puducherry pondicherry pondy karaikal mahe yanam',
   // Jammu and Kashmir
-  'anantnag bandipora baramulla budgam doda ganderbal jammu kathua kishtwar kulgam kupwara poonch pulwama rajouri ramban reasi samba shopian srinagar udhampur sopore'
+  'anantnag bandipora baramulla budgam doda ganderbal jammu kathua kishtwar kulgam kupwara poonch pulwama rajouri ramban reasi samba shopian srinagar udhampur sopore',
+  // The second round (10 Dec 2026). Every state and union territory by name
+  'andhrapradesh arunachalpradesh assam bihar chhattisgarh goa gujarat haryana himachalpradesh himachal jharkhand karnataka kerala madhyapradesh maharashtra manipur meghalaya mizoram nagaland odisha orissa punjab rajasthan sikkim tamilnadu telangana tripura uttarpradesh uttarakhand uttaranchal westbengal andamanandnicobarislands andamanandnicobar andamannicobar andaman dadraandnagarhaveli dadranagarhavelianddamananddiu dadranagarhavelianddamandiu damananddiu damandiu nctdelhi jammuandkashmir jammukashmir kashmir ladakh lakshadweep',
+  // industrial areas and estates, and the parts of the big cities firms write
+  'manesar bawal dharuhera sohna kundli barhi ballabgarh sitapura ' +
+  'chakan ranjangaon talegaon talegaondabhade hinjewadi hinjawadi bhosari waluj shendra tarapur mahad roha patalganga khopoli turbhe rabale mahape butibori hingna kalmeshwar sinnar ambad satpur jejuri kurkumbh shirwal marol nalasopara ' +
+  'dahej sanand halol vatva naroda kandla hazira jhagadia panoli sarigam umbergaon umargam odhav changodar kalol wankaner metoda shapar bavla becharaji vithaludyognagar anjar chhatral santej ' +
+  'peenya bommasandra jigani whitefield electroniccity attibele hoskote nelamangala dobbaspet doddaballapur doddaballapura bidadi harohalli yelahanka bommanahalli koramangala malur narasapura vemagal baikampady hebbal rajajinagar jayanagar ' +
+  'maraimalainagar irungattukottai padappai thirumudivakkam ennore thiruvottiyur tiruvottiyur madhavaram redhills puzhal kurichi peelamedu singanallur perundurai mettupalayam cheyyar tindivanam siruseri thoraipakkam ekkattuthangal ekkaduthangal mogappair annanagar tnagar adyar kodambakkam vadapalani saidapet egmore nungambakkam mylapore royapettah tondiarpet perambur kolathur poonamallee thiruverkadu kelambakkam ' +
+  'patancheru jeedimetla balanagar cherlapally nacharam katedan shamshabad kothur bollaram pashamylaram madhapur hiteccity sricity atchutapuram gajuwaka naidupeta ' +
+  'nalagarh parwanoo kalaamb pantnagar sitarganj selaqui mandideep govindpura sahibabad sikandrabad kosikalan dadri kasna panki sandila ' +
+  'bawana narela mayapuri naraina wazirpur mundka patparganj badli mangolpuri kirtinagar nangloi lajpatnagar karolbagh connaughtplace pitampura derabassi mandigobindgarh gobindgarh lalru ' +
+  'verna kundaim cuncolim corlim pilerne dankuni uluberia rajarhat kalinganagar choudwar adityapur kakkanad kalamassery eloor siltara urla amingaon',
+  // other spellings people type for the big cities
+  'banglore bangaluru bengalore kolkatta kolkota hydrabad hyderbad ahmadabad ahemdabad chenai tiruchirapalli thiruchirappalli vishakapatnam visakapatnam'
 ].join(' ').split(' '));

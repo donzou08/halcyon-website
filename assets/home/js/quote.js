@@ -29,20 +29,21 @@
     $('[data-step-n]').textContent = n;
     $('[data-progress]').style.width = n * 20 + '%';
     $('[data-foot]').hidden = n === 1;
-    if (n === LAST) places();
+    if (n === LAST) checks();
     if (focus) { var x = $('.choice, .field', steps[n - 1]); if (x) x.focus({ preventScroll: true }); }
   }
   function answered(n) { px('step' + n); show(n + 1, true); }
 
-  // The list of Indian places (js/places.js), asked for only when the details
-  // step first opens, never with the page. Until it has come, no Lead is sent.
+  // The check for Meta's Lead (js/lead-check.js, which asks for the list of
+  // places, js/places.js), asked for only when the details step first opens,
+  // never with the page. Until both have come, no Lead is sent.
   var asked = false;
-  function places() {
+  function checks() {
     if (asked) return;
     asked = true;
     var s = document.createElement('script');
     s.async = true;
-    s.src = '/assets/home/js/places.js';
+    s.src = '/assets/home/js/lead-check.js';
     document.head.appendChild(s);
   }
 
@@ -100,11 +101,10 @@
   // Letters of any script count, Hindi and Tamil vowel signs with them. Made
   // here, not written as a literal, so a browser too old for them falls back
   // to "anything but a digit, a space or a stop" instead of losing the form.
-  var LET = /[^\s\d.,'’-]/g, CITY = /^[^\d]+$/, GAP = /[\s\d.,'’&()\/-]+/;
+  var LET = /[^\s\d.,'’-]/g, CITY = /^[^\d]+$/;
   try {
     LET = new RegExp('[\\p{L}\\p{M}]', 'gu');
     CITY = new RegExp('^[\\p{L}\\p{M} .,\'\\u2019-]+$', 'u');
-    GAP = new RegExp('[^\\p{L}\\p{M}]+', 'u');
   } catch (x) { /* the fallback above */ }
   function letters(s) { return (s.match(LET) || []).length; }
   var RULE = {
@@ -168,33 +168,18 @@
     return box;
   }
   // Meta finds more people like the ones it is told were a Lead, so it is told
-  // only of an entry that looks like a real firm: the store wrote a row (a
-  // robot gets none), the firm is not the person's own name (the same words,
-  // or one whole word of three letters or more in common), the city is a
-  // place on the list of js/places.js, and this browser has not sent a Lead
-  // before (the flag holds no typed word). The row, WhatsApp and Contact go
-  // ahead either way.
-  var LEAD = 'halcyon-quote-lead';
-  function words(s) { return s.toLowerCase().split(GAP).filter(function (w) { return letters(w) >= 3; }); }
-  function ownName(name, firm) {
-    var same = function (s) { return clean(s, 200).toLowerCase(); }, w = words(name);
-    return same(firm) === same(name) || words(firm).some(function (x) { return w.indexOf(x) >= 0; });
+  // only of an entry that looks like a real firm. js/lead-check.js decides
+  // (the Massetto demo form's rules): the store wrote a row (a robot gets
+  // none), the firm is a firm's name and not just the person's own name, the
+  // city is on the list of js/places.js, the number does not look made up,
+  // and this browser has not sent a Lead before (the flag holds no typed
+  // word). A doubtful entry is marked, never refused: the row, WhatsApp and
+  // Contact go ahead either way. If the check never came, no Lead.
+  function worthALead(o, j) {
+    var C = window.HalcyonLeadCheck;
+    return !!(C && C.lead(j, { name: o.name, firm: o.firm, city: o.city, tel: o.phone }));
   }
-  // The city counts when the whole of it, a part between commas, or one word
-  // of four letters or more is on the list, in a to z alone ("Andheri, Mumbai").
-  function aPlace(city) {
-    var P = window.HALCYON_PLACES, az = function (s) { return s.toLowerCase().replace(/[^a-z]/g, ''); };
-    if (!P || typeof P.has !== 'function') return false;
-    return P.has(az(city))
-      || city.split(',').some(function (p) { return P.has(az(p)); })
-      || city.toLowerCase().split(/[^a-z]+/).some(function (w) { return w.length >= 4 && P.has(w); });
-  }
-  function worthALead(o, row) {
-    if (typeof row !== 'number' || ownName(o.name, o.firm) || !aPlace(o.city)) return false;
-    try { if (localStorage.getItem(LEAD)) return false; } catch (x) { /* storage off: the others still hold */ }
-    return true;
-  }
-  function end(ok, o, row) {
+  function end(ok, o, j) {
     var does = o.does === 'Something else' && o.does_other ? 'Something else: ' + o.does_other : o.does;
     var hi = 'Hello Halcyon. I am ' + o.name + ' from ' + o.firm + '. I filled in the quotation app form on halcyon.uno.';
     var msg = ok ? hi + ' Please call me about the quotation app.'
@@ -204,10 +189,7 @@
     state(ok, o.name, href, true);
     if (!ok) return;
     // Meta's Lead only for an entry worth more like it; then this tab to WhatsApp.
-    if (worthALead(o, row)) {
-      px('lead');
-      try { localStorage.setItem(LEAD, '1'); } catch (x) { /* storage off */ }
-    }
+    if (worthALead(o, j)) px('lead');
     px('whatsapp');
     try { sessionStorage.setItem(KEEP, JSON.stringify({ name: o.name, href: href })); } catch (x) { /* private mode */ }
     setTimeout(function () { location.assign(href); }, 400);
@@ -225,7 +207,7 @@
     btn.textContent = 'Sending';
     once().catch(function () {
       return new Promise(function (r) { setTimeout(r, 2000); }).then(once);
-    }).then(function (j) { end(true, o, j.row); }, function () { end(false, o); });
+    }).then(function (j) { end(true, o, j); }, function () { end(false, o); });
   });
 
   $$('.choice').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
