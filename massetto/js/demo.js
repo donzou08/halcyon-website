@@ -26,6 +26,8 @@
   var failsafe = setTimeout(release, 3000);
 
   var st = load(), me = null, bk = null, cur = null, holdMs = null, live = [], pending = null, segsOn = null;
+  // The sales film (?video=test: a test file)
+  var VS = S.VIDEO_SALES;
   if (/[?&]from=ad\b/.test(location.search)) st.from = 'ad'; else if (!st.from) st.from = 'site';
   // The advert's utm tags (row J), kept for the tab.
   var q = new URLSearchParams(location.search), u = [];
@@ -173,11 +175,16 @@
       $('[data-route-done]', s).hidden = !done;
     }
     if (to === 'you' && S.CAL_LINK && !st.booked && !window.Cal) calUp()('preload', { calLink: S.CAL_LINK });
-    if (to === 'you') checks();
+    if (to === 'you') { checks(); if (!st.booked) film(); }
     if (to === 'list') { $('[data-list-open]', s).hidden = !!st.took; $('[data-list-done]', s).hidden = !st.took; }
     if (to === 'time') {
-      // the sales video's place stays hidden while it holds no video
-      $$('[data-time-open]', s).forEach(function (e) { e.hidden = !!st.booked || (e.hasAttribute('data-video') && !e.children.length); });
+      // the film's stage stays hidden while there is no film, and once booked
+      var f = !st.booked && !!VS, th = $('[data-time-h]', s);
+      if (f) film();
+      $$('[data-time-open]', s).forEach(function (e) { e.hidden = !!st.booked || (e.hasAttribute('data-film') && !f); });
+      // the film's heading is the step's while the film shows
+      s.setAttribute('aria-labelledby', f ? 'film-h' : 'time-h');
+      if (f) th.removeAttribute('aria-level'); else th.setAttribute('aria-level', '1');
       $('[data-time-done]', s).hidden = !st.booked;
       $('[data-file-card]', s).hidden = !(offer && st.sent);
       if (!S.CAL_LINK) calN = 2;
@@ -247,6 +254,7 @@
     prep(to, from);
     cur = to;
     save();
+    if (window.MassettoFilm) MassettoFilm.step(to);
     scrollTo(0, 0);
     $('[data-live]').textContent = to[0] === 'q' ? 'Question ' + to[1] + ' of ' + NQ : '';
     var h = $$('[tabindex="-1"]', sec(to)).filter(shown)[0];
@@ -519,58 +527,47 @@
       .formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
     return p.weekday + ' ' + p.day + ' ' + p.month + ' at ' + p.hour + ':' + p.minute + ' ' + String(p.dayPeriod || '').toLowerCase();
   }
-  // A video's player, never playing by itself; "Skip to the times" a button.
+  // A video's player, never playing by itself. The sales film's: the
+  // browser's own player, the 1080 file from 1024 px wide, the 720 under it
+  // and on a slow line; js/film.js then puts our own controls on it; if it
+  // never comes, the browser's stay.
   function video(slot, v) {
     var box = $('[data-video="' + slot + '"]');
-    if (!box || !v) return;
-    box.innerHTML = (slot === 'sales' ? '<button class="video-skip" type="button" data-skip><svg class="glyph" viewBox="0 0 48 44" aria-hidden="true" focusable="false"><use href="#c1"/></svg>Skip to the times</button>' : '') +
-      '<div class="video-frame"><video controls playsinline preload="none"></video></div>';
+    if (!box || !v || box.children.length) return;
+    box.innerHTML = '<div class="video-frame"><video controls playsinline preload="none"></video></div>';
     var el = $('video', box);
-    if (v.poster) el.poster = v.poster;
-    el.innerHTML = '<source><track kind="captions" srclang="en" label="English" default>';
-    $('source', el).src = v.src; $('source', el).type = v.type || 'video/mp4';
+    // the sales film's poster only if film.js does not come (it draws its own cover)
+    if (v.poster && slot !== 'sales') el.poster = v.poster;
+    el.innerHTML = '<source><track kind="captions" srclang="en" label="English">';
+    var c = navigator.connection || {};
+    $('source', el).src = v.wide && !(c.saveData || c.downlink < 2.5) && matchMedia('(min-width: 1024px)').matches ? v.wide : v.src; $('source', el).type = v.type || 'video/mp4';
     if (v.captions) $('track', el).src = v.captions; else el.removeChild($('track', el));
-    box.hidden = slot === 'sales' && !!st.booked;
-    if (slot === 'sales' && v.chapters && v.chapters.length) chapters(box, el, v.chapters);
+    // the booked step's video: shown, its captions on from the start, as before
+    if (slot !== 'sales') { box.hidden = false; if (v.captions) $('track', el).default = true; }
   }
-  // "Skip to the times": the calendar's line in view, focused.
+  // The film's look and player, fetched once, at the details step: nothing
+  // of it at the start of the form.
+  var filmGo = false;
+  function film() {
+    if (filmGo || !VS) return;
+    filmGo = true;
+    video('sales', VS);
+    var l = document.createElement('link'), j = document.createElement('script');
+    l.rel = 'stylesheet'; l.href = '/massetto/css/film.css';
+    l.onload = function () { html.classList.add('film-css'); };
+    document.head.appendChild(l);
+    j.src = '/massetto/js/film.js'; j.async = true;
+    j.onerror = function () { var e = $('[data-video="sales"] video'); if (e && VS.poster) e.poster = VS.poster; };
+    document.head.appendChild(j);
+  }
+  // "Skip to the times" (and the film's "Pick a time"): the film paused, the
+  // calendar's heading in view under the nav, the focus on its line.
   function skip() {
-    var l = $('[data-time-line]');
+    var l = $('[data-time-line]'), v = $('[data-video="sales"] video');
+    if (v) v.pause();
     l.setAttribute('tabindex', '-1');
-    l.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+    $('[data-time-h]').scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
     l.focus({ preventScroll: true });
-  }
-  // The sales video's chapters (19 Nov): a button each, the one playing marked.
-  function clock(s) { s = Math.floor(s); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
-  function chapters(box, el, list) {
-    box.classList.add('has-chapters');
-    var nav = document.createElement('nav');
-    nav.className = 'chapters';
-    nav.setAttribute('aria-labelledby', 'ch-h');
-    nav.innerHTML = '<p class="ch-h" id="ch-h">Chapters</p><ol></ol>';
-    var ol = $('ol', nav);
-    var bs = list.map(function (c) {
-      var li = document.createElement('li'), b = document.createElement('button');
-      b.type = 'button';
-      b.innerHTML = '<span class="ch-at"></span><span class="ch-t"></span>';
-      b.firstChild.textContent = clock(c.at);
-      b.lastChild.textContent = c.title;
-      b.addEventListener('click', function () {
-        var go = function () { el.currentTime = c.at; el.play().catch(function () {}); };
-        if (el.readyState >= 1) go(); else { el.addEventListener('loadedmetadata', go, { once: true }); el.preload = 'metadata'; el.load(); }
-      });
-      li.appendChild(b); ol.appendChild(li);
-      return b;
-    });
-    $('.video-frame', box).after(nav);
-    var mark = function () {
-      var t = el.currentTime, k = 0;
-      list.forEach(function (c, i) { if (t >= c.at - 0.05) k = i; });
-      bs.forEach(function (b, i) { if (i === k) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
-    };
-    el.addEventListener('timeupdate', mark);
-    el.addEventListener('seeked', mark);
-    mark();
   }
 
   function init() {
@@ -580,8 +577,8 @@
     $$('[data-sample]').forEach(function (a) { if (S.SAMPLE_URL) a.href = S.SAMPLE_URL; });
     // ?video=test, this computer only: a test file the proof tools serve.
     if (/^(127\.0\.0\.1|localhost)$/.test(location.hostname) && /[?&]video=test\b/.test(location.search)) {
-      fetch('/massetto/demo/test-video/video.json').then(function (r) { return r.json(); }).then(function (j) { video('sales', j.sales); video('two', j.two); }, function () {});
-    } else { video('sales', S.VIDEO_SALES); video('two', S.VIDEO_TWO); }
+      fetch('/massetto/demo/test-video/video.json').then(function (r) { return r.json(); }).then(function (j) { VS = j.sales; video('two', j.two); }, function () {});
+    } else video('two', S.VIDEO_TWO);
     // the checklist: offered only while the store and the file are both set
     $$('[data-offer]').forEach(function (e) { e.hidden = !offer; });
     $$('[data-file]').forEach(function (a) { if (FILE) a.href = FILE; });
@@ -663,6 +660,8 @@
 
   window.MassettoDemo = {
     hold: function (ms) { holdMs = ms; },
+    // for js/film.js
+    film: function () { return { v: VS, reduce: reduce, step: cur }; },
     booked: function (b) {
       bk = b || {}; st.booked = true;
       // the third send, before the step changes: the booking's start as

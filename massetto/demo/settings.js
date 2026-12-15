@@ -57,7 +57,35 @@ window.MASSETTO_DEMO = Object.freeze({
   // seconds, title }] }. VIDEO_TWO is the booked step's, the same without
   // chapters; it also plays at the top of /massetto/call, "Before your
   // demo call" (row H2, 3 Dec 2026), with its poster and captions.
-  VIDEO_SALES: null,
+  // The sales film (his word of 15 Dec 2026, "The VSL is amazing"): 6
+  // minutes 1 second in eight parts. src is the 720 file, for phones; wide
+  // the 1080, for screens 1024 px and wider. The film's captions are in its
+  // picture, so its caption file starts off. poster is the cover the
+  // browser's own player shows; the page draws it from cover (the one map
+  // with its list, from 768 px wide) and coverNear (the map close up, on a
+  // phone), avif and webp at 720, 1280 and 1920 wide. length in seconds.
+  // Each part: its start in seconds (the film's chapters.json, measured on
+  // the joined film) and its name; its still is assets/film/part-<n>.
+  VIDEO_SALES: {
+    src: '/massetto/assets/video/massetto-film-720.mp4',
+    wide: '/massetto/assets/video/massetto-film-1080.mp4',
+    type: 'video/mp4',
+    poster: '/massetto/assets/film/cover-1280.webp',
+    cover: '/massetto/assets/film/cover',
+    coverNear: '/massetto/assets/film/cover-near',
+    captions: '/massetto/assets/video/massetto-film.vtt',
+    length: 360.87,
+    chapters: [
+      { at: 0, title: 'What you get' },
+      { at: 25.01, title: 'What hurts today' },
+      { at: 65.43, title: 'Proof' },
+      { at: 91.07, title: 'The plan' },
+      { at: 106.22, title: 'Everything in one' },
+      { at: 268.55, title: 'Your worries' },
+      { at: 338.64, title: 'One last question' },
+      { at: 350.62, title: 'The next step' }
+    ]
+  },
   // The second video, version 5, approved 3 Dec 2026 ("Video is good"):
   // 35 s at 1280 by 720, its captions and its cover ("You are booked.
   // Thank you.", the film's first card, its words set on the left so a

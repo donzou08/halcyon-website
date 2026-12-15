@@ -398,13 +398,22 @@
        calendar into its area, only once this step opens for a visitor who
        sent the details. -->
   <section class="step step-time" data-step="time" aria-labelledby="time-h" hidden>
+    <!-- The sales film's stage (15 Dec 2026), hidden while VIDEO_SALES is
+         null and once booked; css/film.css and js/film.js come at the
+         details step, over the browser's own player. -->
+    <div class="film" data-film data-time-open hidden>
+      <div class="film-col">
+        <p class="film-fit" data-part>Your firm is the kind Massetto is made for.</p>
+        <h1 class="film-h" id="film-h" tabindex="-1" data-part>See your <span class="key">whole flooring company</span> in one view.</h1>
+        <div class="film-top" data-part>
+          <p class="film-sub">A 6 minute film, in eight short parts. The times for your call are just below it.</p>
+          <button class="video-skip" type="button" data-skip>Skip to the times<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v13M6.5 12.5 12 18l5.5-5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="demo-video" data-video="sales"></div>
+      </div>
+    </div>
     <div class="col col-time">
-      <h1 class="t-h" id="time-h" tabindex="-1" data-part>Pick a time.</h1>
-      <!-- The sales video's place (ruled 27 Nov 2026: after the form, above
-           the calendar). Empty and hidden while VIDEO_SALES is null, so it
-           takes no space; with a video, demo.js draws its skip button and
-           the player here. -->
-      <div class="demo-video" data-video="sales" data-part data-time-open hidden></div>
+      <h2 class="t-h" id="time-h" tabindex="-1" data-part data-time-h>Pick a time.</h2>
       <p class="t-lead" id="time-line" data-part data-time-open data-time-line>You can book up to two working days ahead. All times are India time.</p>
       <p class="t-lead" data-part data-time-done hidden>You are already booked. The time is in your email.</p>
       <!-- When the calendar is slow (ruled 23 Nov: the address is

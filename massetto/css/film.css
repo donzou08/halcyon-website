@@ -1,0 +1,461 @@
+/* The sales film's stage at #time (15 Dec 2026; round 2 the same day).
+   Fetched by demo.js at the details step, with js/film.js. One world with
+   the film: its pale ocean ground behind the player, its slab and its drawn
+   company around it (drawn by film.js), the lights that go down while it
+   plays, a pale ocean light where the calendar stands. Nothing here creates
+   a stacking context around the player, the parts or "Skip to the times":
+   they stand above the dark, the page under it. */
+
+/* The player's width answers the screen's height, so the heading, the whole
+   player and "Skip to the times" stand on a laptop's first screen (1366 by
+   650), and the eight parts too where the height allows (1440 by 900). The
+   film's block, the calendar's and the footer's hairline share one left
+   edge and one width (--fw) on every laptop. (On the root, so the footer
+   reads them too; only this sheet uses them.) */
+:root {
+  --pw: min(1120px, 100vw - 2 * var(--gutter), (100svh - var(--nav-h) - 176px) * 1.7778);
+  --fw: var(--pw);
+  --strip: 52px;
+}
+@media (min-height: 860px) {
+  :root { --pw: min(1120px, 100vw - 2 * var(--gutter), max(640px, (100svh - var(--nav-h) - 300px) * 1.7778)); }
+}
+@media (pointer: coarse) { :root { --strip: 56px; } }
+@media (max-width: 767px) { :root { --pw: calc(100vw - 32px); --strip: 56px; } }
+
+.film {
+  position: relative; padding-bottom: var(--film-under, 96px);
+  /* closer under the nav than the form's other steps: the film is the step */
+  margin-top: min(0px, 26px - clamp(20px, 7.8svh, 64px));
+}
+@media (max-width: 767px) { .film { margin-top: min(0px, 14px - clamp(16px, 3.4svh, 30px)); } }
+.film-col { width: var(--fw); margin-inline: auto; }
+@media (min-width: 768px) {
+  .step-time:has(.film:not([hidden])) .col-time,
+  html:has(.step-time:not([hidden]) .film:not([hidden])) .demo-foot { width: var(--fw); }
+  /* where the column is narrower than Cal.com's two-column layout needs
+     (771 px), its card keeps its own width, in the middle under the film */
+  .step-time:has(.film:not([hidden])) .cal-area { margin-inline: auto; }
+}
+
+/* A short laptop screen (1366 by 650) and a phone held sideways (844 by
+   390): the words beside the player, so the player and its controls keep
+   their size and stand whole on the first screen. */
+@media (min-width: 1100px) and (max-height: 720px), (min-width: 600px) and (max-height: 520px) {
+  :root {
+    --side: 300px; --gap: 32px;
+    --pw: min(100vw - 2 * var(--gutter) - var(--side) - var(--gap), (100svh - var(--nav-h) - 56px - var(--strip)) * 1.7778);
+    --fw: calc(var(--pw) + var(--side) + var(--gap));
+  }
+  .film-col { display: grid; grid-template-columns: var(--side) var(--pw); grid-template-rows: auto auto auto 1fr; column-gap: var(--gap); }
+  /* (".film" first: these stand above the rules they change) */
+  .film-col > * { grid-column: 1; }
+  .film-col > .demo-video { grid-column: 2; grid-row: 1 / 5; margin-top: 0; }
+  .film .film-fit { margin-top: 4px; }
+  .film .film-h { font-size: 34px; line-height: 1.08; }
+  .film .film-top { flex-direction: column; align-items: flex-start; margin-top: 14px; }
+  .film .film-top .video-skip { margin: 4px 0 0 -2px; }
+}
+@media (min-width: 600px) and (max-height: 520px) {
+  :root { --side: 220px; --gap: 20px; --pw: min(100vw - 2 * var(--gutter) - var(--side) - var(--gap), (100svh - var(--nav-h) - 52px - var(--strip)) * 1.7778); }
+  .film-col .film-parts { --bleed: 0px; }
+  .film .film-fit { font-size: 14px; }
+  .film .film-h { font-size: 23px; line-height: 1.12; margin-top: 4px; }
+  .film .film-sub { font-size: 14.5px; }
+  .film .film-top { margin-top: 8px; }
+  /* the player is a phone's: its button as on a phone */
+  .film .film-play { min-height: 50px; gap: 10px; padding: 5px 16px 5px 5px; font-size: 16px; }
+  .film .film-play .film-disc { width: 40px; height: 40px; }
+  .film .film-part { display: none; }
+}
+
+/* the words: one line of welcome, the heading, the line about the film */
+.film-fit { font-size: 15.5px; line-height: 1.4; font-weight: 600; color: var(--ocean); letter-spacing: -0.006em; }
+.film-h {
+  margin-top: 8px; max-width: 22em;
+  /* as wide as the player allows on one line: 44 px at 946, 52 at 1120 */
+  font-size: clamp(28px, calc(var(--pw) * 0.0466), 52px); line-height: 1.06;
+  letter-spacing: -0.03em; font-stretch: 104%; font-weight: 600;
+}
+.film-h .key { color: var(--ocean); }
+.film-top { margin-top: 10px; display: flex; align-items: flex-end; justify-content: space-between; gap: 8px 24px; }
+.film-sub { font-size: 17px; line-height: 1.45; color: var(--ink-2); }
+/* "Skip to the times": its words, then the small down arrow of the phone's
+   "Pick a time" */
+.film .video-skip { position: relative; z-index: 1; flex: none; min-height: 44px; gap: 6px; margin: 0 -2px -8px 0; padding: 0 2px; transition: color 700ms var(--ease), z-index 0s 700ms; }
+.film .video-skip svg { width: 17px; height: 17px; flex: none; margin-top: 1px; }
+.film .demo-video { margin-top: 14px; position: relative; }
+@media (max-width: 767px) {
+  .film-fit { font-size: 15px; }
+  .film-h { margin-top: 6px; font-size: clamp(26px, 7.4vw, 32px); line-height: 1.1; }
+  .film-top { flex-direction: column; align-items: stretch; margin-top: 8px; }
+  .film-sub { font-size: 16px; }
+  .film .video-skip { margin: -6px 0 -10px auto; }
+  .film .demo-video { margin-top: 10px; }
+}
+
+/* ---------------------------------------------------------- the stage */
+.film-world {
+  position: absolute; left: 0; right: 0; top: calc(-1 * var(--film-lift, 64px)); bottom: 0;
+  z-index: -1; pointer-events: none; overflow: hidden;
+}
+/* the film's own ground: its pale ocean light pooled behind the player,
+   melting into the page's ground above, below and at the sides */
+.film-world::before {
+  content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: max(1700px, 150%); translate: -50% 0;
+  background:
+    radial-gradient(44% 34% at 50% 46%, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0) 100%),
+    radial-gradient(50% 50% at 50% 52%, #E7EFF3 0%, rgba(231, 239, 243, 0.85) 40%, rgba(236, 240, 241, 0) 100%);
+  transition: opacity 700ms var(--ease);
+}
+.film-slab { position: absolute; left: 0; top: var(--film-lift, 64px); overflow: visible; transition: opacity 700ms var(--ease); }
+.film-art { position: absolute; }
+.film-art img { width: 100%; height: auto; }
+
+/* ---------------------------------------------------------- the player
+   One box: the picture, and under it (from the first press of play) the
+   strip of controls, which never lies on the picture: the film carries its
+   own captions at its foot. */
+.film-frame {
+  position: relative; z-index: 1; margin-top: 0; aspect-ratio: auto;
+  background: #EEF3F5; border-radius: 14px;
+  box-shadow: 0 0 0 1px rgba(23, 52, 66, 0.10), 0 2px 4px rgba(23, 40, 52, 0.06), 0 36px 70px -34px rgba(14, 44, 60, 0.42);
+  transform-origin: 50% 50%;
+  transition: box-shadow 700ms var(--ease), transform 700ms var(--ease), border-radius 700ms var(--ease), z-index 0s 700ms;
+  -webkit-tap-highlight-color: transparent;
+}
+.film-frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: transparent; }
+.film-frame[data-state="cover"] video { visibility: hidden; }
+.film-frame.is-full { border-radius: 0; background: #000; transform: none; }
+.film-frame.is-full video { height: 100%; aspect-ratio: auto; }
+.film-frame.is-full[data-idle] { cursor: none; }
+
+/* everything that stands on the picture, sized to the picture alone */
+.film-pic { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 16 / 9; z-index: 1; pointer-events: none; }
+.film-frame.is-full .film-pic { bottom: 0; aspect-ratio: auto; }
+.film-pic > * { pointer-events: auto; }
+
+.film-cover { position: absolute; inset: 0; transition: opacity 400ms ease; }
+.film-cover img { width: 100%; height: 100%; object-fit: cover; }
+.film-frame:not([data-state="cover"]):not([data-state="ended"]) .film-cover { opacity: 0; }
+.film-frame:not([data-state="cover"]) .film-cover { pointer-events: none; }
+
+/* The cover's button: the film's one action before it plays. Laptops: in
+   the middle from left to right, on the open sea under the map's pins;
+   phones: under the pins, at three quarters of the height. */
+.film-play {
+  position: absolute; left: 50%; top: 62%; translate: -50% -50%;
+  display: inline-flex; align-items: center; gap: 14px;
+  min-height: 64px; padding: 8px 24px 8px 8px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--ocean); color: #fff; font: 600 18px/1 var(--font); letter-spacing: -0.01em; white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(7, 64, 92, 0.3), 0 22px 44px -18px rgba(7, 64, 92, 0.7), inset 0 -2px 0 rgba(63, 184, 207, 0.35);
+  transition: background-color 200ms ease, transform 160ms var(--ease), opacity 300ms ease, visibility 0s;
+}
+@media (max-width: 767px), (max-height: 520px) { .film-play { top: 76%; } }
+.film-play:active { transform: scale(0.97); }
+.film-disc {
+  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+  background: #fff; color: var(--ocean); flex: none;
+}
+.film-disc svg { width: 22px; height: 22px; margin-left: 2px; }
+.film-len { padding-left: 14px; border-left: 1px solid rgba(255, 255, 255, 0.32); color: rgba(255, 255, 255, 0.92); font-weight: 500; font-variant-numeric: tabular-nums; }
+@media (hover: hover) and (pointer: fine) {
+  .film-play:hover { background: var(--ocean-hover); }
+  .film-play:hover .film-disc { transform: scale(1.04); }
+}
+.film-disc { transition: transform 200ms var(--ease); }
+/* (gone for the keyboard too: no stop on a button nobody sees) */
+.film-frame:not([data-state="cover"]) .film-play { opacity: 0; visibility: hidden; pointer-events: none; transition: background-color 200ms ease, transform 160ms var(--ease), opacity 300ms ease, visibility 0s 300ms; }
+.film-play:focus-visible, .film-b:focus-visible, .film-track:focus-visible, .film-pt:focus-visible, .film-card .btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 5px var(--ocean); }
+.film-play:focus-visible { outline-offset: 3px; }
+@media (max-width: 479px) {
+  .film-play { min-height: 50px; gap: 10px; padding: 5px 16px 5px 5px; font-size: 16px; }
+  .film-disc { width: 40px; height: 40px; }
+  .film-disc svg { width: 18px; height: 18px; }
+  .film-len { padding-left: 10px; }
+}
+
+/* Paused after it started: a quiet disc in the middle. */
+.film-resume {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  background: none; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 250ms ease, visibility 0s 250ms;
+}
+.film-resume .film-disc { width: 68px; height: 68px; background: var(--ocean); color: #fff; box-shadow: 0 18px 40px -16px rgba(7, 64, 92, 0.75); }
+.film-resume .film-disc svg { width: 28px; height: 28px; margin-left: 3px; }
+.film-frame[data-state="paused"]:not([data-wait]) .film-resume { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 250ms ease, visibility 0s; }
+@media (max-width: 479px) { .film-resume .film-disc { width: 56px; height: 56px; } }
+
+/* A quiet ring while it waits for the network. */
+.film-ring {
+  position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.28); border-top-color: #fff;
+  opacity: 0; transition: opacity 200ms ease; pointer-events: none;
+  filter: drop-shadow(0 1px 3px rgba(6, 26, 36, 0.35));
+}
+.film-frame[data-wait] .film-ring { opacity: 1; animation: film-spin 0.9s linear infinite; }
+@keyframes film-spin { to { transform: rotate(360deg); } }
+html.reduce .film-frame[data-wait] .film-ring { animation: none; border-color: rgba(255, 255, 255, 0.7); }
+
+/* The end: the film's world behind the two buttons, the cover under a white
+   veil. A film that did not load: the same place, plainly. */
+.film-card { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; padding: 16px; }
+.film-end {
+  background:
+    radial-gradient(52% 60% at 50% 50%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.8) 55%, rgba(255, 255, 255, 0.66) 100%);
+}
+.film-fail { background: rgba(239, 244, 246, 0.96); }
+/* the caption file's lines, when on: the page's own type, at the top */
+.film-frame video::cue { background: rgba(255, 255, 255, 0.94); color: #17181A; font-family: var(--font); font-size: 0.9em; }
+.film-card-in { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }
+.film-end .btn-line { background: #fff; }
+/* the end's two buttons where the play button stood, so the map's pins
+   stay clear above them */
+.film-end .film-card-in { position: absolute; left: 50%; top: 62%; translate: -50% -50%; flex-wrap: nowrap; }
+@media (max-width: 767px), (max-height: 520px) { .film-end .film-card-in { top: 76%; } }
+.film-fail p { flex-basis: 100%; text-align: center; font-size: 18px; font-weight: 500; color: var(--ink); }
+@media (max-width: 479px) {
+  .film-card .btn-lg { min-height: 46px; padding: 0 18px; font-size: 15.5px; }
+  .film-card-in { gap: 10px; }
+}
+@media (max-width: 374px) { .film-card .btn-lg { padding: 0 15px; font-size: 15px; } .film-card-in { gap: 8px; } }
+
+/* ---------------------------------------------------------- the controls
+   A strip under the picture, part of the player's box: the bar of eight
+   parts along its top, the buttons under it. Not there on arrival; with the
+   first press of play the box grows downwards by its height and it stays
+   while the film is in the page. In full screen it lies at the foot and
+   goes after 2.5 s without movement while playing. White while the lights
+   are up; with the lights down it goes dark, so the picture is the one
+   bright thing. */
+.film-ui {
+  --s-bg: #fff; --s-ink: var(--ink); --s-mute: var(--ink-3); --s-seg: rgba(23, 52, 66, 0.13); --s-on: rgba(12, 110, 149, 0.22); --s-fill: var(--ocean); --s-hi: rgba(12, 110, 149, 0.08); --s-ring: var(--ocean);
+  position: relative; z-index: 2; height: 0; padding: 0 8px;
+  background: var(--s-bg); color: var(--s-ink);
+  box-shadow: inset 0 1px 0 rgba(23, 52, 66, 0.08);
+  transition: height 520ms var(--ease), background-color 700ms var(--ease), color 700ms var(--ease), box-shadow 700ms var(--ease);
+}
+.film-frame[data-started] .film-ui { height: var(--strip); }
+.film-frame:not([data-started]) .film-ui-in { visibility: hidden; }
+.film-ui-in { display: flex; flex-direction: column; height: var(--strip); }
+html.film-dim .film-ui {
+  --s-bg: #0D2834; --s-ink: rgba(255, 255, 255, 0.94); --s-mute: rgba(255, 255, 255, 0.6); --s-seg: rgba(255, 255, 255, 0.16); --s-on: rgba(63, 184, 207, 0.28); --s-fill: var(--cyan); --s-hi: rgba(255, 255, 255, 0.08); --s-ring: var(--cyan);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.film-track { position: relative; flex: none; height: 14px; margin: 0 6px; cursor: pointer; touch-action: none; display: flex; align-items: flex-end; }
+.film-segs { display: flex; gap: 3px; width: 100%; height: 6px; transform-origin: 50% 100%; transform: scaleY(0.67); transition: transform 150ms ease; }
+.film-seg { position: relative; flex: 1 1 0; min-width: 4px; border-radius: 2px; overflow: hidden; background: var(--s-seg); transition: background-color 700ms var(--ease); }
+.film-seg i { position: absolute; inset: 0; background: var(--s-fill); transform-origin: 0 50%; transform: scaleX(0); transition: background-color 700ms var(--ease); }
+.film-seg.on { background: var(--s-on); }
+.film-track:hover .film-segs, .film-track.tip .film-segs, .film-track:focus-visible .film-segs { transform: none; }
+.film-tip {
+  position: absolute; bottom: 22px; left: 0; translate: -50% 0;
+  padding: 7px 11px; border-radius: 9px; background: var(--ink); color: #fff;
+  font: 600 13.5px/1.1 var(--font); white-space: nowrap; letter-spacing: -0.005em;
+  box-shadow: 0 8px 20px -8px rgba(5, 22, 31, 0.55);
+  opacity: 0; transition: opacity 150ms ease; pointer-events: none;
+}
+.film-track.tip .film-tip { opacity: 1; }
+
+.film-row { flex: 1; display: flex; align-items: center; gap: 2px; min-height: 0; }
+.film-b {
+  display: grid; place-items: center; width: 40px; height: 36px; padding: 0; border: 0; border-radius: 9px; cursor: pointer;
+  background: transparent; color: var(--s-ink); flex: none;
+  transition: background-color 150ms ease, color 700ms var(--ease);
+}
+.film-b svg { width: 22px; height: 22px; }
+.film-b[data-c="play"] { color: var(--s-fill); }
+.film-b[data-c="play"] svg { width: 25px; height: 25px; }
+.film-b[data-c="cc"][aria-pressed="false"] { color: var(--s-mute); }
+.film-b[data-c="cc"][aria-pressed="true"] { color: var(--s-fill); }
+@media (hover: hover) and (pointer: fine) { .film-b:hover { background: var(--s-hi); } }
+.film-speed { width: auto; min-width: 48px; padding: 0 8px; font: 600 14.5px/1 var(--font); font-variant-numeric: tabular-nums; }
+.film-time { padding: 0 8px 0 4px; font: 500 14.5px/1 var(--font); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--s-ink); transition: color 700ms var(--ease); }
+.film-part {
+  min-width: 0; padding-left: 12px; border-left: 1px solid var(--s-seg);
+  font: 500 14.5px/1.2 var(--font); color: var(--s-fill);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: color 700ms var(--ease), border-color 700ms var(--ease);
+}
+.film-gap { flex: 1; }
+.film-play:focus-visible, .film-resume:focus-visible { outline-color: #fff; }
+.film-ui .film-b:focus-visible, .film-ui .film-track:focus-visible { outline: 2px solid var(--s-ring); outline-offset: 0; box-shadow: none; }
+/* a phone: every target 44 px */
+@media (max-width: 767px), (pointer: coarse) {
+  .film-ui { padding: 0 4px; }
+  .film-track { height: 12px; margin: 0 10px; }
+  /* a touch reaches the bar from a little above it too, never seen */
+  .film-track::before { content: ""; position: absolute; left: -6px; right: -6px; top: -8px; bottom: -6px; }
+  .film-b { width: 44px; height: 44px; border-radius: 10px; }
+}
+@media (max-width: 559px) {
+  .film-part { display: none; }
+  .film-time { font-size: 13.5px; }
+  .film-speed { min-width: 44px; font-size: 13.5px; }
+}
+/* Full screen: the strip lies at the foot, a white card over the picture,
+   and goes after 2.5 s without movement while playing. */
+.film-frame.is-full .film-ui, .film-frame.is-big .film-ui {
+  position: absolute; left: 50%; bottom: 24px; width: min(960px, 100% - 48px); height: var(--strip); translate: -50% 0;
+  border-radius: 14px; padding: 0 8px;
+  box-shadow: 0 0 0 1px rgba(23, 52, 66, 0.08), 0 14px 34px -14px rgba(10, 40, 56, 0.45);
+  transition: opacity 260ms ease, translate 260ms var(--ease), visibility 0s 0s;
+}
+.film-frame.is-full[data-idle] .film-ui, .film-frame.is-big[data-idle] .film-ui { opacity: 0; translate: -50% 8px; visibility: hidden; transition: opacity 400ms ease, translate 400ms var(--ease), visibility 0s 400ms; }
+
+/* A phone held sideways, while the film plays or is paused after playing:
+   the player over the whole screen on the plain dark (dvh, so the
+   browser's own bars cut nothing off), the picture as large as fits, the
+   strip over its foot as wide as the picture. Its place in the page held. */
+.film-frame.is-big {
+  position: fixed; left: 0; top: 0; z-index: 60; width: 100vw; height: 100vh; height: 100dvh;
+  border-radius: 0; background: #071C25; box-shadow: none; transform: none; transition: none; touch-action: none;
+}
+html.film-dim .film-frame.is-big { z-index: 60; box-shadow: none; transition: none; }
+.film-frame.is-big video { height: 100%; aspect-ratio: auto; }
+.film-frame.is-big .film-pic { bottom: 0; aspect-ratio: auto; }
+.film-frame.is-big .film-ui { bottom: 10px; width: min(100% - 24px, (100dvh * 1.7778) - 24px); }
+.film-frame.is-big[data-idle] { cursor: none; }
+html.film-big { overflow: hidden; }
+.film-hold { display: block; }
+
+/* --------------------------------------------------------- the parts
+   One line under the player on a laptop; a row that slides on a phone. The
+   part that plays is marked; how much of each was seen fills a line under
+   its still. Each part a small white card of the film's own kind. */
+.film-parts { position: relative; z-index: 1; transition: z-index 0s 700ms; margin-top: 16px; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; }
+.film-pt {
+  display: flex; flex-direction: column; gap: 7px; width: 100%; height: 100%; min-height: 44px; padding: 5px 5px 9px; border: 0;
+  background: #fff; text-align: left; cursor: pointer; color: var(--ink-2);
+  font: 500 13.5px/1.25 var(--font); letter-spacing: -0.004em;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px rgba(23, 52, 66, 0.08), 0 1px 2px rgba(23, 40, 52, 0.06), 0 10px 22px -16px rgba(14, 44, 60, 0.35);
+  transition: box-shadow 200ms ease, color 200ms ease, transform 160ms var(--ease), background-color 700ms var(--ease);
+}
+.film-parts li { display: flex; }
+.film-still {
+  position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden;
+  background: #EEF3F5; box-shadow: 0 0 0 1px rgba(23, 52, 66, 0.08);
+  transition: box-shadow 200ms ease, background-color 700ms var(--ease);
+}
+.film-still img { width: 100%; height: 100%; object-fit: cover; transition: opacity 700ms var(--ease); }
+.film-got { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(23, 52, 66, 0.10); }
+.film-got b { position: absolute; inset: 0; background: var(--ocean); transform-origin: 0 50%; transform: scaleX(0); transition: transform 300ms linear, background-color 700ms var(--ease); }
+.film-pt:not(.seen):not([aria-current]) .film-got { opacity: 0; }
+.film-pt[aria-current] .film-got, .film-pt.seen .film-got { opacity: 1; }
+.film-pn { padding: 0 2px; text-wrap: balance; }
+.film-pt[aria-current] { color: var(--ocean); box-shadow: 0 0 0 2px var(--ocean), 0 12px 24px -14px rgba(7, 64, 92, 0.6); }
+.film-pt[aria-current] .film-pn { font-weight: 600; }
+.film-pt.seen:not([aria-current]) { color: var(--ink-3); }
+.film-pt.seen:not([aria-current]) .film-still img { opacity: 0.72; }
+.film-pt:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .film-pt:hover { color: var(--ink); box-shadow: 0 0 0 1px var(--cyan), 0 12px 24px -14px rgba(7, 64, 92, 0.45); }
+  .film-pt[aria-current]:hover { color: var(--ocean); box-shadow: 0 0 0 2px var(--ocean), 0 12px 24px -14px rgba(7, 64, 92, 0.6); }
+}
+/* under 1024 px the eight would be too small in one line: a row that slides,
+   out to the screen's edges */
+@media (max-width: 1023px) {
+  .film-parts {
+    --bleed: calc((100vw - var(--pw)) / 2);
+    display: flex; gap: 10px; margin: 12px calc(-1 * var(--bleed)) 0; padding: 4px var(--bleed) 12px; overflow-x: auto;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--bleed); scrollbar-width: none; overscroll-behavior-x: contain;
+  }
+  .film-parts::-webkit-scrollbar { display: none; }
+  .film-parts li { flex: none; width: 148px; scroll-snap-align: start; }
+}
+@media (max-width: 767px) { .film-parts li { width: 140px; } }
+
+/* ---------------------------------------------------------- the lights
+   While the film plays and is in view: the page goes to one deep, even
+   ocean dark in 700 ms. The nav and the three lines fade to nothing (still
+   read by a screen reader); the film's light and its slab go, the drawn
+   company stays as a faint silhouette; the player steps forward (on a phone
+   to the screen's full width); the parts stay readable on the dark, "Skip
+   to the times" in white. Up again on pause, at the end, at the times. */
+.film-dark {
+  position: fixed; inset: 0; z-index: 45; pointer-events: none;
+  background: #071C25;
+  opacity: 0; visibility: hidden;
+  transition: opacity 700ms var(--ease), visibility 0s 700ms;
+}
+html.film-dim .film-dark { opacity: 0.95; visibility: visible; transition: opacity 700ms var(--ease), visibility 0s; }
+/* (the bar stands above the film at all times: while the dark is down it is
+   not seen, and as the lights come up the film is already under it) */
+.demo-nav { z-index: 47; transition: background-color 200ms ease, box-shadow 200ms ease, opacity 700ms var(--ease); }
+.film-fit, .film-h, .film-sub, .step-time .col-time { transition: opacity 700ms var(--ease); }
+html.film-dim .demo-nav, html.film-dim .film-fit, html.film-dim .film-h, html.film-dim .film-sub, html.film-dim .step-time .col-time { opacity: 0; }
+/* (and nothing that is not seen can be pressed) */
+html.film-dim .demo-nav, html.film-dim .step-time .col-time { pointer-events: none; }
+html.film-dim .film-world::before, html.film-dim .film-slab { opacity: 0; }
+html.film-dim .film .video-skip { color: #fff; }
+/* above the dark only while it is down (and until it has gone): with the
+   lights up they stay under the nav as the page scrolls */
+html.film-dim .film-frame, html.film-dim .film-parts, html.film-dim .film .video-skip { z-index: 46; transition-delay: 0s; }
+html.film-dim .film-frame { transition: box-shadow 700ms var(--ease), transform 700ms var(--ease), border-radius 700ms var(--ease), z-index 0s; }
+html.film-dim .film .video-skip { transition: color 700ms var(--ease), z-index 0s; }
+
+html.film-dim .film-frame:not(.is-full):not(.is-big) {
+  transform: scale(var(--grow, 1.03));
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 40px 90px -30px rgba(0, 0, 0, 0.7);
+}
+@media (max-width: 767px) { html.film-dim .film-frame:not(.is-full):not(.is-big) { border-radius: 0; } }
+
+html.film-dim .film-pt { background: rgba(255, 255, 255, 0); box-shadow: none; color: rgba(255, 255, 255, 0.75); }
+html.film-dim .film-still { background: rgba(255, 255, 255, 0.04); box-shadow: none; }
+html.film-dim .film-still img { opacity: 0.5; }
+html.film-dim .film-got { background: rgba(255, 255, 255, 0.16); }
+html.film-dim .film-got b { background: var(--cyan); }
+html.film-dim .film-pt.seen:not([aria-current]) { color: rgba(255, 255, 255, 0.75); }
+html.film-dim .film-pt.seen:not([aria-current]) .film-still img { opacity: 0.4; }
+html.film-dim .film-pt[aria-current] { color: #fff; box-shadow: 0 0 0 1.5px rgba(63, 184, 207, 0.85); }
+html.film-dim .film-pt[aria-current] .film-still img { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  html.film-dim .film-pt:hover { color: #fff; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35); }
+  html.film-dim .film-pt[aria-current]:hover { color: #fff; box-shadow: 0 0 0 1.5px rgba(63, 184, 207, 0.85); }
+}
+
+html.reduce .film-dark, html.reduce .film-frame, html.reduce .film-cover, html.reduce .film-ui, html.reduce .film-play,
+html.reduce .demo-nav, html.reduce .film-fit, html.reduce .film-h, html.reduce .film-sub, html.reduce .step-time .col-time, html.reduce .film-world::before, html.reduce .film-slab,
+html.reduce .film .video-skip, html.reduce .film-pt, html.reduce .film-still, html.reduce .film-still img, html.reduce .film-seg, html.reduce .film-b, html.reduce .film-time, html.reduce .film-part { transition: none; }
+
+/* "Pick a time" at a phone's foot, quiet: not there on arrival (the
+   calendar's heading is on the first screen); it comes when that heading
+   is out of view or while the film plays, and goes when the calendar is in
+   view. White on the page, white words in a thin light line on the dark. */
+.film-pick { display: none; }
+@media (max-width: 767px) {
+  .film-pick {
+    position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 48;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 18px 0 22px;
+    border: 0; border-radius: 999px; cursor: pointer; white-space: nowrap;
+    background: #fff; color: var(--ocean); font: 600 16px/1 var(--font); letter-spacing: -0.006em;
+    box-shadow: 0 0 0 1px rgba(23, 52, 66, 0.12), 0 2px 4px rgba(23, 40, 52, 0.06), 0 14px 30px -14px rgba(14, 44, 60, 0.4);
+    transform: translate(-50%, calc(100% + 40px)); visibility: hidden;
+    transition: transform 420ms var(--ease), visibility 0s 420ms, background-color 700ms var(--ease), color 700ms var(--ease), box-shadow 700ms var(--ease);
+  }
+  .film-pick svg { width: 18px; height: 18px; }
+  .film-pick.on { transform: translate(-50%, 0); visibility: visible; transition: transform 420ms var(--ease), visibility 0s, background-color 700ms var(--ease), color 700ms var(--ease), box-shadow 700ms var(--ease); }
+  .film-pick:focus-visible { outline: 2px solid var(--ocean); outline-offset: 3px; }
+  html.film-dim .film-pick { background: #0D2834; color: #fff; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.42); }
+  html.film-dim .film-pick:focus-visible { outline-color: #fff; }
+  html.reduce .film-pick { transition: none; }
+}
+
+/* ------------------------------------------- the light at the calendar
+   Under the film's stage one calm, pale ocean light where the calendar's
+   card stands: it comes in and goes out over hundreds of pixels, with no
+   band to be seen; gone with the lights down. */
+.step-time:has(.film:not([hidden]))::before {
+  content: ""; position: absolute; left: 0; right: 0; z-index: -1; pointer-events: none;
+  top: var(--floor-top, 900px); bottom: calc(-1 * clamp(48px, 8svh, 88px));
+  background: radial-gradient(70% 50% at 50% 46%,
+    rgba(222, 236, 243, 0.95) 0%, rgba(223, 237, 243, 0.88) 18%, rgba(226, 238, 243, 0.7) 38%,
+    rgba(230, 239, 243, 0.45) 58%, rgba(233, 240, 242, 0.2) 78%, rgba(236, 241, 242, 0) 100%);
+  transition: opacity 700ms var(--ease);
+}
+html.film-dim .step-time::before { opacity: 0; }
+html.reduce .step-time::before { transition: none; }
+.step-time:has(.film:not([hidden])) .cal-area {
+  box-shadow: inset 0 0 0 1px rgba(23, 52, 66, 0.10), 0 30px 64px -34px rgba(14, 44, 60, 0.38);
+}
