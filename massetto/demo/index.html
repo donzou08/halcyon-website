@@ -27,11 +27,13 @@
 <link rel="stylesheet" href="/massetto/css/base.css">
 <link rel="stylesheet" href="/massetto/css/sections/01-nav.css">
 <link rel="stylesheet" href="/massetto/css/demo.css">
+<link rel="stylesheet" href="/massetto/css/book.css">
 <!-- settings.js and demo.js run first and only mark <html>; demo.js's work
      waits for DOMContentLoaded. GSAP core is here for the mark alone. -->
 <script src="/massetto/demo/settings.js"></script>
 <script src="/massetto/js/demo.js"></script>
 <script defer src="/massetto/vendor/gsap.min.js"></script>
+<script defer src="/massetto/js/company.js"></script>
 <script defer src="/massetto/assets/shared/mark.js"></script>
 <!-- Meta's pixel and Microsoft Clarity (7 Dec 2026): js/pixel.js says what
      each sends; demo.js tells it each step and each thing it counts. Every
@@ -58,46 +60,83 @@
   <p class="visually-hidden" aria-live="polite" data-live></p>
 
   <!-- 1. See it first (#start, the page's default). The only step without
-       JavaScript. -->
+       JavaScript. Since 15 Dec 2026 (his word: "Make it wayyy better and
+       enticing"): the words and the button beside a living flooring company
+       (js/company.js, drawn from tools/company/ into data-live-slot), the
+       three things of the call as pictures of the app, the price in a card
+       of its own. The same company stands beside the questions and is drawn
+       there from the answers. -->
   <section class="step step-start" data-step="start" aria-labelledby="start-h">
-    <div class="col col-start">
-      <p class="kicker" data-part>Book a demo</p>
-      <h1 class="start-h" id="start-h" tabindex="-1" data-part><span class="w">See</span> <span class="w">Massetto</span> <span class="w">run</span> <span class="w">a</span> <span class="w key">whole</span> <span class="w key">flooring</span> <span class="w"><span class="key">company</span>,</span> <span class="w">live.</span></h1>
-      <p class="start-sub" data-part data-rise>On a call with us, we show you the app working on our sample company.</p>
+    <div class="live-slot" data-live-slot><noscript><img class="live-still" src="/massetto/assets/img/book-still-1100.webp" width="1100" height="741" alt="A drawing of a flooring company at work: the godown and its van, sites with a tick over each, a machine grinding, and a coat being laid."></noscript></div>
+    <div class="hero">
+      <div class="hero-say">
+        <p class="kicker" data-part>Book a demo</p>
+        <h1 class="start-h" id="start-h" tabindex="-1" data-part><span class="w">See</span> <span class="w">Massetto</span> <span class="w">run</span> <span class="w">a</span> <span class="w key">whole</span> <span class="w key">flooring</span> <span class="w"><span class="key">company</span>,</span> <span class="w">live.</span></h1>
+        <p class="start-sub" data-part data-rise>On a call with us, we show you the app working on our sample company.</p>
+        <div class="actions" data-part data-rise>
+          <a class="btn btn-primary btn-lg btn-go js-only" href="#q1" data-go="q1">Book my demo</a>
+          <noscript><p class="nojs">The questions and the calendar need JavaScript, which is off in this browser. Turn it on to book, or open the sample company now.</p></noscript>
+          <span class="with-note">
+            <a class="btn btn-line btn-lg" href="https://massetto-sample.vercel.app" target="_blank" rel="noopener" data-sample>Open the sample company</a>
+            <span class="note">No sign-up</span>
+          </span>
+        </div>
+        <p class="start-first" data-part data-rise>First, tell us about your firm, so the call is about your sites.</p>
+        <!-- The words about the call stand here and in step 9 only, each
+             once: they change when the video's script is rewritten. -->
+        <ol class="start-list" data-part data-rise>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="#tick"/></svg><span>A quick meeting, online.</span></li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="#tick"/></svg><span>You get your plan and price in writing.</span></li>
+        </ol>
+      </div>
+    </div>
 
-      <!-- The words about the call stand here and in step 9 only, each once:
-           they change when the video's script is rewritten. -->
-      <ol class="start-list">
-        <li data-part data-rise>
-          <svg class="glyph" viewBox="0 0 48 44" aria-hidden="true" focusable="false"><use href="#c1"/></svg>
-          <span>A quick meeting, online.</span>
+    <div class="shows">
+      <h2 class="shows-h">Three things you will see on the call.</h2>
+      <p class="shows-lead">We show you a quotation by system and thickness, a site coat by coat, and machines and supervisors on one map.</p>
+      <ol class="show-cards">
+        <li class="show show-quote">
+          <h3>A quotation by system and&nbsp;thickness</h3>
+          <p>The app makes it from your own rate card, in your own format.</p>
+          <div class="show-pic"><picture>
+            <source type="image/avif" srcset="/massetto/assets/img/book-systems-480.avif 480w, /massetto/assets/img/book-systems-780.avif 780w, /massetto/assets/img/book-systems-1170.avif 1170w" sizes="(min-width: 1024px) 26vw, (min-width: 640px) 40vw, 80vw">
+            <img class="pic-back" src="/massetto/assets/img/book-systems-780.webp" srcset="/massetto/assets/img/book-systems-480.webp 480w, /massetto/assets/img/book-systems-780.webp 780w, /massetto/assets/img/book-systems-1170.webp 1170w" sizes="(min-width: 1024px) 26vw, (min-width: 640px) 40vw, 80vw" width="1170" height="1640" loading="lazy" decoding="async" alt="In the app, the systems with their thickness and their rate per square metre: 300 micron and 500 micron epoxy coating, 1 mm epoxy self levelling, and 2 mm epoxy self levelling picked.">
+          </picture><picture>
+            <source type="image/avif" srcset="/massetto/assets/img/book-totals-440.avif 440w, /massetto/assets/img/book-totals-720.avif 720w, /massetto/assets/img/book-totals-1068.avif 1068w" sizes="(min-width: 1024px) 26vw, (min-width: 640px) 40vw, 80vw">
+            <img class="pic-front" src="/massetto/assets/img/book-totals-720.webp" srcset="/massetto/assets/img/book-totals-440.webp 440w, /massetto/assets/img/book-totals-720.webp 720w, /massetto/assets/img/book-totals-1068.webp 1068w" sizes="(min-width: 1024px) 26vw, (min-width: 640px) 40vw, 80vw" width="1068" height="608" loading="lazy" decoding="async" alt="The same quotation's total, the tax worked out.">
+          </picture></div>
         </li>
-        <li data-part data-rise>
-          <svg class="glyph" viewBox="0 0 48 44" aria-hidden="true" focusable="false"><use href="#c1"/><use href="#c2"/></svg>
-          <span>We show you a quotation by system and thickness, a site coat by coat, and machines and supervisors on one map.</span>
+        <li class="show show-coats">
+          <h3>A site, <br>coat by&nbsp;coat</h3>
+          <p>How much of each coat is laid, from the supervisor's own report.</p>
+          <div class="show-pic"><picture>
+            <source type="image/avif" srcset="/massetto/assets/img/book-layers-480.avif 480w, /massetto/assets/img/book-layers-780.avif 780w, /massetto/assets/img/book-layers-1068.avif 1068w" sizes="(min-width: 1024px) 26vw, (min-width: 640px) 40vw, 80vw">
+            <img class="pic-one" src="/massetto/assets/img/book-layers-780.webp" srcset="/massetto/assets/img/book-layers-480.webp 480w, /massetto/assets/img/book-layers-780.webp 780w, /massetto/assets/img/book-layers-1068.webp 1068w" sizes="(min-width: 1024px) 26vw, (min-width: 640px) 40vw, 80vw" width="1068" height="1359" loading="lazy" decoding="async" alt="A site's coats in the app: surface preparation done, primer and body coat at 100%, and the top coat at 70%, 1,330 of 1,900 sqm laid.">
+          </picture></div>
         </li>
-        <li data-part data-rise>
-          <svg class="glyph" viewBox="0 0 48 44" aria-hidden="true" focusable="false"><use href="#c1"/><use href="#c2"/><use href="#c3"/></svg>
-          <span>You get your plan and price in writing.</span>
+        <li class="show show-map">
+          <h3>Machines and supervisors on one&nbsp;map</h3>
+          <p>Which site each supervisor and each machine is at, seen from your office.</p>
+          <div class="show-pic"><picture>
+            <source type="image/avif" srcset="/massetto/assets/img/book-map-480.avif 480w, /massetto/assets/img/book-map-840.avif 840w, /massetto/assets/img/book-map-1260.avif 1260w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw">
+            <img class="pic-map" src="/massetto/assets/img/book-map-840.webp" srcset="/massetto/assets/img/book-map-480.webp 480w, /massetto/assets/img/book-map-840.webp 840w, /massetto/assets/img/book-map-1260.webp 1260w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw" width="1260" height="1545" loading="lazy" decoding="async" alt="The app's map of the south: the sites with the machines and the supervisors at each, and a shot blaster in transit between two places since today.">
+          </picture></div>
+          <p class="show-credit">Map tiles: OpenFreeMap, OpenMapTiles, data from OpenStreetMap.</p>
         </li>
       </ol>
-      <!-- The price, as information (words of 19 Nov, approved 27 Nov
-           2026: here and nowhere else; "your sites" ruled 27 Nov 2026).
-           The figures come from settings.js; "15" is LARGE_SITES less one,
-           which the sweep checks. -->
-      <div class="start-price js-only" data-part data-rise>
-        <p class="price-main">Rs <span data-money="PRICE_MONTH"></span> a month for your whole company: your sites, your warehouse, your office and every person. No fee per person.</p>
+    </div>
+
+    <!-- The price, as information (words of 19 Nov, approved 27 Nov
+         2026: here and nowhere else; "your sites" ruled 27 Nov 2026).
+         The figures come from settings.js; "15" is LARGE_SITES less one,
+         which the sweep checks. -->
+    <div class="start-price js-only">
+      <div class="price-say">
+        <p class="price-main"><span class="price-fig">Rs <span data-money="PRICE_MONTH"></span> a month</span> for your whole company: your sites, your warehouse, your office and every person. No fee per person.</p>
         <p class="price-more">Rs <span data-money="PRICE_MONTH_LARGE"></span> a month for a company with more than <span data-large-above>15</span> sites. Setup, once: Rs <span data-money="PRICE_SETUP"></span>.</p>
+        <a class="btn btn-primary btn-lg btn-go" href="#q1" data-go="q1">Book my demo</a>
       </div>
-      <p class="start-first" data-part data-rise>First, tell us about your firm, so the call is about your sites.</p>
-      <div class="actions" data-part data-rise>
-        <a class="btn btn-primary btn-lg js-only" href="#q1" data-go="q1">Book my demo</a>
-        <noscript><p class="nojs">The questions and the calendar need JavaScript, which is off in this browser. Turn it on to book, or open the sample company now.</p></noscript>
-        <span class="with-note">
-          <a class="btn btn-line btn-lg" href="https://massetto-sample.vercel.app" target="_blank" rel="noopener" data-sample>Open the sample company</a>
-          <span class="note">No sign-up</span>
-        </span>
-      </div>
+      <div class="price-art" data-live-tile aria-hidden="true"></div>
     </div>
   </section>
 
@@ -106,6 +145,7 @@
        turnover. One tap each, but question 4, where several rows may be
        ticked, then Next. -->
   <section class="step step-q" data-step="q1" aria-labelledby="q1-h" hidden>
+    <div class="live-slot" data-live-slot></div>
     <div class="col col-q">
       <div class="qcard">
         <div class="q-top"><a class="q-back" href="#start" data-back>Back</a><p class="q-count" aria-hidden="true">About your firm, 1 of 5</p></div>
@@ -122,6 +162,7 @@
   </section>
 
   <section class="step step-q" data-step="q2" aria-labelledby="q2-h" hidden>
+    <div class="live-slot" data-live-slot></div>
     <div class="col col-q">
       <div class="qcard">
         <div class="q-top"><a class="q-back" href="#q1" data-back>Back</a><p class="q-count" aria-hidden="true">About your firm, 2 of 5</p></div>
@@ -139,6 +180,7 @@
   </section>
 
   <section class="step step-q" data-step="q3" aria-labelledby="q3-h" hidden>
+    <div class="live-slot" data-live-slot></div>
     <div class="col col-q">
       <div class="qcard">
         <div class="q-top"><a class="q-back" href="#q2" data-back>Back</a><p class="q-count" aria-hidden="true">About your firm, 3 of 5</p></div>
@@ -160,6 +202,7 @@
        "None of these" clears the others, and the other way round. It turns
        nobody away: its ticks go into the answers line, for the call. -->
   <section class="step step-q" data-step="q4" aria-labelledby="q4-h" hidden>
+    <div class="live-slot" data-live-slot></div>
     <div class="col col-q">
       <div class="qcard">
         <div class="q-top"><a class="q-back" href="#q3" data-back>Back</a><p class="q-count" aria-hidden="true">About your firm, 4 of 5</p></div>
@@ -186,6 +229,7 @@
        crore" turns a firm away. The typed words go into the answers line,
        as plain text, at most 40 characters, and nowhere else. -->
   <section class="step step-q" data-step="q5" aria-labelledby="q5-h" hidden>
+    <div class="live-slot" data-live-slot></div>
     <div class="col col-q">
       <div class="qcard">
         <div class="q-top"><a class="q-back" href="#q4" data-back>Back</a><p class="q-count" aria-hidden="true">About your firm, 5 of 5</p></div>
@@ -216,7 +260,8 @@
        or densifier only: software built to order. Then the supervisor's
        checklist (the offer, shown only while the store and the checklist
        are both set) and "Change my answers". -->
-  <section class="step step-close" data-step="close" aria-labelledby="close-h" hidden>
+  <section class="step step-card step-close" data-step="close" aria-labelledby="close-h" hidden>
+    <div class="live-slot" data-live-slot></div>
     <div class="col col-form">
       <div data-close="small" hidden>
         <h1 class="t-h" tabindex="-1" data-part>For a firm your size, we have two smaller apps.</h1>
@@ -293,7 +338,8 @@
        the firm?" above the fields. Kept in memory only in the page; sent to
        the store once, on "See the times", when the store is set. The notice
        about their details stands above the button (ruled 27 Nov 2026). -->
-  <section class="step step-you" data-step="you" aria-labelledby="you-h" hidden>
+  <section class="step step-card step-you" data-step="you" aria-labelledby="you-h" hidden>
+    <div class="live-slot" data-live-slot></div>
     <div class="col col-form">
       <h1 class="t-h" id="you-h" tabindex="-1" data-part>Where should we send the invite?</h1>
       <p class="t-lead" data-part>The meeting link goes to your email.</p>
@@ -353,7 +399,8 @@
        store and the checklist are both set. Name and number, the firm if
        they like; the entry is sent and the checklist downloads at once,
        inside the visitor's own tap; a failed send changes nothing. -->
-  <section class="step step-list" data-step="list" aria-labelledby="list-h" hidden>
+  <section class="step step-card step-list" data-step="list" aria-labelledby="list-h" hidden>
+    <div class="live-slot" data-live-slot></div>
     <div class="col col-form">
       <p class="t-back" data-part><a href="#close" data-back>Back</a></p>
       <h1 class="t-h" id="list-h" tabindex="-1" data-part>Your supervisor's checklist.</h1>
@@ -444,7 +491,8 @@
   </section>
 
   <!-- 9. Booked (#booked). -->
-  <section class="step step-booked" data-step="booked" aria-labelledby="booked-h" hidden>
+  <section class="step step-card step-booked" data-step="booked" aria-labelledby="booked-h" hidden>
+    <div class="live-slot" data-live-slot></div>
     <div class="col col-text">
       <h1 class="t-h" id="booked-h" tabindex="-1" data-part>You are booked.</h1>
       <!-- The words about the call, as in step 1: each once, here. -->
@@ -489,13 +537,10 @@
   <p class="foot-links"><a href="/massetto/privacy">Privacy</a></p>
 </footer>
 
-<!-- The product page's coat glyphs (#c1 to #c3 of index.html), for the
-     three lines of step 1 and the sales video's skip button only. -->
+<!-- The small tick of step 1's two lines. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
-    <g id="c1"><polygon points="24,25 44,33.5 24,42 4,33.5" fill="#D89B3C" fill-opacity="0.75"/><polygon points="4,33.5 24,42 24,44 4,35.5" fill="#B07A2A"/><polygon points="24,42 44,33.5 44,35.5 24,44" fill="#9C6B24"/></g>
-    <g id="c2"><polygon points="24,18 44,26.5 24,35 4,26.5" fill="#8F8B82"/><polygon points="4,26.5 24,35 24,37 4,28.5" fill="#7D7970"/><polygon points="24,35 44,26.5 44,28.5 24,37" fill="#6C6861"/></g>
-    <g id="c3"><polygon points="24,11 44,19.5 24,28 4,19.5" fill="#9DA3A6"/><polygon points="4,19.5 24,28 24,30 4,21.5" fill="#878D90"/><polygon points="24,28 44,19.5 44,21.5 24,30" fill="#767C7F"/></g>
+    <g id="tick"><circle cx="10" cy="10" r="10" fill="#0C6E95"/><path d="M5.8 10.3l2.9 2.9 5.6-6" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g>
   </defs>
 </svg>
 </body>

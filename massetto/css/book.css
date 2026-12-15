@@ -1,0 +1,292 @@
+/* The first screen and the questions of "Book a demo", made again on 15 Dec
+   2026 (his word on the old one: "This page looks horrible. Make it wayyy
+   better and enticing"). Read after demo.css, which keeps the parts both
+   share (the rows, the fields, the calendar). One world on every step: the
+   words or the question at the left, the living flooring company
+   (js/company.js) at the right, in the same place from the first screen to
+   the details, so it never jumps. On a phone it stands under the words on
+   the first screen and as a strip over each question. */
+
+:root {
+  --wide: min(2040px, 100vw - 2 * var(--gutter));
+  --live-h: calc(100svh - var(--nav-h));
+  --pad: clamp(20px, 7.8svh, 64px);
+  --at: 0.41;
+}
+@media (min-width: 1280px) { :root { --at: 0.385; } }
+@media (min-width: 1024px) { :root { --gutter: clamp(40px, 4.2vw, 96px); } }
+.demo-nav .nav-bar { width: var(--wide); }
+.demo { overflow-x: clip; }
+
+/* the world's light behind every step but the film's, which has its own */
+.demo::before {
+  content: ""; position: absolute; inset: calc(-1 * var(--nav-h)) 0 auto; height: max(100svh, 760px); z-index: -1; pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent);
+  background:
+    radial-gradient(46vw 60svh at 74% 46%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 100%),
+    radial-gradient(64vw 84svh at 78% 44%, #D5E7EE 0%, rgba(213, 231, 238, 0.62) 42%, rgba(244, 243, 240, 0) 100%);
+}
+.demo:has([data-step="time"]:not([hidden]))::before { content: none; }
+.demo { isolation: isolate; }
+
+/* ------------------------------------------------- the living company */
+.live { position: absolute; inset: 0; pointer-events: none; }
+.live canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fact {
+  position: absolute; opacity: 0; will-change: transform, opacity;
+  display: flex; align-items: center; gap: 0.75em; padding: 0.72em 1.1em 0.72em 0.78em;
+  background: rgba(255, 255, 255, 0.96); border-radius: 1.15em;
+  box-shadow: 0 0 0 1px rgba(11, 34, 48, 0.06), 0 1px 2px rgba(11, 34, 48, 0.08), 0 1.5em 3em -1em rgba(6, 40, 56, 0.34);
+  font-size: clamp(12.5px, 0.9vw, 19px); line-height: 1.36; color: var(--ink-2); letter-spacing: -0.005em; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.fact strong { display: block; font-size: 1.1em; line-height: 1.3; font-weight: 650; letter-spacing: -0.014em; color: var(--ink); }
+.fact .pin { flex: none; display: grid; place-items: center; width: 2.7em; height: 2.7em; border-radius: 50%; font-size: 1em; font-weight: 700; letter-spacing: -0.01em; }
+.fact .pin-ok { background: #E3F4EC; color: #14694A; box-shadow: inset 0 0 0 0.17em #2E9A6E; }
+.fact .pin svg { width: 1.5em; height: 1.5em; fill: currentColor; }
+.fact .pin-sq { border-radius: 0.8em; background: linear-gradient(160deg, #1385B0, #0A5C7E); color: #fff; font-size: 1.08em; width: 2.5em; height: 2.5em; }
+.fact .pin-no { background: #FDE9E5; color: #A9321E; box-shadow: inset 0 0 0 0.17em #E8694F; font-size: 1.12em; width: 2.4em; height: 2.4em; }
+.fact em { display: inline-block; width: 0.55em; height: 0.55em; margin-right: 0.45em; border-radius: 50%; background: #2E9A6E; vertical-align: 0.05em; animation: live-dot 2.4s ease-out infinite; }
+@keyframes live-dot { 0% { box-shadow: 0 0 0 0 rgba(46, 154, 110, 0.5); } 70%, 100% { box-shadow: 0 0 0 0.6em rgba(46, 154, 110, 0); } }
+html.reduce .fact em { animation: none; }
+.fact-coat { display: block; width: 17em; padding: 0.85em 1.15em 0.9em; }
+.fact-coat > span { display: flex; justify-content: space-between; align-items: baseline; }
+.fact-coat u { font-size: 1.1em; font-weight: 650; color: var(--ink); text-decoration: none; }
+.fact-coat s { display: block; height: 0.46em; margin: 0.5em 0 0.45em; border-radius: 1em; background: #DDE7EB; overflow: hidden; text-decoration: none; }
+.fact-coat i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #0C6E95, #3FB8CF); transform: scaleX(0.47); transform-origin: 0 50%; }
+.fact-coat small { font-size: 0.94em; }
+.live:not(.is-start) .fact { visibility: hidden; }
+.live-slot { position: relative; }
+
+/* ---------------------------------------------------- the first screen */
+.kicker { color: var(--ocean); font-weight: 600; }
+.start-h { margin-top: 10px; max-width: none; width: auto; }
+.btn-go { position: relative; }
+.btn-go::after {
+  content: ""; width: 0.62em; height: 0.62em; margin-left: 0.3em; border: solid currentColor; border-width: 0.14em 0.14em 0 0;
+  transform: rotate(45deg); transition: translate 260ms var(--ease);
+}
+@media (hover: hover) and (pointer: fine) { .btn-go:hover::after { translate: 0.22em 0; } }
+.start-list { margin-top: 18px; border: 0; display: flex; flex-wrap: wrap; gap: 10px 26px; }
+.start-list li { display: inline-flex; grid-template-columns: none; align-items: center; gap: 9px; padding: 0; border: 0; font-size: 15.5px; line-height: 1.4; font-weight: 500; color: var(--ink); }
+.start-list svg { width: 20px; height: 20px; flex: none; }
+.start-list li > span { max-width: none; }
+
+@media (min-width: 1024px) {
+  .step-start, .step-q, .step-card { margin-top: calc(-1 * var(--pad)); }
+  .live-slot { position: absolute; top: 0; right: 0; height: var(--live-h); min-height: 520px; left: calc((100% - var(--wide)) / 2 + var(--wide) * var(--at)); z-index: 0; }
+  .hero { position: relative; z-index: 1; width: var(--wide); margin-inline: auto; height: var(--live-h); min-height: 520px; display: grid; align-items: center; pointer-events: none; }
+  .hero-say { width: 43%; padding-bottom: min(7svh, 60px); }
+  .hero-say > * { pointer-events: auto; }
+  .kicker { font-size: clamp(15px, 1.1vw, 24px); }
+  .start-h { font-size: min(clamp(46px, 4.5vw, 104px), 10.6svh); line-height: 1.02; letter-spacing: -0.038em; }
+  .start-sub { margin-top: min(1.5vw, 2.6svh); max-width: 27em; font-size: min(clamp(18px, 1.42vw, 32px), 3.4svh); line-height: 1.38; }
+  .step-start .actions { margin-top: min(2.3vw, 4svh); gap: clamp(12px, 0.9vw, 20px); }
+  .step-start .btn-lg { min-height: clamp(54px, 3.9vw, 88px); padding: 0 clamp(26px, 2vw, 46px); font-size: clamp(16.5px, 1.2vw, 26px); }
+  .step-start .note { font-size: clamp(13px, 0.86vw, 18px); }
+  .start-first { margin-top: min(1.5vw, 2.6svh); font-size: clamp(15.5px, 1.06vw, 23px); line-height: 1.45; }
+  .start-list { margin-top: min(1.2vw, 2svh); gap: 10px clamp(22px, 1.8vw, 40px); }
+  .start-list li { font-size: clamp(15.5px, 1.06vw, 23px); }
+  .start-list svg { width: 1.3em; height: 1.3em; }
+  .fact-machine { left: 7%; top: 10%; }
+  .fact-sup { right: 5%; top: 8%; }
+  .fact-coat { left: 9%; bottom: 9%; }
+  .fact-over { right: 4%; bottom: 6.5%; }
+}
+/* a short laptop screen: the two ticked lines stand on one row with less air */
+@media (min-width: 1024px) and (max-height: 700px) { .hero-say { padding-bottom: 14px; } .fact-machine { left: 3%; top: 9%; } .fact-sup { top: 5%; } }
+/* a big screen: the bar at the top grows with the rest */
+@media (min-width: 2160px) { :root { --nav-h: 85px; } .demo-nav .nav-bar { zoom: 1.25; width: calc(var(--wide) / 1.25); height: 68px; } }
+
+/* ------------------------------------- the three things of the call */
+.shows { width: var(--wide); margin: clamp(48px, 8svh, 110px) auto 0; }
+.shows-h { font-size: clamp(30px, 3.3vw, 76px); line-height: 1.05; letter-spacing: -0.034em; font-stretch: 103%; }
+.shows-lead { margin-top: clamp(10px, 1vw, 20px); max-width: 44em; font-size: clamp(17px, 1.3vw, 28px); line-height: 1.45; color: var(--ink-2); }
+.show-cards { margin-top: clamp(24px, 2.6vw, 56px); display: grid; gap: clamp(16px, 1.5vw, 32px); }
+.show {
+  position: relative; overflow: hidden; display: flex; flex-direction: column;
+  border-radius: clamp(22px, 1.9vw, 40px); padding: 6.8% 6.8% 0;
+  background: linear-gradient(165deg, #FFFFFF 0%, #F4F9FA 45%, #DDECF1 100%);
+  box-shadow: 0 0 0 1px rgba(11, 34, 48, 0.06), 0 1px 2px rgba(11, 34, 48, 0.05), 0 40px 80px -50px rgba(6, 40, 56, 0.4);
+}
+.show h3 { font-size: clamp(21px, 1.75vw, 38px); line-height: 1.12; letter-spacing: -0.026em; }
+.show p { margin-top: 0.6em; max-width: 30em; font-size: clamp(16px, 1.08vw, 23px); line-height: 1.45; color: var(--ink-2); }
+/* The picture's box keeps one shape at every width, and the pictures stand in
+   it by shares of that width: so what one covers of the other, and where the
+   card's foot cuts it, is the same on a phone and on a big screen. */
+.show-pic { position: relative; flex: none; margin: clamp(18px, 1.5vw, 32px) -7.87% 0; aspect-ratio: 1 / 1.183; }
+.show-map .show-pic { overflow: hidden; }
+.show-pic img { position: absolute; height: auto; max-width: none; transition: transform 700ms var(--ease); }
+/* each is a piece of the app's own screen, its corners cut round */
+.pic-back { left: 6.8%; top: 0; width: 86.4%; filter: drop-shadow(0 1px 1px rgba(11, 34, 48, 0.1)) drop-shadow(0 14px 26px rgba(6, 40, 56, 0.11)); }
+.pic-front { left: 10.2%; top: 62.3%; width: 79.6%; filter: drop-shadow(0 0 1px rgba(11, 34, 48, 0.2)) drop-shadow(0 -3px 9px rgba(6, 40, 56, 0.11)); }
+.pic-one { left: 6.8%; top: 0; width: 86.4%; filter: drop-shadow(0 1px 1px rgba(11, 34, 48, 0.1)) drop-shadow(0 14px 24px rgba(6, 40, 56, 0.15)); }
+.pic-map { inset: 0; width: 100%; height: 100% !important; object-fit: cover; object-position: 50% 45%; }
+.show .show-credit { position: absolute; right: 12px; bottom: 10px; z-index: 1; margin: 0; min-height: 0; max-width: calc(100% - 24px); padding: 3px 9px; border-radius: 12px; background: rgba(255, 255, 255, 0.86); text-align: right; font-size: clamp(10.5px, 0.6vw, 13px); line-height: 1.4; color: var(--ink-3); }
+@media (hover: hover) and (pointer: fine) {
+  .show:hover .pic-back, .show:hover .pic-one { transform: translateY(-5px); }
+  .show:hover .pic-map { transform: scale(1.035); }
+}
+html.reduce .show-pic img { transition: none; }
+@media (min-width: 1024px) { .show-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } .show h3 { min-height: 2.24em; } .show p { min-height: 2.9em; } }
+@media (min-width: 640px) and (max-width: 1023px) {
+  /* a tablet: the words beside the picture */
+  .show { display: grid; grid-template-columns: 1fr 50%; grid-template-rows: 1fr auto auto 1fr; column-gap: 5%; padding: 0 0 0 5%; }
+  .show h3 { grid-row: 2; font-size: 27px; } .show p { grid-row: 3; font-size: 18px; }
+  .show-pic { grid-column: 2; grid-row: 1 / -1; margin: 0; aspect-ratio: 1 / 1.244; } .pic-back, .pic-one { top: 4.9%; } .pic-front { top: 64.1%; }
+}
+
+/* --------------------------------------------------- the price's card */
+.start-price {
+  position: relative; overflow: hidden; width: var(--wide); margin: clamp(16px, 1.5vw, 32px) auto 0;
+  border-radius: clamp(22px, 1.9vw, 40px); background: linear-gradient(160deg, #FFFFFF 0%, #F1F7F9 50%, #D3E6ED 100%);
+  box-shadow: 0 0 0 1px rgba(11, 34, 48, 0.06), 0 1px 2px rgba(11, 34, 48, 0.05), 0 40px 80px -50px rgba(6, 40, 56, 0.4);
+}
+.price-say { position: relative; z-index: 1; padding: clamp(24px, 3vw, 68px) clamp(22px, 3vw, 68px); }
+.price-main { max-width: 34em; font-size: clamp(17px, 1.3vw, 28px); line-height: 1.5; font-weight: 500; }
+.price-fig { display: block; margin-bottom: 0.18em; font-size: clamp(38px, 4.2vw, 96px); line-height: 1.05; font-weight: 600; letter-spacing: -0.04em; font-stretch: 103%; color: var(--ink); }
+.price-more { margin-top: 0.7em; max-width: 40em; font-size: clamp(15px, 1.02vw, 22px); line-height: 1.5; color: var(--ink-2); }
+.start-price .btn { margin-top: clamp(20px, 1.9vw, 40px); }
+.price-art { position: relative; }
+.price-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+@media (min-width: 1024px) {
+  .start-price .price-say { width: 56%; }
+  .price-art { position: absolute; top: 0; bottom: 0; right: 0; width: 50%; }
+}
+
+/* ------------------------------------------------------ the questions
+   A white card on the world. Each row carries its mark: a ring to pick
+   one, a box to tick several; picked, it fills. */
+.qcard {
+  position: relative; z-index: 1; border-radius: 28px; padding: 22px 30px 30px;
+  background: rgba(255, 255, 255, 0.93); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  box-shadow: 0 0 0 1px rgba(11, 34, 48, 0.06), 0 2px 4px rgba(11, 34, 48, 0.05), 0 50px 100px -44px rgba(6, 40, 56, 0.42);
+}
+.q-count { font-weight: 600; color: var(--ocean); }
+.q-segs { gap: 6px; }
+.q-segs i { height: 5px; border-radius: 3px; background: #DDE6EA; }
+.q-segs i::after { background: linear-gradient(90deg, #0C6E95, #2B9BBB); border-radius: inherit; }
+.q-h { margin-top: 24px; font-size: clamp(27px, calc(18px + 1.5vw), 38px); letter-spacing: -0.032em; }
+.q-row { padding-left: 58px; border-radius: 16px; box-shadow: inset 0 0 0 1.5px #DAE3E7; }
+.q-row::before, .q-row::after { content: ""; position: absolute; left: 20px; top: 50%; width: 24px; height: 24px; margin-top: -12px; }
+.q-row::before { border-radius: 50%; background: #F6F9FA; box-shadow: inset 0 0 0 2px #B9C8CF; transition: background-color 200ms ease, box-shadow 200ms ease; }
+.q-many .q-row::before { border-radius: 8px; }
+.q-row::after { background: no-repeat center / 14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 7.4l3.3 3.3L12 3.6' fill='none' stroke='%230C6E95' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); opacity: 0; transform: scale(0.4); transition: opacity 160ms ease, transform 320ms var(--ease); }
+.q-row:has(input:checked) { box-shadow: inset 0 0 0 1.5px var(--ocean), 0 14px 28px -16px rgba(7, 64, 92, 0.7); background: linear-gradient(100deg, #0C6E95, #1584AD); }
+.q-row:has(input:checked)::before { background: #fff; box-shadow: none; }
+.q-row:has(input:checked)::after { opacity: 1; transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .q-row:hover { box-shadow: inset 0 0 0 1.5px var(--ocean), 0 14px 28px -20px rgba(7, 64, 92, 0.5); }
+  .q-row:hover::before { box-shadow: inset 0 0 0 2px var(--ocean); }
+  .q-row:has(input:checked):hover::before { box-shadow: none; }
+}
+html.reduce .q-row::after { transition: none; }
+
+/* the details, the booked step, a close and the checklist: the same card */
+.step-card .col {
+  position: relative; z-index: 1; border-radius: 28px; padding: 28px 30px 30px; background: rgba(255, 255, 255, 0.93);
+  box-shadow: 0 0 0 1px rgba(11, 34, 48, 0.06), 0 2px 4px rgba(11, 34, 48, 0.05), 0 50px 100px -44px rgba(6, 40, 56, 0.42);
+}
+.step-you .t-lead { margin-top: 8px; color: var(--ink-2); }
+.step-card .field input, .step-card .tel input { background: #F7FAFB; box-shadow: inset 0 0 0 1.5px #DAE3E7; }
+.step-card .field input:focus, .step-card .tel input:focus { background: #fff; box-shadow: inset 0 0 0 2px var(--ocean); }
+.step-card .field input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--coral); }
+
+@media (min-width: 1024px) {
+  .step-q, .step-card { min-height: var(--live-h); display: grid; align-items: center; }
+  .step-q .col, .step-card .col { --z: 1; --c: clamp(500px, var(--wide) * 0.4, 640px); width: calc(var(--c) * var(--z)); margin: 12px 0 28px calc((100% - var(--wide)) / 2); }
+  /* wider where the words are longer: the six problems, the details */
+  .step-q[data-step="q4"] .col, .step-you .col, .step-list .col { --c: clamp(600px, var(--wide) * 0.46, 640px); }
+  .step-you .t-h { font-size: 32px; }
+  .decide-opts label { padding: 0 14px; font-size: 15px; }
+  .q-row { min-height: 62px; }
+}
+/* a short laptop: the six problems and "Next" still stand on the screen */
+@media (min-width: 1024px) and (max-height: 760px) {
+  .step-q .col, .step-card .col { margin-block: 4px 18px; }
+  .qcard { padding: 8px 26px 20px; }
+  .q-h { margin-top: 12px; font-size: 27px; }
+  .q-help { margin-top: 4px; font-size: 15.5px; }
+  .q-rows, [data-step="q4"] .q-rows { margin-top: 12px; gap: 7px; }
+  .q-row, .q-many .q-row { min-height: 47px; padding-block: 6px; font-size: 16.5px; }
+  .q-next { margin-top: 12px; }
+  .step-card .col { padding: 20px 28px 22px; }
+  .step-you .t-h { font-size: 28px; }
+  .you-form { margin-top: 14px; gap: 12px; }
+}
+/* a big screen: the card grows with it */
+@media (min-width: 1760px) and (min-height: 860px) { .step-q .col, .step-card .col { --z: 1.14; } .qcard, .step-card .col > * { zoom: 1.14; } }
+@media (min-width: 2160px) and (min-height: 1040px) { .step-q .col, .step-card .col { --z: 1.32; } .qcard, .step-card .col > * { zoom: 1.32; } .step-card .col { padding: 38px 42px 42px; } }
+
+/* ----------------------------------------------------------- a phone */
+@media (max-width: 1023px) {
+  .demo::before { height: 900px; background: radial-gradient(130vw 420px at 50% 540px, #D5E7EE 0%, rgba(213, 231, 238, 0.55) 50%, rgba(244, 243, 240, 0) 100%); }
+  /* the words, the button, the company at work; then the rest */
+  .step-start { display: flex; flex-direction: column; }
+  .step-start[hidden] { display: none !important; }
+  .hero, .hero-say, .step-start .actions { display: contents; }
+  .hero-say > *, .step-start .actions > * { width: calc(100% - 32px); margin-inline: auto; }
+  html.js.arming .step-start .actions > * { opacity: 0; }
+  .kicker { order: 1; } .start-h { order: 2; } .start-sub { order: 3; } .hero .btn-go, .actions noscript { order: 4; margin-top: 10px; }
+  .step-start > .live-slot { order: 5; } .with-note { order: 6; } .start-first { order: 7; } .start-list { order: 8; }
+  .shows { order: 9; } .start-price { order: 10; }
+  .start-h { font-size: clamp(38px, 11.2vw, 60px); line-height: 1.02; letter-spacing: -0.038em; }
+  .start-sub { font-size: 18px; }
+  .hero .btn-go { margin-top: 18px; }
+  .step-start .btn-go { min-height: 58px; font-size: 18px; }
+  .step-start .with-note { margin-top: 14px; }
+  .start-first { margin-top: 16px; font-size: 16px; }
+  .start-list { margin-top: 14px; flex-direction: column; gap: 8px; }
+  .start-list li { font-size: 16px; }
+  .step-start > .live-slot { height: clamp(330px, 96vw, 620px); margin-top: 10px; }
+  .fact { font-size: clamp(11.5px, 3.1vw, 16px); }
+  .fact-sup { right: 12px; top: 0; }
+  .fact-over { left: 12px; bottom: 3%; }
+  .fact-coat, .fact-machine { display: none; }
+  .shows, .start-price { width: calc(100% - 32px); margin-inline: auto; }
+  .shows { margin-top: 34px; }
+  .show { --in: 20px; }
+  .show h3 br { display: none; }
+  .price-art { height: 270px; margin-top: -26px; }
+  /* over a question: a strip of the company being drawn */
+  .step-q > .live-slot { height: clamp(112px, 20svh, 220px); margin: calc(-1 * clamp(16px, 3.4svh, 30px) + 2px) 0 -22px; }
+  .step-q .qcard { padding: 14px 18px 20px; border-radius: 24px; }
+  /* (the plate's far corner goes up behind the bar) */
+  .step-q > .live-slot .live { top: -36px; }
+  .step-q[data-step="q4"] > .live-slot { height: clamp(88px, 13svh, 170px); }
+  .q-h { margin-top: 18px; font-size: clamp(25px, 7vw, 34px); }
+  .q-rows { margin-top: 16px; gap: 8px; }
+  .q-row { min-height: 58px; padding: 9px 14px 9px 50px; font-size: 17px; }
+  .q-row::before, .q-row::after { left: 15px; }
+  .step-card > .live-slot { display: none; }
+  .step-booked > .live-slot { display: block; height: clamp(150px, 24svh, 240px); margin: calc(-1 * clamp(16px, 3.4svh, 30px) + 2px) 0 -22px; }
+  .step-card .col { padding: 22px 18px 24px; border-radius: 24px; }
+}
+@media (min-width: 768px) and (max-width: 1023px) { .hero-say > *, .step-start .actions > *, .shows, .start-price { width: min(720px, 100% - 48px); } .fact-coat { display: block; left: 24px; bottom: 3%; } .fact-over { left: auto; right: 24px; } .fact-machine { display: flex; left: 24px; top: 0; } }
+@media (max-width: 639px) { .show .show-credit { padding: 2px 7px; font-size: 9.8px; letter-spacing: -0.005em; text-wrap: balance; } }
+/* a small or a sideways phone: no strip over the question, the rows closer */
+@media (max-width: 1023px) and (max-height: 700px) {
+  .step-q > .live-slot { display: none; }
+  .q-h { margin-top: 10px; font-size: clamp(23px, 6.6vw, 30px); }
+  .q-rows { margin-top: 12px; gap: 7px; }
+  .q-row { min-height: 50px; padding-block: 7px; font-size: 16px; }
+}
+/* "Next" under several ticks stays at the foot of the screen while the rows
+   go by behind it, so it is never looked for */
+@media (max-width: 1023px) {
+  [data-step="q4"] .q-next { position: sticky; bottom: 12px; z-index: 2; }
+  [data-step="q4"] .q-next::before { content: ""; position: absolute; z-index: -1; inset: -16px -18px -20px; border-radius: 0 0 24px 24px; background: linear-gradient(rgba(255, 255, 255, 0), #fff 18px); pointer-events: none; }
+}
+/* the box for their own words comes into view with its "Next" under it */
+#f-turnover { scroll-margin-bottom: 130px; }
+/* scripts off: one still of the company stands in the first screen */
+html:not(.js) .step-q > .live-slot, html:not(.js) .step-card > .live-slot, html:not(.js) .price-art { display: none; }
+.live-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+@media (min-width: 1024px) { .demo:has(.step-start:not([hidden])) + .demo-foot { width: var(--wide); } }
+
+/* the three things and the price come up as they are reached, where the
+   browser can tie a move to the scroll */
+@supports (animation-timeline: view()) {
+  html.js:not(.reduce) .show, html.js:not(.reduce) .start-price { animation: come-up linear both; animation-timeline: view(); animation-range: entry 0% entry 42%; }
+  @keyframes come-up { from { opacity: 0; transform: translateY(56px); } to { opacity: 1; transform: none; } }
+}

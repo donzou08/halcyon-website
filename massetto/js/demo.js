@@ -160,7 +160,7 @@
       var was = from && from[0] === 'q' ? segsOn : null;
       segsOn = [];
       $$('.q-segs i', s).forEach(function (g, i) {
-        var on = has('q' + (i + 1));
+        var on = i < to[1] - 1;
         g.classList.toggle('on', on);
         if (on) segsOn.push(i);
         g.fresh = on && was && was.indexOf(i) < 0;

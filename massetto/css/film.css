@@ -20,6 +20,13 @@
 @media (min-height: 860px) {
   :root { --pw: min(1120px, 100vw - 2 * var(--gutter), max(640px, (100svh - var(--nav-h) - 300px) * 1.7778)); }
 }
+/* a very big screen (his own is 2560 by 1271): a bigger player, its words with it */
+@media (min-width: 2160px) and (min-height: 1040px) {
+  :root { --pw: min(1480px, 100vw - 2 * var(--gutter), (100svh - var(--nav-h) - 320px) * 1.7778); }
+  .film .film-h { font-size: 66px; }
+  .film .film-sub, .film .video-skip { font-size: 21px; }
+  .film .film-fit { font-size: 19px; }
+}
 @media (pointer: coarse) { :root { --strip: 56px; } }
 @media (max-width: 767px) { :root { --pw: calc(100vw - 32px); --strip: 56px; } }
 
