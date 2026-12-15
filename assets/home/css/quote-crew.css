@@ -1,0 +1,72 @@
+/* The Quote and Crew page (/quote-crew): what it needs beyond site.css and
+   quote.css, which it shares with /quote and never changes. Every rule is
+   under body.qc, so nothing here can reach the Quote page. */
+
+/* The skip link lands below the sticky bar, as quote.css does for #form. */
+.qc #main { scroll-margin-top: calc(var(--bar-h) + 12px); }
+
+/* ---- the top: the small line above the heading ------------------------- */
+.qc .qhero-in {
+  grid-template-areas: "eye phone" "h phone" "sub phone" "form phone";
+  grid-template-rows: auto auto auto 1fr;
+}
+.qc .qc-eye { grid-area: eye; margin-bottom: 18px; }
+
+/* The phone shows the finished quotation (ph-a) first, then Crew (ph-b)
+   fades in over it. With scripts off, or with reduced motion, there is no
+   fade: the quotation stays, as the finished quotation does on /quote. */
+html:not(.js) .qc .ph-b { display: none; }
+@media (prefers-reduced-motion: reduce) { .qc .ph-b { display: none; } }
+
+/* ---- the card where the Quote page has its form: always shown --------- */
+.qc .qc-card-h { font-size: clamp(21px, 18px + 0.6vw, 26px); line-height: 1.2; font-weight: 650; font-stretch: 103%; letter-spacing: -0.02em; }
+.qc .qc-card-p { margin-top: 8px; font-size: 17px; line-height: 1.55; color: var(--ink-2); max-width: 34em; }
+.qc .qc-card .q-price { margin-top: 16px; }
+.qc .qc-card .btn-wa { margin-top: 20px; }
+.qc .qc-try { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 14px; }
+.qc .qc-try .built-sample { font-size: 15.5px; }
+
+/* the WhatsApp mark on the dark buttons, sized as on the green one */
+.qc .btn .wa { width: 20px; height: 20px; flex: none; }
+
+/* ---- the offer: some space between the two plain lines under the money - */
+.qc .money-plain + .money-plain { margin-top: 12px; }
+
+/* ---- proof: "487 site visits" is a little longer than "176 quotations" */
+.qc .fig dt { font-size: clamp(28px, 12cqi, 54px); }
+
+/* ---- built around you: the two sample links side by side --------------- */
+.qc .built-foot { gap: 4px 32px; }
+
+/* ---- the foot: links 44 px tall to tap, the foot's lines where they were
+   (the 12 px more is taken back by a negative margin) -------------------- */
+.qc .foot-links a { min-height: 44px; margin: -6px 0; }
+
+/* ---- a laptop with a short screen: the whole green button on the first
+   screen, by spacing alone ------------------------------------------------ */
+@media (min-width: 1024px) and (max-height: 760px) {
+  .qc .qhero { padding-top: 24px; }
+  .qc .qc-eye { margin-bottom: 14px; }
+  .qc .q-sub { margin-top: 14px; }
+  .qc .q-formwrap { margin-top: 22px; }
+  .qc .qc-card { padding-top: 22px; padding-bottom: 24px; }
+}
+
+/* ---- phone --------------------------------------------------------------- */
+/* The card (with the price and the green button) comes right after the
+   heading, and the paragraph under the heading comes below the card. By
+   layout order only: the HTML order (heading, paragraph, card) stays, so a
+   screen reader and the wider layouts read as before. */
+@media (max-width: 699px) {
+  .qc .qhero-in {
+    grid-template-areas: "eye eye" "h phone" "form form" "sub sub";
+    grid-template-rows: auto auto auto auto;
+  }
+  .qc .qc-eye { margin-bottom: 14px; }
+  .qc .qc-card-p { font-size: 16.5px; }
+  .qc .q-sub { margin-top: 28px; }
+  .qc .offer-btn, .qc .close-panel .btn { white-space: normal; text-align: center; }
+}
+@media (max-width: 374px) {
+  .qc .fig dt { font-size: 34px; }
+}
