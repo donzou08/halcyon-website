@@ -120,7 +120,7 @@
 .film-art img { width: 100%; height: auto; }
 
 /* ---------------------------------------------------------- the player
-   One box: the picture, and under it (from the first press of play) the
+   One box: the picture, and under it (once the film moves) the
    strip of controls, which never lies on the picture: the film carries its
    own captions at its foot. */
 .film-frame {
@@ -144,7 +144,7 @@
 
 .film-cover { position: absolute; inset: 0; transition: opacity 400ms ease; }
 .film-cover img { width: 100%; height: 100%; object-fit: cover; }
-.film-frame:not([data-state="cover"]):not([data-state="ended"]) .film-cover { opacity: 0; }
+.film-frame:not([data-state="cover"]):not([data-state="loading"]):not([data-state="ended"]) .film-cover { opacity: 0; }
 .film-frame:not([data-state="cover"]) .film-cover { pointer-events: none; }
 
 /* The cover's button: the film's one action before it plays. Laptops: in
@@ -172,7 +172,16 @@
 }
 .film-disc { transition: transform 200ms var(--ease); }
 /* (gone for the keyboard too: no stop on a button nobody sees) */
-.film-frame:not([data-state="cover"]) .film-play { opacity: 0; visibility: hidden; pointer-events: none; transition: background-color 200ms ease, transform 160ms var(--ease), opacity 300ms ease, visibility 0s 300ms; }
+.film-frame:not([data-state="cover"]):not([data-state="loading"]) .film-play { opacity: 0; visibility: hidden; pointer-events: none; transition: background-color 200ms ease, transform 160ms var(--ease), opacity 300ms ease, visibility 0s 300ms; }
+/* Pressed, and the film on its way: the cover stays, the button's disc turns
+   and it says so. */
+.film-frame[data-state="loading"] .film-play { cursor: default; padding-right: 26px; }
+.film-frame[data-state="loading"] .film-play .film-len, .film-frame[data-state="loading"] .film-play .film-disc svg { display: none; }
+.film-frame[data-state="loading"] .film-play .film-disc::after {
+  content: ""; box-sizing: border-box; width: 24px; height: 24px; border-radius: 50%;
+  border: 3px solid rgba(12, 110, 149, 0.22); border-top-color: var(--ocean);
+  animation: film-spin 0.9s linear infinite;
+}
 .film-play:focus-visible, .film-b:focus-visible, .film-track:focus-visible, .film-pt:focus-visible, .film-card .btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 5px var(--ocean); }
 .film-play:focus-visible { outline-offset: 3px; }
 @media (max-width: 479px) {
@@ -192,16 +201,19 @@
 .film-frame[data-state="paused"]:not([data-wait]) .film-resume { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 250ms ease, visibility 0s; }
 @media (max-width: 479px) { .film-resume .film-disc { width: 56px; height: 56px; } }
 
-/* A quiet ring while it waits for the network. */
+/* A ring while it waits for the network, on its own dark disc: the film is
+   white, and a white ring on it was not seen. */
 .film-ring {
-  position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%;
-  border: 3px solid rgba(255, 255, 255, 0.28); border-top-color: #fff;
+  position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%;
+  display: grid; place-items: center; background: rgba(7, 28, 37, 0.62);
   opacity: 0; transition: opacity 200ms ease; pointer-events: none;
-  filter: drop-shadow(0 1px 3px rgba(6, 26, 36, 0.35));
 }
-.film-frame[data-wait] .film-ring { opacity: 1; animation: film-spin 0.9s linear infinite; }
+.film-ring::after { content: ""; box-sizing: border-box; width: 32px; height: 32px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, 0.3); border-top-color: #fff; }
+.film-frame[data-wait] .film-ring { opacity: 1; }
+.film-frame[data-wait] .film-ring::after { animation: film-spin 0.9s linear infinite; }
 @keyframes film-spin { to { transform: rotate(360deg); } }
-html.reduce .film-frame[data-wait] .film-ring { animation: none; border-color: rgba(255, 255, 255, 0.7); }
+html.reduce .film-frame[data-wait] .film-ring::after, html.reduce .film-frame[data-state="loading"] .film-play .film-disc::after { animation: none; }
+html.reduce .film-ring::after { border-color: rgba(255, 255, 255, 0.8); }
 
 /* The end: the film's world behind the two buttons, the cover under a white
    veil. A film that did not load: the same place, plainly. */
@@ -229,7 +241,7 @@ html.reduce .film-frame[data-wait] .film-ring { animation: none; border-color: r
 /* ---------------------------------------------------------- the controls
    A strip under the picture, part of the player's box: the bar of eight
    parts along its top, the buttons under it. Not there on arrival; with the
-   first press of play the box grows downwards by its height and it stays
+   first picture of the film the box grows downwards by its height and it stays
    while the film is in the page. In full screen it lies at the foot and
    goes after 2.5 s without movement while playing. White while the lights
    are up; with the lights down it goes dark, so the picture is the one

@@ -27,7 +27,9 @@
     radial-gradient(64vw 84svh at 78% 44%, #D5E7EE 0%, rgba(213, 231, 238, 0.62) 42%, rgba(244, 243, 240, 0) 100%);
 }
 .demo:has([data-step="time"]:not([hidden]))::before { content: none; }
-.demo { isolation: isolate; }
+/* (never on the film's step: there it would put the playing film under the
+   dark, css/film.css) */
+.demo:not(:has([data-step="time"]:not([hidden]))) { isolation: isolate; }
 
 /* ------------------------------------------------- the living company */
 .live { position: absolute; inset: 0; pointer-events: none; }

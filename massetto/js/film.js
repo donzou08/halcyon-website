@@ -8,12 +8,18 @@
  *   player's own box at every width; nothing of it is cut by the screen's
  *   edge (a piece without the room is left out).
  * - Our own player: play and pause, the time, one bar made of the eight
- *   parts, captions, speed, sound, full screen. Never starts by itself; the
- *   file is asked for only on play or on a part. The controls are a strip
- *   under the picture (round 2: the film's own captions are at its foot),
- *   there from the first press of play and staying while the film is in the
- *   page; in full screen they lie at the foot and go after 2.5 s without
- *   movement while playing, back on movement, touch or a key.
+ *   parts, captions, speed, sound, full screen. Never starts by itself. The
+ *   controls are a strip under the picture (round 2: the film's own
+ *   captions are at its foot), there once the film moves and staying while
+ *   it is in the page; in full screen they lie at the foot and go after
+ *   2.5 s without movement while playing, back on movement, touch or a key.
+ * - The start (16 Dec 2026, an iPhone: "doesn't play immediately"): two
+ *   bytes of the file are asked for at the details step, so the server has
+ *   it at hand, and nothing more before the press; Safari alone takes the
+ *   film's head when its step opens (Chrome would take 4 to 6 MB for it,
+ *   measured). From the press until the film's first picture the cover
+ *   stays and its button says it is loading, and no further tap stops it:
+ *   one press is enough.
  * - The lights: while the film plays and is in view, the page dims to a deep
  *   ocean dark in 700 ms and the film steps forward, the one bright thing;
  *   on pause, at the end, or once the visitor goes to the times, they come
@@ -38,6 +44,9 @@
   var parts = (V.chapters || []).slice(), LEN = V.length || 361;
   var frame, ui, track, segs = [], tip, timeEl, partEl, list = [], dark, pick, world, slab, pieces = [], touchy = false;
   var lastK = -1, btn = {}, step = F.step, inView = true, calSeen = false, kbd = false, idleT = 0, waitT = 0, want = null, seen = [], best = [];
+  // begun: its first picture was shown; pressed: play was pressed; broken: it
+  // failed before any press (asked for again at the press)
+  var begun = false, pressed = false, broken = false, wantFull = false, lateT = 0, saver = !!(navigator.connection || {}).saveData, safari = 'webkitSupportsPresentationMode' in vid;
   var $ = function (s, c) { return (c || doc).querySelector(s); };
 
   function el(tag, cls, attrs, inner) {
@@ -148,23 +157,49 @@
     events();
   }
 
-  /* Play, from where it is or from t. The file is asked for only now. */
+  /* Play, from where it is or from t. */
   function go(t) {
-    if (t != null) {
-      if (vid.readyState >= 1) vid.currentTime = t; else { want = t; vid.preload = 'auto'; }
-    }
-    frame.setAttribute('data-state', 'playing');
-    // the strip comes with the first press of play and stays
-    frame.setAttribute('data-started', '');
+    if (t != null) { if (vid.readyState >= 1) vid.currentTime = t; else want = t; }
+    pressed = true;
+    vid.preload = 'auto';
+    // (its head failed before the press: asked for again)
+    if (broken) { broken = false; vid.load(); }
+    show(begun ? 'playing' : 'loading');
+    late();
     var p = vid.play();
     if (p && p.catch) p.catch(function (e) { if (e && e.name === 'NotAllowedError') state(); });
   }
-  function toggle() { if (vid.paused || vid.ended) go(vid.ended ? 0 : null); else vid.pause(); }
+  /* While it loads a press only asks again: it never stops the start. */
+  function toggle() {
+    if (frame.getAttribute('data-state') === 'loading') { var p = vid.play(); if (p && p.catch) p.catch(function () {}); return; }
+    if (vid.paused || vid.ended) go(vid.ended ? 0 : null); else vid.pause();
+  }
+  /* The film's first picture is on the screen: the cover goes, the strip
+     comes and stays, the lights go down. */
+  function begin() {
+    if (begun || vid.paused) return;
+    begun = true;
+    clearTimeout(lateT);
+    frame.setAttribute('data-started', '');
+    state();
+  }
+  /* No picture 20 s after the press: it says so, and "Try again" goes on
+     from what has come. */
+  function late() {
+    clearTimeout(lateT);
+    if (!begun) lateT = setTimeout(function () { if (!begun && frame.getAttribute('data-state') === 'loading') { vid.pause(); fail(); } }, 20000);
+  }
+  function show(n) {
+    var l = n === 'loading';
+    frame.setAttribute('data-state', n);
+    frame.setAttribute('aria-busy', String(l));
+    $('.film-say', frame).textContent = l ? 'Loading the film...' : 'Play the film';
+  }
   function state() {
     var s = frame.getAttribute('data-state');
     if (s === 'failed') return;
-    var n = vid.ended ? 'ended' : !vid.paused ? 'playing' : (vid.currentTime > 0 || want != null) ? 'paused' : 'cover';
-    frame.setAttribute('data-state', n);
+    var n = vid.ended ? 'ended' : !vid.paused ? (begun ? 'playing' : 'loading') : begun ? 'paused' : 'cover';
+    show(n);
     $('[data-end]', frame).hidden = n !== 'ended';
     btn.play.innerHTML = icon(n === 'playing' ? 'pause' : 'play');
     btn.play.setAttribute('aria-label', n === 'playing' ? 'Pause' : 'Play');
@@ -174,7 +209,7 @@
     lights();
   }
   function sync() {
-    var t = scrub != null ? scrub : vid.currentTime || 0, L = len(), k = partAt(t);
+    var t = scrub != null ? scrub : want != null ? want : vid.currentTime || 0, L = len(), k = partAt(t);
     segs.forEach(function (s, i) {
       var a = parts[i].at, e = partEnd(i);
       s.firstChild.style.transform = 'scaleX(' + Math.max(0, Math.min(1, (t - a) / (e - a))) + ')';
@@ -197,7 +232,7 @@
         ol.scrollTo({ left: Math.max(0, x), behavior: reduce ? 'auto' : 'smooth' });
       }
     }
-    if (!vid.paused && scrub == null) {
+    if (begun && !vid.paused && scrub == null) {
       best[k] = Math.max(best[k], (t - parts[k].at) / (partEnd(k) - parts[k].at));
       if (best[k] > 0.92) seen[k] = true;
     }
@@ -239,8 +274,10 @@
     var r = frame.requestFullscreen || frame.webkitRequestFullscreen;
     // iPhone: Safari's own player (it has no full screen for a box)
     if (r && (doc.fullscreenEnabled || doc.webkitFullscreenEnabled)) { var p = r.call(frame); if (p && p.catch) p.catch(function () {}); }
-    else if (vid.webkitEnterFullscreen) { if (vid.readyState < 1) go(); vid.webkitEnterFullscreen(); }
+    else if (vid.webkitEnterFullscreen) { if (vid.readyState < 1) { wantFull = true; go(); } else own(); }
   }
+  // (Safari refuses it before the film's head is there)
+  function own() { wantFull = false; try { vid.webkitEnterFullscreen(); } catch (e) { /* it stays in the page */ } }
   /* A phone held sideways (a screen in landscape under 500 px high): while
      the film plays, or is paused after it has played, the player takes the
      whole screen on the plain dark, the picture as large as fits, the strip
@@ -314,11 +351,20 @@
     vid.addEventListener('play', state);
     vid.addEventListener('pause', state);
     vid.addEventListener('ended', function () { state(); seen[parts.length - 1] = true; sync(); });
-    vid.addEventListener('playing', function () { wait(false); state(); });
-    vid.addEventListener('timeupdate', sync);
+    vid.addEventListener('playing', function () {
+      wait(false);
+      if (!begun && vid.requestVideoFrameCallback) vid.requestVideoFrameCallback(begin);
+      state();
+    });
+    // (where no picture is reported, the film's clock moving says it)
+    var t1 = null;
+    vid.addEventListener('timeupdate', function () {
+      if (!begun && !vid.paused && !vid.seeking) { if (t1 != null && vid.currentTime > t1) begin(); t1 = vid.currentTime; }
+      sync();
+    });
     vid.addEventListener('seeked', sync);
     vid.addEventListener('durationchange', sync);
-    vid.addEventListener('loadedmetadata', function () { if (want != null) { vid.currentTime = want; want = null; } sync(); });
+    vid.addEventListener('loadedmetadata', function () { if (want != null) { vid.currentTime = want; want = null; } if (wantFull) own(); sync(); });
     vid.addEventListener('waiting', function () { wait(true); });
     vid.addEventListener('seeking', function () { if (!vid.paused) wait(true); });
     vid.addEventListener('canplay', function () { wait(false); });
@@ -435,23 +481,29 @@
     if (vid.readyState >= 1) vid.currentTime = n; else { want = n; if (frame.getAttribute('data-state') === 'cover') { vid.preload = 'metadata'; vid.load(); } }
     sync();
   }
+  // (the ring is for a film that has begun; before that the cover's button
+  // says it is loading)
   function wait(on) {
     clearTimeout(waitT);
-    if (!on) { frame.removeAttribute('data-wait'); return; }
+    if (!on || !begun) { frame.removeAttribute('data-wait'); return; }
     waitT = setTimeout(function () { frame.setAttribute('data-wait', ''); }, 260);
   }
   function fail() {
     wait(false);
-    frame.setAttribute('data-state', 'failed');
+    clearTimeout(lateT);
+    // nothing was pressed yet: the cover stays, the press asks for it again
+    if (!pressed) { broken = true; return; }
+    show('failed');
     $('[data-fail]', frame).hidden = false;
     $('[data-end]', frame).hidden = true;
     lights();
   }
   function retry() {
-    var t = vid.currentTime || 0;
+    var t = want != null ? want : vid.currentTime || 0;
     $('[data-fail]', frame).hidden = true;
-    frame.setAttribute('data-state', 'paused');
-    vid.load();
+    show('cover');
+    // (what has come of it already is kept)
+    if (vid.error || vid.readyState < 1) { begun = false; vid.load(); }
     go(t || null);
   }
 
@@ -475,7 +527,7 @@
       var c = !x.hidden && x.getBoundingClientRect();
       return c && c.height > 0 && c.top < low && c.bottom > 0;
     });
-    var on = step === 'time' && !stage.hidden && !calSeen && ((!vid.paused && !vid.ended) || out);
+    var on = step === 'time' && !stage.hidden && !calSeen && (frame.getAttribute('data-state') === 'playing' || out);
     pick.classList.toggle('on', on);
     pick.setAttribute('aria-hidden', String(!on));
     pick.tabIndex = on ? 0 : -1;
@@ -639,6 +691,8 @@
     if (s !== 'time' && frame && !vid.paused) vid.pause();
     if (s === 'time' && was !== 'time') opened = false;
     if (s === 'time' && !stage.hidden) {
+      // the film's head, so the press starts it: Safari only (see the top)
+      if (!pressed && !saver && safari) vid.preload = 'metadata';
       // laid out at once, so nothing under the stage moves after the first frame
       layout();
       requestAnimationFrame(function () { layout(); if (!opened) { opened = true; arrive(); } });
@@ -658,8 +712,11 @@
     }
     try {
       drawWorld();
+      // the dark stands beside the film, in the page's main part: whatever
+      // layers the page makes of that part, the film stays above it (16 Dec
+      // 2026: it lay under it)
       dark = el('div', 'film-dark', { 'aria-hidden': 'true' });
-      doc.body.appendChild(dark);
+      (stage.closest('main') || doc.body).appendChild(dark);
       pick = el('button', 'film-pick', { type: 'button', 'data-skip': '', 'aria-hidden': 'true', tabindex: '-1' }, '<span>Pick a time</span>' + icon('down'));
       addEventListener('resize', picky);
       doc.body.appendChild(pick);
@@ -667,6 +724,8 @@
       if ('ResizeObserver' in window) new ResizeObserver(function () { var r = stage.getBoundingClientRect(); if (Math.abs(r.width - lastW) > 0.5 || Math.abs(r.height - lastH) > 0.5) { lastW = r.width; lastH = r.height; layout(); } }).observe(stage);
       addEventListener('resize', layout);
       if (step === 'time') stepTo('time');
+      // the server's first ask for a new file takes it seconds: made now
+      else if (window.fetch && !saver) fetch($('source', vid).src, { headers: { Range: 'bytes=0-1' } }).catch(function () {});
     } catch (err) { if (window.console) console.error(err); }
   }
   window.MassettoFilm = { step: stepTo, layout: function () { layout(); } };
